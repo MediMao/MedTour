@@ -12,7 +12,7 @@ if (window.MT_PAGES) document.write(
   '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">'+
   '<meta name="theme-color" content="#0F172A"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">'+
   '<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'+
-  '<meta name="apple-mobile-web-app-title" content="MedTour"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">'+
+  '<meta name="apple-mobile-web-app-title" content="MedTour"><meta name="apple-mobile-web-app-status-bar-style" content="black">'+
   '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">'+
   '<link rel="icon" type="image/svg+xml" href="icons/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">'+
   '<script src="config.js"><\/script>');
@@ -66,8 +66,11 @@ button:active{transform:scale(.97)}
 /* ---------- Shell ---------- */
 /* เต็มจอจริงทุกเครื่อง (iPhone ที่เปิดจากไอคอน วัด 100dvh ขาดไปเท่าแถบเวลาด้านบน → เกิดแถบเทาล่างจอ) */
 #app{display:flex;flex-direction:column;position:fixed;inset:0}
-/* v3.1: iOS โหมดไอคอนบางรุ่น innerHeight = จอ − แถบเวลา แต่วาดจากขอบบนสุด → เหลือแถบเทาล่างจอ · JS ใส่ --fullH = ความสูงจอจริง */
-#app,#lock,.kover,.scrim,.party{height:var(--fullH,auto)}
+/* v3.1.2: ไอคอนที่ติดตั้งก่อนหน้านี้ (status bar แบบโปร่ง) iOS ให้หน้าเว็บสั้นไปเท่าแถบเวลา → ช่องล่างจอวาดอะไรไม่ได้ เห็นแค่สีพื้น html
+   แก้จริง = ลบไอคอนแล้วเพิ่มใหม่ (ตอนนี้ใช้ status bar แบบทึบ) · ระหว่างนี้: ให้ช่องนั้นเป็นสีเดียวกับแถบเมนู ไม่เป็นแถบเทา */
+html.iosgap{background:#fff}
+html.iosgap.locked{background:var(--navy)}
+html.iosgap .nav{padding-bottom:2px}
 html,body{background:var(--bg)}
 /* หัวแอปแถวเดียว: ตัวตน (เวรฉัน) + วันที่ + สถานะซิงก์ — ที่เหลือไม่จำเป็นต้องเห็นตลอด */
 .topbar{flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
@@ -421,7 +424,8 @@ body.dragging,body.dragging *{user-select:none;-webkit-user-select:none}
 
 /* ---------- v3.1 ---------- */
 body.dockon .toast{bottom:calc(190px + env(safe-area-inset-bottom))}
-.toast{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toast{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:10px}
+.toast .tact{flex:none;height:30px;padding:0 12px;border-radius:999px;background:#fff;color:var(--navy);font:600 13px var(--head)}
 .pl{display:inline-block;vertical-align:middle;flex:none}
 /* ลานจอด: รถทัวร์มุมหน้า + ป้ายทะเบียน */
 .garage{background:var(--navy);border-radius:22px;padding:14px 12px;margin-bottom:20px;color:#fff;background-image:linear-gradient(transparent calc(100% - 46px),#1E293B calc(100% - 46px))}
@@ -656,8 +660,14 @@ body.demo .hn{color:#9A3412}
       '</ol><p class="mhint" style="margin-top:10px">ต้องกดจากหน้านี้ (ลิงก์ตอนนี้มีรหัสเครื่องติดอยู่) · ส่งให้เพื่อนใช้ปุ่ม "คัดลอกลิงก์ชวนเพื่อน" ในตั้งค่า</p>'+
       '<div class="btns"><button class="btn pri" data-modal="close">เข้าใจแล้ว</button></div>');
   }
+  // toast แบบมีปุ่ม เช่น "กดผิด? คืนกุญแจ"
+  function toastAct(msg, label, fn, ms){
+    toast(msg, ms||6000);
+    var t=$('toast'); toast._fn=fn;
+    t.innerHTML=esc(msg)+' <button class="tact" data-tact="1">'+esc(label)+'</button>';
+  }
   function toast(msg, ms){
-    var t=$('toast'); t.textContent=msg; t.classList.remove('hidden');
+    var t=$('toast'); t.textContent=msg; t.classList.remove('hidden'); toast._fn=null;
     t.style.animation='none'; void t.offsetWidth; t.style.animation='';
     clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.add('hidden'); }, ms||2200);
   }
@@ -722,10 +732,11 @@ body.demo .hn{color:#9A3412}
     return n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);
   }
   function showLock(msg){
+    document.documentElement.classList.add('locked');
     $('app').classList.add('hidden'); $('lock').classList.remove('hidden');
     $('pinErr').textContent = msg||''; $('pinInput').value=''; setTimeout(function(){ $('pinInput').focus(); },50);
   }
-  function showApp(){ $('lock').classList.add('hidden'); $('app').classList.remove('hidden'); }
+  function showApp(){ document.documentElement.classList.remove('locked'); $('lock').classList.add('hidden'); $('app').classList.remove('hidden'); }
   function tryPin(){
     var v=$('pinInput').value.trim(); if(!v) return;
     S.pin=v; $('pinBtn').disabled=true;
@@ -1273,7 +1284,7 @@ body.demo .hn{color:#9A3412}
   function sheetMenu(t){
     var k=K(t); S.kx={ t:t, ret:0 };
     kOpen('<h3>กุญแจรถ '+esc(t)+'</h3><p class="kp">ใช้อีกเครื่อง: ใส่รหัสนี้ที่เครื่องนั้น (10 นาที)</p><div class="kcode" id="kSpare">····</div>'+
-      '<p class="kp c">ใช้อยู่ '+((k&&k.n)||1)+' เครื่อง</p><button class="kbig" data-k="ret" style="color:var(--red)">คืนกุญแจ</button><button class="klink" data-k="x">ปิด</button>');
+      '<p class="kp c">ใช้อยู่ '+((k&&k.n)||1)+' เครื่อง</p><button class="kbig" data-k="ret" style="color:var(--red)">คืนกุญแจ (รับผิดคัน / ลงจากรถ)</button><button class="klink" data-k="x">ปิด</button>');
     whenIdle().then(function(){ return call('api_spareCode', S.pin, S.dd, t); }).then(function(r){ var el=$('kSpare'); if (el) el.textContent=r.code; }).catch(function(e){ var el=$('kSpare'); if (el) el.textContent='—'; toast(friendly(e)); });
   }
   function sheetClose(t){
@@ -1320,11 +1331,7 @@ body.demo .hn{color:#9A3412}
       return kOpen(kDots(4)+'<h3>ขั้นสุดท้าย</h3><p class="kp">ชื่อของคุณที่เพื่อนเห็น · แล้วกดค้าง 2 วินาที</p><input class="kin" id="kName" maxlength="20" autocomplete="off" value="'+esc(myName())+'" placeholder="ชื่อเล่น">'+holdBtn('seize','กดค้างเพื่อยึดกุญแจ','red',1800)+'<button class="klink" data-k="x">ยกเลิก</button>'); }
     if (a==='ret'){
       if (!x.ret){ x.ret=1; el.textContent='แตะอีกครั้งเพื่อคืนกุญแจ'; return; }
-      // คืนกุญแจ: จอเปลี่ยนทันที
-      var bak=S.d.keys[t]; delete S.d.keys[t]; S.sig=sigOf(S.d);
-      kClose(); goHome(); toast('คืนกุญแจแล้ว');
-      enqueue('api_returnKey', [S.pin, S.dd, t], { err:function(e){ if (bak && !S.d.keys[t]) S.d.keys[t]=bak; render(); toast(friendly(e), 3000); } });
-      return;
+      kClose(); returnKey(t); return;
     }
     if (a==='nameok'){
       var v=(($('kName2')||{}).value||'').trim(); if (!v){ toast('ใส่ชื่อก่อน'); return; }
@@ -1333,6 +1340,13 @@ body.demo .hn{color:#9A3412}
     if (a==='copyhn'){ copyText(el.getAttribute('data-hn'), 'คัดลอก HN แล้ว'); return; }
     if (a==='demo'){ kClose(); enterDemo(); return; }
     if (a==='close2'){ kClose(); return; }
+  }
+  // คืนกุญแจ: จอเปลี่ยนทันที แล้วค่อยบอก server (อยู่ในคิวต่อจากรับกุญแจ ลำดับถูกเสมอ)
+  function returnKey(t){
+    var bak=S.d.keys[t]; if (!bak || !bak.you) return;
+    delete S.d.keys[t]; S.sig=sigOf(S.d);
+    goHome(); toast('คืนกุญแจ '+t+' แล้ว');
+    enqueue('api_returnKey', [S.pin, S.dd, t], { err:function(e){ if (!S.d.keys[t]) S.d.keys[t]=bak; S.sig=sigOf(S.d); render(); toast(friendly(e), 3000); } });
   }
   // กุญแจ = optimistic: จอเปลี่ยนทันที แล้วยืนยันกับ server ในคิว · server ปฏิเสธ → ย้อนกลับ + บอกเหตุผล
   function holdDone(kind){
@@ -1350,7 +1364,9 @@ body.demo .hn{color:#9A3412}
       try{ navigator.vibrate && navigator.vibrate([10,40,10]); }catch(e){}
       var sb=document.querySelector('.sbus .bf');
       if (sb){ sb.classList.add('on','start'); Array.prototype.forEach.call(sb.querySelectorAll('.hl'), function(h){ h.setAttribute('fill','#FEF9C3'); }); }
-      setTimeout(function(){ kClose(); openBoard(t); toast(kind==='take'?'สตาร์ทแล้ว 🔑 ขับเลย':'ยึดกุญแจแล้ว · คุณขับ '+t); }, sb?480:0);
+      setTimeout(function(){ kClose(); openBoard(t);
+        if (kind==='take') toastAct('สตาร์ทแล้ว 🔑', 'กดผิด? คืนกุญแจ', function(){ returnKey(t); }, 7000);
+        else toast('ยึดกุญแจแล้ว · คุณขับ '+t); }, sb?480:0);
       if (kind==='take') enqueue('api_takeKey', [S.pin, S.dd, t, nm], { err:revert });
       else enqueue('api_seizeKey', [S.pin, S.dd, t, x.typed||t, nm], { err:revert });
       function revert(e){
@@ -1494,7 +1510,7 @@ body.demo .hn{color:#9A3412}
     $('backBtn').classList.toggle('hidden', !board);
     $('meChip').classList.toggle('hidden', !board);
     $('meChip').classList.add('pc');
-    $('meChip').innerHTML = board ? plateSVG(S.me,26,!!S.demo)+(S.demo ? 'คุณขับ (ซ้อม)' : ro ? '👀 '+(k?esc(k.name)+'ขับ':'ไม่มีคนขับ') : '🔑 คุณขับ') : '';
+    $('meChip').innerHTML = board ? plateSVG(S.me,26,!!S.demo)+(S.demo ? 'คุณขับ (ซ้อม)' : ro ? '👀 '+(k?esc(k.name)+'ขับ':'ไม่มีคนขับ') : '🔑 คุณขับ ▾') : '';
     $('tape').classList.toggle('hidden', !S.demo);
     document.body.classList.toggle('demo', !!S.demo);
     syncUI();
@@ -1657,13 +1673,14 @@ body.demo .hn{color:#9A3412}
   }
   function screenInfo(){
     var pr=document.createElement('div'); pr.style.cssText='position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)'; document.body.appendChild(pr);
-    var cs=getComputedStyle(pr), vv=window.visualViewport, out='innerHeight '+innerHeight+' · vv '+(vv?Math.round(vv.height)+' (top '+Math.round(vv.offsetTop)+')':'-')+'\nscreen '+screen.width+'×'+screen.height+' · safe '+cs.paddingTop+' / '+cs.paddingBottom+'\nnav '+$('nav').offsetHeight+'px · '+deviceLabel()+(window.MT_PAGES?' · Pages':' · /exec');
+    var cs=getComputedStyle(pr), vv=window.visualViewport, out='innerHeight '+innerHeight+' · vv '+(vv?Math.round(vv.height)+' (top '+Math.round(vv.offsetTop)+')':'-')+'\nscreen '+screen.width+'×'+screen.height+' · safe '+cs.paddingTop+' / '+cs.paddingBottom+'\nnav '+$('nav').offsetHeight+'px · '+deviceLabel()+(window.MT_PAGES?' · Pages':' · /exec')+(S.iosgap?' · gap':'');
     pr.remove(); return out;
   }
   function renderSettings(){
     var dk=S.d.deck;
     $('main').innerHTML='<div class="inner">'+
       '<div class="card"><h3>ชื่อของฉัน</h3><p class="muted">ชื่อที่เพื่อนเห็นบนกุญแจและข้อความกำลังใจ: <b>'+esc(myName()||'ยังไม่ได้ตั้ง')+'</b></p><button class="btn" data-tool="rename" style="width:100%">เปลี่ยนชื่อ</button></div>'+
+      (S.iosgap ? '<div class="card" style="border-color:var(--amber-bd);background:#FFFBEB"><h3>ไอคอนนี้ติดตั้งแบบเก่า — จอเลยไม่เต็ม</h3><ol class="steps" style="font-size:14px"><li>กด <b>คัดลอกลิงก์ติดตั้งใหม่</b> (มีรหัสเครื่องนี้ ไม่ต้องใส่ PIN ถั่วอยู่ครบ)</li><li>ลบไอคอน MedTour เดิมบนหน้าจอโฮม</li><li>วางลิงก์ใน Safari → แชร์ ⬆︎ → <b>เพิ่มไปยังหน้าจอโฮม</b></li></ol><button class="btn" id="reinstallBtn" style="width:100%;margin-top:8px">คัดลอกลิงก์ติดตั้งใหม่</button></div>' : '')+
       installCard()+
       '<div class="card"><h3>ลิงก์ Slide</h3><p class="muted">ลิงก์เดิมทุกคืน — bookmark ไว้บนคอมภาคได้</p>'+
         '<div class="linkbox">'+(dk?'<span style="flex:1">'+esc(dk.url)+'</span><button id="copyDeck">คัดลอก</button>':'ยังไม่เคยสร้าง slide')+'</div></div>'+
@@ -1742,6 +1759,7 @@ body.demo .hn{color:#9A3412}
   document.addEventListener('click', function(e){
     var t=e.target;
     var nav=t.closest('#nav [data-view]'); if (nav){ var nv=nav.getAttribute('data-view'); if (nv==='tour' && S.view==='tour' && S.team && !S.demo){ goHome(); return; } setView(nv); return; }
+    if (t.closest('[data-tact]')){ var fn=toast._fn; $('toast').classList.add('hidden'); toast._fn=null; if (fn) fn(); return; }
     var kk=t.closest('[data-k]'); if (kk && kk.closest('#kover')){ kAct(kk.getAttribute('data-k'), kk); return; }
     var chb=t.closest('[data-cheer]'); if (chb){ var q=chb.getAttribute('data-cheer'); sendCheer(q || ($('cheerIn')||{}).value); return; }
     var sw=t.closest('[data-swap]');
@@ -1769,6 +1787,7 @@ body.demo .hn{color:#9A3412}
     if (t.id==='copyDeck'){ copyDeck(); return; }
     if (t.id==='logoutBtn'){ LS.del('tc_pin'); LS.del('tc_tok'); LS.del('tc_shell'); URL_TOK=''; setUrlTok(''); S.pin=''; showLock(); return; }
     if (t.id==='installBtn'){ openInstall(); return; }
+    if (t.id==='reinstallBtn'){ var lk2=appLink(); if (lk2 && isTok(S.pin)) copyText(lk2+'?d='+S.pin, 'คัดลอกแล้ว — ลิงก์นี้มีรหัสเครื่องคุณ อย่าส่งให้เพื่อน'); return; }
     if (t.id==='inviteBtn'){ var lk=appLink(); if (lk) copyText(lk, 'คัดลอกลิงก์ชวนเพื่อนแล้ว (ไม่มีรหัสเครื่องของคุณ)'); return; }
     if (t.closest('#meChip')){ if (S.demo) return; if (RO()) sheetOther(S.me); else sheetMenu(S.me); return; }
     if (t.closest('#backBtn')){ goHome(); return; }
@@ -2035,14 +2054,18 @@ body.demo .hn{color:#9A3412}
   document.addEventListener('visibilitychange', function(){ tick(true); });
   document.addEventListener('keydown', function(e){ if (e.key==='Enter' && e.target && e.target.id==='cheerIn'){ e.preventDefault(); sendCheer(e.target.value); } });
 
-  // วัดช่องว่างล่างจอ (โหมดไอคอน): ถ้า innerHeight สั้นกว่าจอจริงเท่ากับแถบเวลา → ขยาย #app ให้เต็มจอ
-  function fixFullH(){
-    var r=document.documentElement;
-    if (!standalone()){ r.style.removeProperty('--fullH'); return; }
-    var portrait=innerHeight>=innerWidth, sh=portrait?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height), gap=sh-innerHeight;
-    if (gap>0 && gap<=80) r.style.setProperty('--fullH', sh+'px'); else r.style.removeProperty('--fullH');
+  // ตรวจบั๊กช่องล่างจอ: โหมดไอคอน + หน้าเว็บวาดใต้แถบเวลา (safe top > 0) + สูงขาดไปเท่าแถบเวลาพอดี
+  function safeTop(){ var pr=document.createElement('div'); pr.style.cssText='position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top)'; document.body.appendChild(pr); var v=parseFloat(getComputedStyle(pr).paddingTop)||0; pr.remove(); return v; }
+  function checkGap(){
+    var r=document.documentElement, on=false;
+    if (standalone() && innerHeight>=innerWidth){
+      var st=safeTop(), gap=Math.max(screen.width,screen.height)-innerHeight;
+      on = st>0 && Math.abs(gap-st)<=4;
+    }
+    r.classList.toggle('iosgap', on);
+    S.iosgap=on;
   }
-  fixFullH(); window.addEventListener('resize', fixFullH); window.addEventListener('orientationchange', function(){ setTimeout(fixFullH, 300); });
+  checkGap(); window.addEventListener('resize', checkGap); window.addEventListener('orientationchange', function(){ setTimeout(checkGap, 300); });
   document.addEventListener('focusout', function(){ setTimeout(function(){ var a=document.activeElement; if ((!a || a===document.body) && (window.scrollY || document.documentElement.scrollTop)) window.scrollTo(0,0); }, 60); });
   $('tapeMq').innerHTML=Array(8).join('<span>🧪 สนามซ้อม · ข้อมูลปลอม · ไม่ส่งไปไหน</span>');
 
