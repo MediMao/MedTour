@@ -643,6 +643,12 @@ body.demo .hn{color:#9A3412}
 .pp .todo{display:block;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;font-size:14px}
 .pp .todo b{font-family:var(--mono)}
 @media(min-width:1100px){ .panel{display:flex} }
+/* v4.1.1 หลังบ้าน (เฉพาะเครื่องแอดมิน) · เต็มจอทับแอป */
+.adm{position:fixed;inset:0;z-index:95;background:var(--navy);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.adm iframe{flex:1;width:100%;border:0;background:var(--bg)}
+.adm .admload{margin:auto;color:#CBD5E1;font:600 15px var(--head);text-align:center}
+.adm .admload button{display:block;margin:14px auto 0;height:38px;padding:0 18px;border-radius:999px;background:#fff;color:var(--navy);font:600 14px var(--head)}
+.vline{cursor:default;-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body>
@@ -711,6 +717,7 @@ body.demo .hn{color:#9A3412}
 </div>
 
 <div id="mto" class="mto hidden"></div>
+<div id="adm" class="adm hidden"></div>
 <div id="mtflash" class="mtflash"></div>
 <div id="toast" class="toast hidden"></div>
 <script>
@@ -1003,7 +1010,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   var IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var IC_GRIP='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="10.5" cy="13" r="1.5"/></svg>';
 
-  var UI_BUILD='4.1.0';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
+  var UI_BUILD='4.1.1';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
   var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0, outbox:[], drafts:{} };
   var DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
   var DAY_FULL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
@@ -1948,6 +1955,13 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     if (a==='copyhn'){ tk('copy_hn', 'แผ่นดูเคส'); copyText(el.getAttribute('data-hn'), 'คัดลอก HN แล้ว'); return; }
     if (a==='demo'){ kClose(); enterDemo('key'); return; }
     if (a==='close2'){ kClose(); return; }
+    if (a==='adminok'){
+      var ap=(($('kAdm')||{}).value||'').trim(); if (!ap) return;
+      el.disabled=true; el.textContent='กำลังตรวจ…';
+      call('api_adminClaim', S.pin, ap).then(function(){ S.d.admin=true; kClose(); render(); toast('🛡 เครื่องนี้เปิดหลังบ้านได้แล้ว'); openAdmin(); })
+        .catch(function(e){ var m=(e && e.message)||String(e), er=$('kErr'); if (er) er.textContent = /ADMIN_LOCKED/.test(m)?'ใส่ผิดหลายครั้ง รอ 15 นาที':/ADMIN_PIN/.test(m)?'รหัสไม่ถูก':m; el.disabled=false; el.textContent='ยืนยัน'; });
+      return;
+    }
   }
   // คืนกุญแจ: จอเปลี่ยนทันที แล้วค่อยบอก server (อยู่ในคิวต่อจากรับกุญแจ ลำดับถูกเสมอ)
   function returnKey(t){
@@ -2382,6 +2396,8 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   function renderSettings(){
     var dk=S.d.deck;
     $('main').innerHTML='<div class="inner">'+
+      (S.d.admin && isTok(S.pin) ? '<div class="card"><h3>🛡 หลังบ้าน</h3><p class="muted">เห็นเฉพาะเครื่องนี้ · ใครทำอะไรเมื่อไหร่ · ภาพรวมการใช้งาน</p>'+
+        '<button class="btn pri" data-tool="admin" style="width:100%">เปิดหลังบ้าน</button><button class="klink" data-tool="adminleave">ถอดสิทธิ์เครื่องนี้</button></div>' : '')+
       '<div class="card"><h3>ชื่อของฉัน</h3><p class="muted">ชื่อที่เพื่อนเห็นบนกุญแจและข้อความกำลังใจ: <b>'+esc(myName()||'ยังไม่ได้ตั้ง')+'</b></p><button class="btn" data-tool="rename" style="width:100%">เปลี่ยนชื่อ</button></div>'+
       (S.iosgap ? '<div class="card" style="border-color:var(--amber-bd);background:#FFFBEB"><h3>ไอคอนนี้ติดตั้งแบบเก่า — จอเลยไม่เต็ม</h3><ol class="steps" style="font-size:14px"><li>กด <b>คัดลอกลิงก์ติดตั้งใหม่</b> (มีรหัสเครื่องนี้ ไม่ต้องใส่ PIN การ์ดอยู่ครบ)</li><li>ลบไอคอน MedTour เดิมบนหน้าจอโฮม</li><li>วางลิงก์ใน Safari → แชร์ ⬆︎ → <b>เพิ่มไปยังหน้าจอโฮม</b></li></ol><button class="btn" id="reinstallBtn" style="width:100%;margin-top:8px">คัดลอกลิงก์ติดตั้งใหม่</button></div>' : '')+
       installCard()+
@@ -2390,7 +2406,41 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
       '<div class="card"><h3>ข้อมูลผู้ป่วย</h3><p class="muted">เก็บแค่ HN ไม่เก็บชื่อ · คนมี PIN เห็น HN ได้ แต่แก้ได้เฉพาะคนถือกุญแจ · ล้างข้อมูลเคสและข้อความกำลังใจทุกวัน '+purgeHH()+' น. — อยากเก็บไว้ทบทวน ใช้ "คัดลอกเคสทั้งหมด" ในแท็บจบเวร · slide และการ์ดไม่มี HN · ชีตการ์ดเก็บแค่ว่าใครได้การ์ดใบไหน (ไม่ลบรายวัน)</p></div>'+
       '<div class="card"><h3>เครื่องนี้</h3><button class="btn" id="logoutBtn" style="width:100%;color:var(--red)">ออกจากระบบ (ล้าง PIN)</button>'+
         '<details style="margin-top:10px"><summary class="muted" style="cursor:pointer">📱 ข้อมูลหน้าจอ (ไว้แจ้งปัญหา)</summary><pre class="linkbox" style="white-space:pre-wrap;margin-top:8px">'+esc(screenInfo())+'</pre></details>'+
-        '<p class="muted" style="text-align:center;margin-top:10px">MedTour (เม็ดถั่ว) v'+esc(S.d.version)+' · UI '+UI_BUILD+'<br>© 2026 MediMao by ChiepzzGolf</p></div></div>';
+        '<p class="muted vline" data-tool="vtap" style="text-align:center;margin-top:10px">MedTour (เม็ดถั่ว) v'+esc(S.d.version)+' · UI '+UI_BUILD+'<br>© 2026 MediMao by ChiepzzGolf</p></div></div>';
+  }
+
+  /* ===== v4.1.1 หลังบ้าน: แตะเลขเวอร์ชัน 5 ครั้ง → ใส่ ADMIN_PIN ครั้งเดียว → เครื่องนี้มีปุ่ม "หลังบ้าน" ในตั้งค่า
+     server ตรวจทุกครั้งว่ารหัสเครื่องนี้อยู่ใน ADMIN_DEVICES · หน้าหลังบ้าน (Admin.html) โหลดจาก server เฉพาะตอนกดเปิด ===== */
+  var vt={ n:0, at:0 };
+  function verTap(){
+    var now=Date.now(); vt.n = now-vt.at<1500 ? vt.n+1 : 1; vt.at=now;
+    if (vt.n<5) return;
+    vt.n=0;
+    if (!isTok(S.pin)){ toast('เครื่องนี้ยังไม่ได้จำ (ใช้ PIN แบบเดิม)'); return; }
+    if (S.d.admin){ openAdmin(); return; }
+    kOpen('<h3>🛡 หลังบ้าน</h3><p class="kp">ใส่รหัสแอดมินครั้งเดียว เครื่องนี้จะเปิดหลังบ้านได้</p><input class="kin code" id="kAdm" type="password" inputmode="numeric" maxlength="20" autocomplete="off" placeholder="········"><p class="kerr" id="kErr"></p><button class="kbig pri" data-k="adminok">ยืนยัน</button><button class="klink" data-k="x">ยกเลิก</button>');
+    setTimeout(function(){ var i=$('kAdm'); if (i) i.focus(); }, 60);
+  }
+  var admHtml='';
+  function openAdmin(){
+    if (!isTok(S.pin)) return;
+    var box=$('adm'); box.classList.remove('hidden');
+    // ช่องทางให้หน้าหลังบ้าน (ใน iframe ต้นทางเดียวกัน) เรียก server ผ่านแอปนี้ · ใช้รหัสเครื่องนี้ยืนยันตัว
+    window.MT_ADMIN={ key:S.pin, call:function(fn, args){ return call.apply(null, [fn].concat(args||[])); }, close:closeAdmin };
+    if (admHtml){ showAdmin(); return; }
+    box.innerHTML='<div class="admload">กำลังเปิดหลังบ้าน…</div>';
+    call('api_adminUi', S.pin).then(function(r){ admHtml=(r && r.html)||''; if (!admHtml) throw new Error('ไม่พบหน้า Admin'); showAdmin(); })
+      .catch(function(e){
+        var m=(e && e.message)||String(e);
+        if (/ADMIN_PIN/.test(m)){ S.d.admin=false; render(); }
+        box.innerHTML='<div class="admload">'+esc(/ADMIN_PIN/.test(m)?'เครื่องนี้ไม่มีสิทธิ์หลังบ้านแล้ว':'เปิดไม่สำเร็จ: '+m)+'<button data-tool="adminclose">ปิด</button></div>';
+      });
+  }
+  function showAdmin(){ var box=$('adm'), f=document.createElement('iframe'); box.innerHTML=''; f.setAttribute('title','หลังบ้าน'); f.srcdoc=admHtml; box.appendChild(f); }
+  function closeAdmin(){ var box=$('adm'); box.classList.add('hidden'); box.innerHTML=''; }
+  function adminLeave(){
+    if (!confirm('ถอดสิทธิ์หลังบ้านของเครื่องนี้? (เปิดใหม่ได้ด้วยรหัสแอดมิน)')) return;
+    call('api_adminLeave', S.pin).then(function(){ S.d.admin=false; admHtml=''; render(); toast('ถอดสิทธิ์แล้ว'); }).catch(function(e){ toast('ไม่สำเร็จ: '+((e && e.message)||e), 3000); });
   }
 
   // จอกว้าง: แผงขวาเป็น "สิ่งที่ยังค้าง" ให้กดไปทำต่อได้ทันที
@@ -2486,6 +2536,10 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
       else if (k==='showedit'){ S.showEdit=1; S.showSel=(dev().show||[]).filter(function(id){ return dev().cards[id]; }); render(); }
       else if (k==='showsave'){ S.showEdit=0; saveShowcase((S.showSel||[]).slice(0,3)); toast('บันทึกตู้โชว์แล้ว'); }
       else if (k==='cheers') sheetCheers();
+      else if (k==='vtap') verTap();
+      else if (k==='admin') openAdmin();
+      else if (k==='adminleave') adminLeave();
+      else if (k==='adminclose') closeAdmin();
       else if (k==='kask'){ e.preventDefault(); sheetAsk(tm); }
       else if (k==='takeback') takeBack(tm||S.me);
       else if (k==='obcopy') copyText(outboxText(), 'คัดลอก '+S.outbox.length+' รายการแล้ว');
@@ -2797,7 +2851,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   var updAt=0, updNew='';
   function safeToReload(){
     var ci=$('cheerIn');
-    return idle() && !S.formOpen && !S.dragging && !S.building && !S.demo && $('kover').classList.contains('hidden') && $('mto').classList.contains('hidden') &&
+    return idle() && !S.formOpen && !S.dragging && !S.building && !S.demo && $('kover').classList.contains('hidden') && $('mto').classList.contains('hidden') && $('adm').classList.contains('hidden') &&
       $('modal').classList.contains('hidden') && !(ci && ci.value.trim()) && !(document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName));
   }
   function doReload(v){
