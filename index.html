@@ -52,7 +52,7 @@ button:active{transform:scale(.97)}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 
 /* ---------- Lock ---------- */
-#lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--navy)}
+#lock{position:fixed;inset:0;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--navy)}
 .lock-card{background:var(--card);border-radius:20px;padding:28px 24px;width:100%;max-width:340px;text-align:center}
 .lock-card h1{font:600 22px var(--head);margin:0}
 .lock-card p{margin:2px 0 18px;color:var(--mute)}
@@ -64,7 +64,8 @@ button:active{transform:scale(.97)}
 .lock-card .logo{margin:0 auto 12px;width:96px;height:96px;border-radius:26px;padding:6px;box-shadow:0 0 0 1px var(--line)}
 
 /* ---------- Shell ---------- */
-#app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+/* เต็มจอจริงทุกเครื่อง (iPhone ที่เปิดจากไอคอน วัด 100dvh ขาดไปเท่าแถบเวลาด้านบน → เกิดแถบเทาล่างจอ) */
+#app{display:flex;flex-direction:column;position:fixed;inset:0}
 /* หัวแอปแถวเดียว: ตัวตน (เวรฉัน) + วันที่ + สถานะซิงก์ — ที่เหลือไม่จำเป็นต้องเห็นตลอด */
 .topbar{flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
 .mechip{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;background:var(--me);color:#fff;font:700 15px var(--mono);white-space:nowrap}
