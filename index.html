@@ -601,7 +601,7 @@ body.demo .hn{color:#9A3412}
 .mbtns button.alt{background:transparent;color:#CBD5E1;border:1px solid #475569}
 .msum{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .mslot{position:relative;cursor:pointer}
-.mpick{transition:opacity .3s,transform .3s}.mpick.dim{opacity:.3}.mpick.chosen{transform:translateY(-10px) scale(1.04)}
+.mpick{transition:opacity .25s,transform .25s}.mpick.chosen .msz{animation:mglowp 1s ease-in-out infinite}@keyframes mglowp{50%{filter:drop-shadow(0 0 14px #FDBA74)}}.mpick.dim{opacity:.3}.mpick.chosen{transform:translateY(-10px) scale(1.04)}
 .mnew{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:3;background:#FDE68A;color:#78350F;font:700 11px var(--head);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .mshell{width:200px;height:220px;position:relative;cursor:pointer;touch-action:manipulation}
 .mshell svg{width:100%;height:100%;overflow:visible}
@@ -1058,7 +1058,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   var IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var IC_GRIP='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="10.5" cy="13" r="1.5"/></svg>';
 
-  var UI_BUILD='4.5.0';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
+  var UI_BUILD='4.5.1';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
   var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0, outbox:[], drafts:{} };
   var DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
   var DAY_FULL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
@@ -1756,15 +1756,26 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     return !!(isTok(S.pin) && !S.demo && (S.d.myCheers||{})[t] && !isDriver(t) && dev().cheerDay!==S.dd);
   }
   function pickTeam(){ return S.d.teams.filter(canPick)[0] || ''; }
+  // v4.5: ยิงคำขอไป server ทันทีที่เปิดหน้าเลือก (ระหว่างที่คนกำลังเลือก) → แตะแล้วเปิดได้เลย ไม่ต้องรอ
+  // การ์ดสุ่มที่ server อยู่แล้ว ใบไหนที่แตะก็ได้ผลเดียวกัน
   function cheerPick(t){
-    var pickHTML='<div class="mtag">ลุ้นจากเวร '+esc(t)+' · เลือก 1 ใบ</div><div class="msum">'+[0,1,2].map(function(i){ return '<div class="mslot mpick" data-i="'+i+'">'+sized(FACEDOWN, Math.min(innerWidth/3.7,150))+'</div>'; }).join('')+'</div><div class="mmsg">ขอบคุณที่ส่งกำลังใจ · ◇ 60% · ◇◇ 32% · ◇◇◇ 8%</div><div class="mbtns"><button class="alt" id="mcl">ไว้ทีหลัง</button></div>';
-    mto(pickHTML);
-    $('mcl').onclick=mtoClose;
+    var res=null, err=null, chosen=null, gone=false, t0=0;
+    keyCall('api_cheerPick', [S.pin, S.dd, t]).then(function(r){
+      res=r; applyDevice(r.device);
+      if (chosen) reveal(); else if (gone){ render(); toast('เก็บการ์ดจากเวร '+t+' เข้าสมุดแล้ว'); }
+    }, function(e){ err=e; if (chosen) fail(); else if (gone) toast(friendly(e), 3000); });
+    function reveal(){
+      var wait=Math.max(0, 450-(Date.now()-t0));   // ให้ท่ายกการ์ดเล่นจบก่อน
+      setTimeout(function(){ openPack({ items:res.items, xm:0, team:t, _cheer:1, gold:false, direct:1 }); setTimeout(render, 60); }, wait);
+    }
+    function fail(){ mtoClose(); toast(friendly(err), 3000); }
+    mto('<div class="mtag">ลุ้นจากเวร '+esc(t)+' · เลือก 1 ใบ</div><div class="msum">'+[0,1,2].map(function(i){ return '<div class="mslot mpick" data-i="'+i+'">'+sized(FACEDOWN, Math.min(innerWidth/3.7,150))+'</div>'; }).join('')+'</div><div class="mmsg" id="mpmsg">ขอบคุณที่ส่งกำลังใจ</div><div class="mbtns"><button class="alt" id="mcl">ข้าม · เก็บเข้าสมุดเลย</button></div>');
+    $('mcl').onclick=function(){ gone=true; mtoClose(); if (res){ render(); toast('เก็บการ์ดจากเวร '+t+' เข้าสมุดแล้ว'); } };
     Array.prototype.forEach.call(document.querySelectorAll('#mto .mpick'), function(el){ el.onclick=function(){
+      if (chosen) return; chosen=el; t0=Date.now();
       Array.prototype.forEach.call(document.querySelectorAll('#mto .mpick'), function(x){ x.onclick=null; x.classList.toggle('dim', x!==el); });
-      el.classList.add('chosen');
-      keyCall('api_cheerPick', [S.pin, S.dd, t]).then(function(r){ applyDevice(r.device); render(); openPack({ items:r.items, xm:0, team:t, _cheer:1, gold:false, direct:1 }); })
-        .catch(function(e){ mtoClose(); toast(friendly(e), 3000); });
+      el.classList.add('chosen'); $('mcl').style.visibility='hidden';
+      if (res) reveal(); else if (err) fail(); else $('mpmsg').textContent='กำลังเปิด…';
     }; });
   }
   /* ---- ภาพแชร์ 1080×1920 (story) — มีแค่จำนวนเคส/วันที่ ไม่มี HN/Dx ---- */
