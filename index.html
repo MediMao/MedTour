@@ -103,7 +103,7 @@ html,body{background:var(--bg)}
 .stop.on{background:#fff}
 .busi{position:absolute;bottom:4px;width:30px;height:30px;margin-left:-15px;transition:left .6s cubic-bezier(.2,.8,.2,1)}
 .busi svg{width:100%;height:100%}
-.goal{position:absolute;right:-16px;bottom:2px;font-size:15px;line-height:1}
+.goal{position:absolute;right:-8px;bottom:0;width:6px;height:18px;border-radius:1px;background:repeating-conic-gradient(#0F172A 0 25%,#fff 0 50%) 0 0/6px 6px;box-shadow:0 0 0 1px rgba(15,23,42,.25)}
 .bumpchip{position:absolute;right:8px;top:-4px;font:700 11px var(--mono);background:var(--orange);color:#fff;border-radius:999px;padding:1px 7px;animation:bump 4s ease forwards}
 
 .body{flex:1;display:flex;min-height:0}
@@ -345,7 +345,7 @@ body.dragging,body.dragging *{user-select:none;-webkit-user-select:none}
 .broad .trk i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#16A34A,#4ADE80);transition:width .5s}
 .broad .bi{position:absolute;bottom:3px;width:28px;height:28px;margin-left:-14px;transition:left .5s}
 .broad .bi svg{width:100%;height:100%}
-.broad .fl{position:absolute;right:-18px;bottom:2px;font-size:13px}
+.broad .fl{position:absolute;right:-10px;bottom:0;width:6px;height:16px;border-radius:1px;background:repeating-conic-gradient(#0F172A 0 25%,#fff 0 50%) 0 0/6px 6px;box-shadow:0 0 0 1px rgba(15,23,42,.2)}
 .bdone{display:flex;align-items:center;gap:10px;margin-top:8px;white-space:nowrap}
 .bdone>:first-child{flex:none}
 .bdone b{font:700 15px var(--head)}
@@ -359,7 +359,11 @@ body.dragging,body.dragging *{user-select:none;-webkit-user-select:none}
 .unop.ghostrow small{color:var(--mute)}
 .lhead .clr{margin-left:auto;color:var(--mute)}
 .lhead .clr + .linkbtn{margin-left:8px}
-.broad .yay{position:absolute;right:-4px;top:-18px;font-size:15px}
+.bc .go{margin-left:auto;flex:none;height:32px;padding:0 13px;border-radius:999px;background:#EEF2F7;color:var(--ink2);font:600 13px var(--head);display:inline-flex;align-items:center}
+.bc .go.me{background:var(--navy);color:#fff}
+.bc .st2{font:500 12.5px var(--head);color:var(--mute2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zsub{font:500 12.5px 'Sarabun';color:var(--mute);margin:-6px 2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.garage .zsub{color:#94A3B8}
 .row.ro .tick i{border-style:dotted}
 .cheers{margin-top:14px}
 .cheers h4{font:600 13px var(--head);color:var(--mute2);margin:0 4px 6px}
@@ -1023,7 +1027,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   var IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var IC_GRIP='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="10.5" cy="13" r="1.5"/></svg>';
 
-  var UI_BUILD='4.4.0';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
+  var UI_BUILD='4.4.1';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
   var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0, outbox:[], drafts:{} };
   var DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
   var DAY_FULL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
@@ -1844,7 +1848,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   // ---- หน้า "คืนนี้" (หน้าแรก) ----
   function broad(st, key){
     var p=st.total ? Math.round(st.done/st.total*100) : 0;
-    return '<div class="broad" data-rk="'+key+'" data-p="'+p+'"><div class="trk"><i style="width:'+p+'%"></i></div><div class="bi" style="left:'+p+'%">'+BUS+'</div><span class="fl">🏁</span>'+(p===100?'<span class="yay">🎉</span>':'')+'</div>';
+    return '<div class="broad" data-rk="'+key+'" data-p="'+p+'"><div class="trk"><i style="width:'+p+'%"></i></div><div class="bi" style="left:'+p+'%">'+BUS+'</div><span class="fl"></span></div>';
   }
   // ป้ายทะเบียนไทย (ขาว ขอบดำ) — เลขเวร + "ศิริราช" · สนามซ้อม = "ทดลอง"
   function plateSVG(t, h, toy){
@@ -1885,29 +1889,33 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   // แตะได้ทั้งรถและปุ่ม (เป้าใหญ่ · คนชอบแตะรูป) — ปุ่มยังอยู่เพื่อบอกว่าแตะแล้วได้อะไร
   function bay(t){
     var k=K(t), st=stats(t), fin=st.total>0 && st.done===st.total, led, tool, label, cls, o={};
-    if (!k){ led='ว่าง · รอคนขับ'; tool='ktake'; cls='org'; label='🔑 ฉันอยู่เวรนี้'; }
-    else if (k.you){ led=fin?'ถึงเส้นชัย 🎉':'คุณขับ'; o={ driver:true, lights:true }; tool='kopen'; cls=''; label='เข้ากระดาน ›'; }
-    else { led=fin?k.name+' ถึงเส้นชัย 🎉':k.name+' ขับ'; o={ driver:true, lights:true }; tool='kother'; cls='ghost'; label='ฉันอยู่เวรนี้'; }
+    if (!k){ led='ว่าง · รอคนขับ'; tool='ktake'; cls='org'; label='ฉันอยู่เวรนี้'; }
+    else if (k.you){ led=fin?'ถึงเส้นชัยแล้ว':'คุณขับ'; o={ driver:true, lights:true }; tool='kopen'; cls=''; label='เข้ากระดาน ›'; }
+    else { led=k.name+' ขับ'; o={ driver:true, lights:true }; tool='kother'; cls='ghost'; label='ฉันอยู่เวรนี้'; }
     o.led=led;
     return '<div class="bay" role="button" tabindex="0" data-bay="'+esc(t)+'" data-tool="'+tool+'" data-team="'+esc(t)+'">'+busFront(t,o)+'<span class="kb '+cls+'">'+esc(label)+'</span></div>';
   }
   function busCard(t){
     var k=K(t), st=stats(t), pl=plateSVG(t,26);
-    if (!k && !st.total) return '<div class="bc off"><div class="r">'+pl+'<span class="nm">รอคนขับ</span></div></div>';
-    var who = k ? (k.you ? 'คุณ' : esc(k.name)) : 'ไม่มีคนขับ';
-    var cheer=((S.d.cheerCount||{})[t])||0;
-    var right = st.done+'/'+st.total+(cheer?' · 💬 '+cheer:'');   // v4.3: ไม่มี "จบเวรแล้ว" · ถั่วถึงเส้นชัย = รับครบ · เปิดเตียงเพิ่ม = ถอยกลับเอง
+    if (!k && !st.total) return '<div class="bc off"><div class="r">'+pl+'<span class="nm">ยังไม่มีคนขับ</span></div></div>';
+    var mine = !!(k && k.you);
+    var who = k ? (mine ? 'เวรของคุณ' : esc(k.name)+' ขับ') : 'ไม่มีคนขับ';
+    var cheer=((S.d.cheerCount||{})[t])||0, fin=st.total>0 && st.done===st.total;
+    var sub = (fin ? 'ถึงเส้นชัยแล้ว · ' : '')+'รับแล้ว '+st.done+'/'+st.total+(cheer?' · กำลังใจ '+cheer:'');
+    var right = '<span class="go'+(mine?' me':'')+'">'+(mine?'เข้ากระดาน ›':'ดู · เชียร์ ›')+'</span>';
     var body = broad(st, 'h'+t);
     var shw='';   // v4.4: ไม่มีตู้โชว์บนหน้าแรก
-    return '<button class="bc" data-tool="kopen" data-team="'+esc(t)+'"><div class="r">'+pl+'<span class="nm">'+who+'</span><span class="st">'+right+'</span></div>'+body+shw+
+    return '<button class="bc" data-tool="kopen" data-team="'+esc(t)+'"><div class="r">'+pl+'<div style="min-width:0"><span class="nm" style="display:block">'+who+'</span><div class="st2">'+sub+'</div></div>'+right+'</div>'+body+shw+
       (k && k.log ? '<div class="log">'+esc(k.log)+'</div>' : '')+'</button>';
   }
   function renderHome(){
     var d=S.d, h='<div class="inner home">';   // v4.3: หน้าแรก = รถเวร + ความคืบหน้าเท่านั้น (เรื่องการ์ดย้ายไปแท็บสมุด)
     h+='<h2 class="ttl">คืนนี้</h2>';
     if (!S.ready) h+='<div class="loading">กำลังโหลด…</div>';
-    h+='<div class="garage"><div class="zh">🔑 คนอยู่เวร<span>ลานจอดรถ · กุญแจเวรละดอก</span></div><div class="gg">'+d.teams.map(bay).join('')+'</div></div>';
-    h+='<div class="zh light">👀 ทุกคน<span>นั่งดู · เชียร์ · ลองขับ</span></div>'+d.teams.map(busCard).join('');
+    // v4.4.1: แยกให้ชัด 2 บทบาท — คนอยู่เวรจริง (คนขับ) / เพื่อน (กองเชียร์)
+    h+='<div class="garage"><div class="zh">สำหรับคนอยู่เวรคืนนี้</div><div class="zsub">กดเฉพาะเวรที่คุณอยู่จริง · ลงเคส ทำ slide</div><div class="gg">'+d.teams.map(bay).join('')+'</div></div>';
+    h+='<div class="zh light">สำหรับเพื่อน · กองเชียร์</div><div class="zsub">ดูความคืบหน้า ส่งกำลังใจ · ได้ลุ้นการ์ดวันละ 1 ใบ</div>'+d.teams.map(busCard).join('');
+    h+='<div class="zh light" style="margin-top:18px">ลองเล่น</div>';
     h+='<button class="bc demo" data-tool="demo"><div class="r"><span style="width:40px;height:40px;flex:none;display:block">'+TOYBUS+'</span><div style="min-width:0"><b class="nm" style="display:block;color:var(--ink)">ลองขับในสนามซ้อม</b><span style="font-size:13px;color:var(--mute)">รถของเล่น ข้อมูลปลอม กดได้ทุกอย่าง</span></div><span class="cta">เริ่ม ›</span></div></button>';
     $('main').innerHTML=h+'</div>';
   }
@@ -2157,11 +2165,6 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   function cheerItem(m){ return '<div class="ci"><time>'+cheerTime(m.at)+'</time><div><b>'+esc(m.name)+'</b> '+esc(m.text)+(m.sending?'<em>กำลังส่ง…</em>':'')+'</div></div>'; }
   function teamCheers(t){ return ((S.d.cheers)||[]).filter(function(c){ return c.team===t; }); }
   // กล่องกำลังใจ: สูงคงที่ เลื่อนข้างใน (ไม่ดันหน้าลง) · ใหม่สุดอยู่บน · มีเวลา
-  function cheersHTML(t){
-    var ms=teamCheers(t).slice().reverse();
-    if (!ms.length) return RO() && !S.demo ? '<div class="cheers"><div class="cbh">💬 กำลังใจ</div><div class="cempty">ยังไม่มีใครเชียร์ — เป็นคนแรกเลย</div></div>' : '';
-    return '<div class="cheers"><div class="cbh">💬 กำลังใจจากเพื่อน<span>'+ms.length+'</span></div><div class="cl">'+ms.map(cheerItem).join('')+'</div></div>';
-  }
   function sheetCheers(){
     var ms=teamCheers(S.team); S.readCh[S.dd+S.team]=ms.length;
     tk('cheers_open', ms.length+' ข้อความ');
@@ -2294,9 +2297,9 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
           (c.hn?'<span class="tcp" role="button" aria-label="คัดลอก HN" data-act="copyhn" data-id="'+esc(c.id)+'">'+IC_COPY+'</span>':'<span></span>')+'</button>';
       }).join('');
     });
-    if (!cs.length) h+='<p class="tkemp" style="text-align:center;margin:18px 0 8px">ยังไม่มีเคส · มาเชียร์ไว้ก่อนได้</p>';
+    if (!cs.length) h+='<p class="tkemp" style="text-align:center;margin:18px 0 8px">ยังไม่มีเคส · ส่งกำลังใจไว้ก่อนได้ที่แถบด้านล่าง</p>';
     else if (empty.length) h+='<p class="tkemp">วอร์ดที่ยังว่าง: '+empty.map(esc).join(' · ')+'</p>';
-    h+='<p class="tkhint">แตะเคสเพื่อดูรายละเอียด · แตะ ⧉ เพื่อคัดลอก HN</p></div>'+cheersHTML(t);
+    h+='<p class="tkhint">แตะเคสเพื่อดูรายละเอียด · แตะ ⧉ เพื่อคัดลอก HN</p></div>';   // v4.4.1: กำลังใจอ่านที่ปุ่มบนแถบความคืบหน้า · เขียนที่แถบล่าง (เหมือนคนขับ)
     if (k) h+='<p class="footnote">อยู่เวรนี้ด้วย? <a href="#" class="tklink" data-tool="kask" data-team="'+esc(t)+'">รับกุญแจต่อจาก '+esc(k.name)+'</a></p>';
     $('main').innerHTML=h+'</div>';
   }
@@ -2372,20 +2375,20 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   function progHTML(st){
     var total=st.total, done=st.done, rem=total-done, pct= total ? done/total : 0, msg, cls='';
     if (!total) msg='เริ่มทัวร์ได้เลย';
-    else if (!rem){ msg='ถึงเส้นชัย 🎉'; cls=' done'; }
-    else if (rem===1) msg='ป้ายสุดท้าย 🔥';
+    else if (!rem){ msg='ถึงเส้นชัยแล้ว'; cls=' done'; }
+    else if (rem===1) msg='ป้ายสุดท้าย';
     else if (pct>=0.75) msg='ใกล้ถึงแล้ว';
-    else if (pct>=0.5) msg='เกินครึ่งทาง 💪';
+    else if (pct>=0.5) msg='เกินครึ่งทาง';
     else msg='อีก '+rem+' ป้าย';
     var nx=RO() ? null : myLines().filter(function(c){ return !c.pending && !c.received; })[0];
     var stops=''; if (total && total<=40) for (var k=1;k<=total;k++) stops+='<i class="stop'+(k<=done?' on':'')+'" style="left:'+(k/total*100)+'%"></i>';
     var bump = S.bump && Date.now()-S.bump.at<4000 ? '<span class="bumpchip">+'+S.bump.n+' ป้ายใหม่</span>' : '';
     var nch=teamCheers(S.me).length, unread=!RO() && nch>(S.readCh[S.dd+S.me]||0);
     return '<div class="prog-in"><div class="prog-row"><div class="prog-n">'+done+'<small> / '+total+'</small></div><div class="prog-msg'+cls+'">'+msg+'</div>'+
-      (nch?'<button class="cc'+(unread?' new':'')+'" data-tool="cheers" aria-label="กำลังใจ">💬 '+nch+'</button>':'')+
+      (nch?'<button class="cc'+(unread?' new':'')+'" data-tool="cheers" aria-label="กำลังใจ">กำลังใจ '+nch+'</button>':'')+
       (nx?'<button class="nextbtn" data-next="'+esc(nx.id)+'">ไปกันต่อ <b>'+esc(wardShort(nx.ward))+' · '+esc(nx.hn||'ไม่มี HN')+'</b> ›</button>':'')+'</div>'+
       '<div class="road">'+bump+'<div class="track"><div class="fill" style="width:'+(pct*100)+'%"></div></div>'+stops+
-      '<div class="busi" style="left:'+(pct*100)+'%">'+(S.demo?TOYBUS:BUS)+'</div><span class="goal">🏁</span></div></div>';
+      '<div class="busi" style="left:'+(pct*100)+'%">'+(S.demo?TOYBUS:BUS)+'</div><span class="goal"></span></div></div>';
   }
 
   // ---- รายการเคส ----
