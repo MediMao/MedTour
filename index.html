@@ -574,7 +574,7 @@ body.demo .hn{color:#9A3412}
   var IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var IC_GRIP='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="10.5" cy="13" r="1.5"/></svg>';
 
-  var UI_BUILD='3.1.3';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
+  var UI_BUILD='3.1.4';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
   var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0 };
   var DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
   var DAY_FULL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
@@ -1487,7 +1487,8 @@ body.demo .hn{color:#9A3412}
   function enterDemo(){
     if (S.demo) return;
     var t=driving() || S.team || S.d.teams[0], d=S.d;
-    S.demo={ saved:{ cases:d.cases, overrides:d.overrides, ready:d.ready, keys:d.keys, closed:d.closed, cheers:d.cheers, cheerCount:d.cheerCount }, team:S.team, view:S.view };
+    S.demo={ saved:{ cases:d.cases, overrides:d.overrides, ready:d.ready, keys:d.keys, closed:d.closed, cheers:d.cheers, cheerCount:d.cheerCount, teamTheme:d.teamTheme }, team:S.team, view:S.view };
+    d.teamTheme=JSON.parse(JSON.stringify(d.teamTheme||{}));   // สนามซ้อม: เปลี่ยนสีเล่นได้ แต่เป็นสำเนา ออกแล้วกลับสีจริง
     d.cases=demoCases(t); d.overrides=JSON.parse(JSON.stringify(d.overrides||{})); d.ready={}; d.closed={}; d.cheers=[]; d.cheerCount={};
     d.keys={}; d.keys[t]={ name:myName()||'คุณ', you:true, n:1, at:'', log:'' };
     S.sig=sigOf(d); openBoard(t); toast('🧪 เข้าสนามซ้อม · กดได้ทุกอย่าง ไม่กระทบใคร');
@@ -1905,8 +1906,9 @@ body.demo .hn{color:#9A3412}
   }
   function setTheme(team, id){
     if (!isDriver(team)){ toast('เปลี่ยนสีได้เฉพาะคนขับเวรนี้'); return; }
-    if (S.demo){ toast('โหมดลองขับ · ไม่เปลี่ยนสีจริง'); return; }
-    S.d.teamTheme[team]=id; shellSave(S.d);
+    S.d.teamTheme[team]=id;
+    if (S.demo){ if (!S.demo.themeHint){ S.demo.themeHint=1; toast('🧪 สีของสนามซ้อม · slide จริงไม่เปลี่ยน'); } }
+    else shellSave(S.d);
     var box=document.querySelector('.slides[data-slteam="'+team+'"]'); if (box){ box.setAttribute('style', tvars(themeOf(team))); var xm=themeOf(team).id==='xmas';
       Array.prototype.forEach.call(box.querySelectorAll('.sl-bar'), function(b){ b.classList.toggle('xm', xm); var tt=b.textContent.replace(/❄/g,''); b.innerHTML=xm?'<span class="sn">❄</span>'+esc(tt)+'<span class="sn">❄</span>':esc(tt); });
       Array.prototype.forEach.call(box.querySelectorAll('.sl-strip'), function(b){ b.classList.toggle('xm', xm); }); }
