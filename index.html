@@ -432,7 +432,7 @@ body.dockon .toast{bottom:calc(190px + env(safe-area-inset-bottom))}
 .gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px}
 .bay{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 .bay .bf{width:100%;max-width:150px;height:auto;display:block}
-.bay .kb{margin-left:0;width:100%;max-width:150px;height:38px;padding:0 10px;overflow:hidden;text-overflow:ellipsis}
+.bay .kb{margin-left:0;width:100%;max-width:150px;height:38px;padding:0 10px;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center}
 .kb.done{background:transparent;color:#86EFAC;border:1px dashed #166534}
 .bf .glow{opacity:0;transition:opacity .3s}.bf.on .glow{opacity:1}
 .bf .hl{transition:fill .25s}
@@ -489,6 +489,63 @@ body.demo .hn{color:#9A3412}
 .sw.x{background:linear-gradient(135deg,#165B33 0 54%,transparent 54%),repeating-linear-gradient(-45deg,#C8102E 0 4px,#fff 4px 8px)}
 .sw.x .xt{position:absolute;top:-8px;right:-12px;font:700 9px var(--head);background:#B3122E;color:#fff;border-radius:999px;padding:1px 5px;z-index:1}
 
+/* ---------- v3.2: หน้าเวรเพื่อน = "ตั๋วรถ" อ่านอย่างเดียว (กระดาษครีม เส้นปรุ ไม่มีช่องติ๊ก/ปุ่ม) ต่างจากหน้ากรอกตั้งแต่แวบแรก ---------- */
+.tk{position:relative;background:#FFFDF7;border-radius:20px;padding:0 0 12px;color:var(--ink2);box-shadow:0 1px 2px rgba(15,23,42,.06),0 10px 28px rgba(15,23,42,.07);border:1px solid #F1E9D8}
+.tkh{display:flex;align-items:center;gap:10px;padding:14px 16px 12px;white-space:nowrap;border-radius:20px 20px 0 0;background:linear-gradient(180deg,var(--tkbg,#FFF7ED),#FFFDF7)}
+.tkh .t{min-width:0}
+.tkh b{display:block;font:700 16px var(--head);color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.tkh small{display:block;font:500 12px 'Sarabun';color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.tkh .ro{margin-left:auto;flex:none;font:700 11px var(--head);color:var(--mute);border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px}
+.tkperf{position:relative;height:16px;margin:0 -1px}
+.tkperf:before{content:"";position:absolute;left:18px;right:18px;top:7px;border-top:2px dashed #E7DCC6}
+.tkperf:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0 50%,var(--bg) 8px,transparent 8.5px),radial-gradient(circle at 100% 50%,var(--bg) 8px,transparent 8.5px)}
+.tkst{display:flex;padding:2px 10px 4px}
+.tkst div{flex:1;text-align:center;border-left:1px solid #EFE6D3}
+.tkst div:first-child{border-left:0}
+.tkst b{display:block;font:700 24px/1.1 var(--head);color:var(--ink)}
+.tkst span{font:600 11.5px var(--head);color:var(--mute)}
+.tkw{display:flex;align-items:baseline;gap:8px;margin:14px 16px 2px;font:700 13px var(--head);color:var(--tkc,var(--ink2))}
+.tkw i{font:600 11px var(--mono);font-style:normal;color:var(--mute2)}
+.tkw em{margin-left:auto;font:600 11.5px var(--head);font-style:normal;color:var(--mute2)}
+.tkr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;width:calc(100% - 20px);margin:0 10px;text-align:left;padding:9px 6px;border-top:1px dotted #E7DCC6;color:inherit;border-radius:8px}
+.tkr:active{background:#FBF3E2}
+.tkr .h{font:700 16px var(--mono);color:var(--ink);letter-spacing:.4px}
+.tkr .vx{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tkr .vx small{color:var(--mute2)}
+.tkr .mr{font:700 10px var(--mono);background:var(--orange);color:#fff;border-radius:5px;padding:1px 5px;margin-right:4px}
+.tkr .tcp{width:38px;height:34px;margin:-6px -4px -6px 0;display:flex;align-items:center;justify-content:center;border-radius:10px;color:var(--mute2)}
+.tkr .tcp svg{width:17px;height:17px}
+.tkr .tcp:active{background:#F1E9D8;color:var(--ink)}
+.tkr.slot .h{color:var(--mute2);font-weight:600}
+.tkemp{font-size:12.5px;color:var(--mute);margin:12px 16px 0}
+.tkhint{font-size:11.5px;color:var(--mute2);text-align:center;margin:10px 0 0}
+.tklink{color:var(--blue);font-weight:600}
+/* ---------- v3.2: ข้อมูลไม่หาย (ร่าง + กล่องยังไม่ได้บันทึก) ---------- */
+.obx{background:#FFFBEB;border:1.5px solid var(--amber-bd);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.obx b{display:block;font:700 15px var(--head);color:var(--amber-ink)}
+.obx small{display:block;color:var(--amber-ink);font-size:13px;margin:2px 0 8px}
+.obx .it{font:600 13px var(--mono);color:var(--ink2);background:#fff;border-radius:8px;padding:6px 10px;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obx .bs{display:flex;gap:8px;margin-top:8px}
+.obx .bs button{flex:1;height:40px;border-radius:12px;font:600 14px var(--head);background:#fff;border:1px solid var(--amber-bd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+.obx .bs button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.obx .drop{display:block;margin:8px auto 0;font:600 12.5px var(--head);color:var(--mute)}
+.tag.draft{background:#EDE9FE;color:#6D28D9;border:1px solid #C4B5FD}
+.dnote{display:flex;align-items:center;gap:8px;background:#EDE9FE;color:#5B21B6;border-radius:10px;padding:8px 10px;font-size:13px;margin:0 0 8px}
+.dnote button{margin-left:auto;font:600 12.5px var(--head);color:#5B21B6;text-decoration:underline}
+/* ---------- v3.2: ทางเลือกในแผ่นกุญแจ + แตะรถได้ ---------- */
+.choice{display:block;width:100%;text-align:left;border-radius:16px;padding:13px 16px;margin-top:10px;border:1.5px solid var(--line);background:#fff}
+.choice b{display:block;font:700 16px var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.choice small{color:var(--mute);font-size:13px}
+.choice.pri{background:var(--navy);border-color:var(--navy);color:#fff}.choice.pri small{color:#CBD5E1}
+.choice.play{background:#FFF7ED;border:1.5px dashed #FDBA74}
+.kcard{display:flex;gap:10px;align-items:center;background:var(--line2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px;white-space:nowrap}
+.kcard b{display:block;font:600 15px var(--head);overflow:hidden;text-overflow:ellipsis}
+.kcard small{color:var(--mute);font-size:13px}
+.ksteps{margin:0 0 10px;padding-left:20px;font-size:14px;color:var(--ink2);line-height:1.6}
+.bay{cursor:pointer;border-radius:16px;padding:4px 0;-webkit-user-select:none;user-select:none}
+.bay .bf{transition:transform .15s}
+.bay:active .bf{transform:translateY(3px) scale(.97)}
+
 /* panel (จอกว้าง) */
 .pp{padding:18px}
 .pp h3{font:600 14px var(--head);color:var(--mute);margin:0 0 10px}
@@ -543,7 +600,7 @@ body.demo .hn{color:#9A3412}
 <!-- ฟอร์มเคส: กล่องเดียวจบ — บนเส้น = ข้อมูลจากไลน์ (มาจาก → HN → เพศ → อายุ), ใต้เส้น = หลังไปดูคนไข้ -->
 <div id="form" class="hidden">
   <div class="fh"><h2 id="formTitle">เคสใหม่</h2><button class="icb hidden" id="fCopy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg> คัดลอกเคส</button><button class="del hidden" id="fDelete">ลบ</button></div>
-  <div class="fb"><div class="fbox">
+  <div class="fb"><div class="dnote hidden" id="fDraft">✏️ ร่างที่ยังไม่ได้บันทึก<button type="button" id="fDropDraft">ทิ้งร่าง</button></div><div class="fbox">
     <div class="g"><div class="lab">วอร์ด</div><div class="wrow" id="fWards"></div></div>
     <div class="g"><div class="lab">มาจาก</div><div class="fromrow"><div class="chips" id="fromChips"></div><input id="fFrom" list="fromList" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="อื่นๆ"></div><datalist id="fromList"></datalist></div>
     <div class="g idrow">
@@ -574,8 +631,8 @@ body.demo .hn{color:#9A3412}
   var IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var IC_GRIP='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="10.5" cy="13" r="1.5"/></svg>';
 
-  var UI_BUILD='3.1.6';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
-  var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0 };
+  var UI_BUILD='3.2.0';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
+  var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0, outbox:[], drafts:{} };
   var DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
   var DAY_FULL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
   var MON_TH = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
@@ -747,6 +804,7 @@ body.demo .hn{color:#9A3412}
     return call('api_bootstrap', S.pin, null).then(function(d){
       d.ready = d.ready || {};
       S.d=d; S.dd=d.dutyDate; S.cache={}; S.result=null; S.bump=null; S.cache[S.dd]={ cases:d.cases, overrides:d.overrides, ready:d.ready };
+      keepLoad();   // v3.2: ร่าง + รายการยังไม่ได้บันทึก ของวันนี้ (เก็บในเครื่อง)
       S.ready=true; S.lastSync=new Date(); shellSave(d);
       S.sig=sigOf(d);
       d.keys=d.keys||{}; d.closed=d.closed||{}; d.cheers=d.cheers||[]; d.cheerCount=d.cheerCount||{};
@@ -793,7 +851,11 @@ body.demo .hn{color:#9A3412}
         syncUI(); if (Q.length) pump(); else refresh(true);
         return;
       }
-      if (m.indexOf('NOT_DRIVER')>=0){ Q=[]; qFails=0; toast('คุณไม่ได้ถือกุญแจเวรนี้แล้ว — ดูได้อย่างเดียว', 3500); syncUI(); refresh(true); return; }
+      if (m.indexOf('NOT_DRIVER')>=0){   // v3.2: ไม่ได้เป็นคนขับแล้ว → เก็บงานที่ยังไม่ถึง server ไว้ในกล่อง "ยังไม่ได้บันทึก" ไม่ทิ้ง
+        var rest=Q; Q=[]; qFails=0;
+        rest.forEach(function(o){ if (o.cb){ try{ o.cb.err && o.cb.err(e); }catch(x){} } else if (OB_FN[o.fn]) S.outbox.push({ fn:o.fn, args:o.args }); });
+        keepSave(); syncUI(); render(); refresh(true); return;
+      }
       qFails++;
       if (qFails>=3){
         Q.shift(); qFails=0; toast('บันทึกไม่สำเร็จ ('+m+') — โหลดข้อมูลล่าสุดแทน', 3500);
@@ -828,7 +890,7 @@ body.demo .hn{color:#9A3412}
     S.lastSync=new Date(); S.loadingDay=false;
     syncUI();
     var now=driving();
-    if (before && before!==now && S.ready){ var kk=K(before); toast(kk ? '🔑 '+kk.name+' ยึดกุญแจเวร '+before+' แล้ว · คุณเป็นผู้โดยสาร' : 'คืนกุญแจเวร '+before+' แล้ว', 4000); }
+    if (before && before!==now && S.ready){ if (K(before)) setTimeout(function(){ lostSheet(before); }, 0); else toast('คืนกุญแจเวร '+before+' แล้ว', 3000); }
     if (now){   // คนขับ: มีกำลังใจใหม่ → เด้งบอก
       var mine=S.d.cheers.filter(function(c){ return c.team===now; }), seen=S.seenCheers[S.dd+now];
       var newCh = seen!=null && mine.length>seen ? mine[mine.length-1] : null;
@@ -1227,20 +1289,20 @@ body.demo .hn{color:#9A3412}
       '<rect x="16" y="154" width="128" height="9" rx="4.5" fill="#334155"/><rect x="24" y="162" width="22" height="16" rx="4" fill="#0F172A"/><rect x="114" y="162" width="22" height="16" rx="4" fill="#0F172A"/></svg>';
     return s;
   }
+  // แตะได้ทั้งรถและปุ่ม (เป้าใหญ่ · คนชอบแตะรูป) — ปุ่มยังอยู่เพื่อบอกว่าแตะแล้วได้อะไร
   function bay(t){
-    var k=K(t), cl=(S.d.closed||{})[t], led, btn, o={};
-    if (cl){ led='จบเวร 🏁'; o={ driver:!!k, sleep:true };
-      btn = k && k.you ? '<button class="kb done" data-tool="kopen" data-team="'+esc(t)+'">🫘 ถั่วของคุณ</button>' : '<button class="kb done" data-tool="kopen" data-team="'+esc(t)+'">จบเวรแล้ว</button>'; }
-    else if (!k){ led='รอคนขับ'; btn='<button class="kb org" data-tool="ktake" data-team="'+esc(t)+'">🔑 รับกุญแจ</button>'; }
-    else if (k.you){ led=k.name+' ขับ'; o={ driver:true, lights:true }; btn='<button class="kb" data-tool="kopen" data-team="'+esc(t)+'">ขับต่อ ›</button>'; }
-    else { led=k.name+' ขับ'; o={ driver:true, lights:true }; btn='<button class="kb ghost" data-tool="kother" data-team="'+esc(t)+'">ไม่ใช่'+esc(k.name)+'?</button>'; }
+    var k=K(t), cl=(S.d.closed||{})[t], led, tool, label, cls, o={};
+    if (cl){ led='จบเวร 🏁'; o={ driver:!!k, sleep:true }; tool='kopen'; cls='done'; label = k && k.you ? '🫘 ถั่วของคุณ' : 'จบเวรแล้ว'; }
+    else if (!k){ led='ว่าง · รอคนขับ'; tool='ktake'; cls='org'; label='🔑 ฉันอยู่เวรนี้'; }
+    else if (k.you){ led='คุณขับ'; o={ driver:true, lights:true }; tool='kopen'; cls=''; label='เข้ากระดาน ›'; }
+    else { led=k.name+' ขับ'; o={ driver:true, lights:true }; tool='kother'; cls='ghost'; label='ฉันอยู่เวรนี้'; }
     o.led=led;
-    return '<div class="bay" data-bay="'+esc(t)+'">'+busFront(t,o)+btn+'</div>';
+    return '<div class="bay" role="button" tabindex="0" data-bay="'+esc(t)+'" data-tool="'+tool+'" data-team="'+esc(t)+'">'+busFront(t,o)+'<span class="kb '+cls+'">'+esc(label)+'</span></div>';
   }
   function busCard(t){
     var k=K(t), st=stats(t), cl=(S.d.closed||{})[t], pl=plateSVG(t,26);
     if (!k && !st.total && !cl) return '<div class="bc off"><div class="r">'+pl+'<span class="nm">รอคนขับ</span></div></div>';
-    var who = k ? esc(k.name)+(k.you?' (คุณ)':'') : 'ไม่มีคนขับ';
+    var who = k ? (k.you ? 'คุณ' : esc(k.name)) : 'ไม่มีคนขับ';
     var cheer=((S.d.cheerCount||{})[t])||0;
     var right = (cl ? 'จบเวรแล้ว' : st.done+'/'+st.total)+(cheer?' · 💬 '+cheer:'');
     var body = cl ? '<div class="bdone"><div>'+beanSVG(beanById(cl.bean))+'</div><div><b>'+esc(beanById(cl.bean).name)+'</b> <span style="color:var(--mute2);font-size:13px">'+cl.count+' เคส</span></div></div>' : broad(st, 'h'+t);
@@ -1267,20 +1329,39 @@ body.demo .hn{color:#9A3412}
     var o=$('kover'); o.classList.toggle('still', !!keep); o.classList.remove('hidden');
   }
   function kClose(){ $('kover').classList.add('hidden'); S.kx=null; }
-  function kDots(n){ var h='<div class="kdots">'; for (var i=1;i<=4;i++) h+='<i class="'+(i<=n?'on':'')+'"></i>'; return h+'</div>'; }
   function holdBtn(kind, label, cls, ms){ ms=ms||600; return '<button class="hold '+(cls||'')+'" data-hold="'+kind+'" data-ms="'+ms+'" style="--d:'+(ms/1000)+'s"><i></i><span>'+label+'</span></button>'; }
+  // ทางเข้า: ของจริง vs ลองเล่น แยกกันตั้งแต่แรก (กันเพื่อนกดเล่นในเวรจริง)
   function sheetTake(t){
     S.kx={ t:t };
-    kOpen('<div class="sbus">'+busFront(t,{ led:'รอคนขับ' })+'</div><h3 class="c">คืนนี้คุณขับรถ '+esc(t)+'?</h3><p class="kp c">คนขับ = คนอยู่เวร · ทั้งรุ่นเห็นชื่อคุณ</p>'+
+    kOpen('<div class="sbus">'+busFront(t,{ led:'ว่าง · รอคนขับ' })+'</div><h3 class="c">รถเวร '+esc(t)+'</h3>'+
+      '<button class="choice pri" data-k="real"><b>🔑 ฉันอยู่เวร '+esc(t)+' จริง</b><small>เคสที่ลงจะขึ้น slide จริง · ทั้งรุ่นเห็นชื่อคุณ</small></button>'+
+      '<button class="choice play" data-k="demo"><b>🧪 แค่อยากลองเล่น</b><small>สนามซ้อม · ข้อมูลปลอม · ไม่กระทบใคร</small></button>'+
+      '<button class="klink" data-k="x">ไม่ใช่ ฉันแค่ดู</button>');
+  }
+  function sheetTakeName(t){
+    S.kx={ t:t };
+    kOpen('<div class="sbus">'+busFront(t,{ led:'ว่าง · รอคนขับ' })+'</div><h3 class="c">เป็นคนขับเวร '+esc(t)+'</h3><p class="kp c">คนขับแก้ข้อมูลเวรนี้ได้ · คนอื่นดูอย่างเดียว</p>'+
       '<label class="klab" for="kName">ชื่อที่เพื่อนเห็น</label><input class="kin" id="kName" maxlength="20" autocomplete="off" value="'+esc(myName())+'" placeholder="ชื่อเล่น">'+
-      holdBtn('take','กดค้างเพื่อสตาร์ทรถ 🔑')+'<button class="klink" data-k="x">ไม่ใช่ ฉันแค่ดู</button>');
+      holdBtn('take','กดค้างเพื่อสตาร์ทรถ 🔑')+'<button class="klink" data-k="x">ยกเลิก</button>');
   }
   function sheetOther(t){
     var k=K(t); if (!k) return sheetTake(t);
     S.kx={ t:t };
-    kOpen('<h3>'+esc(k.name)+'ขับรถ '+esc(t)+' อยู่</h3><p class="kp">คุณคือใครในรถคันนี้?</p>'+
-      '<button class="kbig" data-k="join">ฉันคือ'+esc(k.name)+' · ใช้อีกเครื่อง</button>'+
-      '<button class="kbig" data-k="s1">ฉันอยู่เวรนี้ ไม่ใช่'+esc(k.name)+'</button><button class="klink" data-k="x">ฉันแค่นั่งดู</button>');
+    kOpen('<h3>'+esc(k.name)+' เป็นคนขับเวร '+esc(t)+' อยู่</h3><p class="kp">คุณคือ…</p>'+
+      '<button class="choice" data-k="join"><b>ฉันคือ '+esc(k.name)+' · ใช้อีกเครื่อง</b><small>ใส่รหัส 4 หลักจากเครื่องที่กำลังขับ</small></button>'+
+      '<button class="choice pri" data-k="ask"><b>ฉันอยู่เวรนี้ด้วย · รับกุญแจต่อ</b><small>ได้ทันที · '+esc(k.name)+' จะเห็น และเอาคืนได้ถ้ากดผิด</small></button>'+
+      '<button class="choice play" data-k="demo"><b>🧪 แค่อยากลองเล่น</b><small>ไปสนามซ้อม</small></button>'+
+      '<button class="klink" data-k="x">แค่นั่งดู</button>');
+  }
+  // รับกุญแจต่อ: ได้ทันที ไม่ต้องรอใคร · ก่อนกดเห็นว่าคนขับเดิมยังใช้งานอยู่ไหม (กันกดผิด) · คนเดิมเอาคืนได้แตะเดียว
+  function sheetAsk(t){
+    var k=K(t); if (!k) return sheetTake(t);
+    var st=stats(t), la=lastActive(t); S.kx={ t:t };
+    kOpen('<h3>รับกุญแจเวร '+esc(t)+' ต่อจาก '+esc(k.name)+'?</h3>'+
+      '<div class="kcard">'+plateSVG(t,30)+'<div style="min-width:0"><b>🔑 '+esc(k.name)+' ขับอยู่</b><small>'+(la?la+' · ':'')+'รับแล้ว '+st.done+'/'+st.total+'</small></div></div>'+
+      '<p class="kp">ได้กุญแจทันที · '+esc(k.name)+' จะเห็นว่าคุณรับต่อ และเอาคืนได้ถ้ากดผิด</p>'+
+      '<label class="klab" for="kName">ชื่อของคุณ</label><input class="kin" id="kName" maxlength="20" autocomplete="off" value="'+esc(myName())+'" placeholder="ชื่อเล่น">'+
+      holdBtn('seize','กดค้างเพื่อรับกุญแจต่อ 🔑','',1000)+'<button class="klink" data-k="x">ยกเลิก</button>');
   }
   function sheetMenu(t){
     var k=K(t); S.kx={ t:t, ret:0 };
@@ -1288,8 +1369,9 @@ body.demo .hn{color:#9A3412}
     S.spare=S.spare||{};
     var sp=S.spare[S.dd+t], fresh=!(sp && Date.now()-sp.at<9*60000);
     if (fresh){ sp=S.spare[S.dd+t]={ code:String(1000+Math.floor(Math.random()*9000)), at:Date.now() }; }
-    kOpen('<h3>กุญแจรถ '+esc(t)+'</h3><p class="kp">ใช้อีกเครื่อง: ใส่รหัสนี้ที่เครื่องนั้น (10 นาที)</p><div class="kcode" id="kSpare">'+sp.code+'</div>'+
-      '<p class="kp c">ใช้อยู่ '+((k&&k.n)||1)+' เครื่อง</p><button class="kbig" data-k="ret" style="color:var(--red)">คืนกุญแจ (รับผิดคัน / ลงจากรถ)</button><button class="klink" data-k="x">ปิด</button>');
+    kOpen('<h3>รถเวร '+esc(t)+' · คุณเป็นคนขับ</h3><p class="klab" style="margin-top:6px">ใช้อีกเครื่อง (เช่น iPad / มือถือเครื่องสอง)</p><div class="kcode" id="kSpare">'+sp.code+'</div>'+
+      '<ol class="ksteps"><li>เปิด MedTour ที่เครื่องนั้น</li><li>แตะรถ '+esc(t)+' → <b>ฉันคือ '+esc(myName()||'คุณ')+' · ใช้อีกเครื่อง</b></li><li>ใส่รหัสนี้ (ใช้ได้ 10 นาที · ใช้อยู่ '+((k&&k.n)||1)+' เครื่อง)</li></ol>'+
+      '<button class="kbig" data-k="ret" style="color:var(--red)">ลงจากรถ (คืนกุญแจ)</button><button class="klink" data-k="x">ปิด</button>');
     if (fresh) enqueue('api_spareCode', [S.pin, S.dd, t, sp.code], { ok:function(r){ if (r && r.code && r.code!==sp.code){ sp.code=r.code; var el=$('kSpare'); if (el) el.textContent=r.code; } }, err:function(e){ delete S.spare[S.dd+t]; var el=$('kSpare'); if (el) el.textContent='—'; toast('ออกรหัสไม่สำเร็จ: '+friendly(e), 3000); } });
   }
   function sheetClose(t){
@@ -1305,7 +1387,7 @@ body.demo .hn{color:#9A3412}
   }
   function sheetView(c){
     kOpen('<h3 class="mono">'+esc(c.hn||'ยังไม่มี HN')+'</h3><div class="kview">'+esc(caseText(c))+'</div>'+
-      (c.hn?'<button class="kbig" data-k="copyhn" data-hn="'+esc(c.hn)+'">คัดลอก HN</button>':'')+'<button class="klink" data-k="x">ปิด</button>');
+      (c.hn?'<button class="kbig pri" data-k="copyhn" data-hn="'+esc(c.hn)+'">คัดลอก HN</button>':'')+'<button class="klink" data-k="x">ปิด</button>');
   }
   // กระทะคั่วถั่ว: โชว์ทันทีตอนกดจบเวร ระหว่างรอ server เลือกสายพันธุ์
   function panSVG(){
@@ -1318,29 +1400,24 @@ body.demo .hn{color:#9A3412}
   function kAct(a, el){
     var x=S.kx||{}, t=x.t;
     if (a==='x') return kClose();
-    if (a==='join') return kOpen('<h3>กุญแจสำรอง</h3><p class="kp">รหัส 4 หลัก อยู่ที่ชิป 🔑 ในเครื่องแรก</p><input class="kin code" id="kCode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····"><p class="kerr" id="kErr"></p><button class="kbig pri" data-k="joinok">ใช้กุญแจ</button><button class="klink" data-k="x">ยกเลิก</button>');
+    if (a==='real') return sheetTakeName(t);
+    if (a==='ask') return sheetAsk(t);
+    if (a==='takeback'){ kClose(); return takeBack(t); }
+    if (a==='join') return kOpen('<h3>ใช้อีกเครื่อง</h3><p class="kp">ดูรหัส 4 หลักที่เครื่องที่กำลังขับ: แตะป้ายทะเบียนบนหัวจอ → รหัสอยู่ด้านบน</p><input class="kin code" id="kCode" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····"><p class="kerr" id="kErr"></p><button class="kbig pri" data-k="joinok">ใช้กุญแจ</button><button class="klink" data-k="x">ยกเลิก</button>');
     if (a==='joinok'){
       var code=($('kCode')||{}).value||'';
       el.disabled=true; el.textContent='กำลังตรวจรหัส…';
-      keyCall('api_joinKey', [S.pin, S.dd, t, code.trim()]).then(function(){ kClose(); openBoard(t); toast('ใช้กุญแจสำรองแล้ว 🔑'); })
+      keyCall('api_joinKey', [S.pin, S.dd, t, code.trim()]).then(function(){ kClose(); openBoard(t); toast('ใช้อีกเครื่องแล้ว · คุณเป็นคนขับ 🔑'); flushOutbox(); })
         .catch(function(e){ var er=$('kErr'); if (er) er.textContent=friendly(e); el.disabled=false; el.textContent='ใช้กุญแจ'; });
       return;
     }
-    var k=K(t)||{};
-    if (a==='s1') return kOpen(kDots(1)+'<h3>คืนนี้คุณอยู่เวร '+esc(t)+' จริงไหม?</h3><p class="kp">คนอยู่เวรมีคืนละ 2 คน</p><button class="kbig pri" data-k="s2">ใช่ ฉันอยู่เวร '+esc(t)+'</button><button class="kbig" data-k="x">ไม่ใช่ · นั่งดูต่อ</button><button class="klink" data-k="demo">อยากลองเล่น? ไปสนามซ้อม →</button>');
-    if (a==='s2'){ var st=stats(t);
-      return kOpen(kDots(2)+'<h3>'+esc(k.name||'')+'กำลังขับอยู่</h3><div class="kfact">'+plateSVG(t,30)+'<div style="min-width:0"><b>🔑 '+esc(k.name||'')+'</b><small>รับเคสแล้ว '+st.done+'/'+st.total+(lastActive(t)?' · '+lastActive(t):'')+'</small></div></div><p class="kp">ถ้ายึด '+esc(k.name||'')+'จะแก้อะไรไม่ได้ทันที</p><button class="kbig pri" data-k="s3">เข้าใจ ไปกันต่อ</button><button class="kbig" data-k="x">ไม่ยึดแล้ว</button>'); }
-    if (a==='s3'){ kOpen(kDots(3)+'<h3>พิมพ์ '+esc(t)+' เพื่อยืนยัน</h3><p class="kp">ทั้งรุ่นจะเห็นว่าคุณยึดกุญแจจาก'+esc(k.name||'')+'</p><input class="kin code" id="kType" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="'+String(t).replace(/./g,'·')+'"><button class="kbig pri" id="kTypeGo" data-k="s4" disabled>ถัดไป</button>');
-      var ti=$('kType'); ti.addEventListener('input', function(){ $('kTypeGo').disabled = ti.value.trim()!==String(t); }); setTimeout(function(){ ti.focus(); }, 60); return; }
-    if (a==='s4'){ x.typed=($('kType')||{}).value||String(t);
-      return kOpen(kDots(4)+'<h3>ขั้นสุดท้าย</h3><p class="kp">ชื่อของคุณที่เพื่อนเห็น · แล้วกดค้าง 2 วินาที</p><input class="kin" id="kName" maxlength="20" autocomplete="off" value="'+esc(myName())+'" placeholder="ชื่อเล่น">'+holdBtn('seize','กดค้างเพื่อยึดกุญแจ','red',1800)+'<button class="klink" data-k="x">ยกเลิก</button>'); }
     if (a==='ret'){
       if (!x.ret){ x.ret=1; el.textContent='แตะอีกครั้งเพื่อคืนกุญแจ'; return; }
       kClose(); returnKey(t); return;
     }
     if (a==='nameok'){
       var v=(($('kName2')||{}).value||'').trim(); if (!v){ toast('ใส่ชื่อก่อน'); return; }
-      LS.set('tc_name', v); var after=x.after; kClose(); if (after) after(); return;
+      LS.set('tc_name', v); renameOnKeys(v); var after=x.after; kClose(); if (after) after(); return;
     }
     if (a==='copyhn'){ copyText(el.getAttribute('data-hn'), 'คัดลอก HN แล้ว'); return; }
     if (a==='demo'){ kClose(); enterDemo(); return; }
@@ -1362,7 +1439,7 @@ body.demo .hn{color:#9A3412}
       LS.set('tc_name', nm);
       if (S.demo) return;
       var before=S.d.keys[t]||null, prevMine=driving();
-      var log = kind==='seize' && before ? nm+' ยึดกุญแจจาก'+before.name+' · '+hhmm(new Date()) : '';
+      var log = kind==='seize' && before ? nm+' รับกุญแจต่อจาก '+before.name+' · '+hhmm(new Date()) : '';
       if (prevMine && prevMine!==t && kind==='seize') delete S.d.keys[prevMine];
       S.d.keys[t]={ name:nm, at:new Date().toISOString(), log:log, n:1, you:true };
       S.sig=sigOf(S.d);
@@ -1371,9 +1448,11 @@ body.demo .hn{color:#9A3412}
       if (sb){ sb.classList.add('on','start'); Array.prototype.forEach.call(sb.querySelectorAll('.hl'), function(h){ h.setAttribute('fill','#FEF9C3'); }); }
       setTimeout(function(){ kClose(); openBoard(t);
         if (kind==='take') toastAct('สตาร์ทแล้ว 🔑', 'กดผิด? คืนกุญแจ', function(){ returnKey(t); }, 7000);
-        else toast('ยึดกุญแจแล้ว · คุณขับ '+t); }, sb?480:0);
+        else if (before && before.name) toastAct('🔑 คุณขับเวร '+t+' แล้ว', 'กดผิด? คืนให้ '+before.name, function(){ returnKey(t); }, 7000);
+        else toast('🔑 คุณขับเวร '+t+' แล้ว'); }, sb?480:0);
       if (kind==='take') enqueue('api_takeKey', [S.pin, S.dd, t, nm], { err:revert });
-      else enqueue('api_seizeKey', [S.pin, S.dd, t, x.typed||t, nm], { err:revert });
+      else enqueue('api_seizeKey', [S.pin, S.dd, t, t, nm], { err:revert });   // ช่องที่ 4 = เลขเวร (server เดิมเช็กว่าตรง)
+      flushOutbox();   // มีของค้างจากรอบก่อน → ส่งต่อหลังได้กุญแจ (อยู่ในคิวต่อจากคำสั่งกุญแจ)
       function revert(e){
         if (before) S.d.keys[t]=before; else delete S.d.keys[t];
         S.sig=sigOf(S.d); if (S.team===t) S.team=''; kClose(); render(); toast(friendly(e), 3500);
@@ -1422,7 +1501,7 @@ body.demo .hn{color:#9A3412}
     if (!show){ S.dockTeam=''; return; }
     if (S.dockTeam===S.team) return;
     S.dockTeam=S.team;
-    var k=K(S.team), to=k ? 'ถึง'+k.name : '';
+    var k=K(S.team), to=k ? 'ถึง '+k.name+' ' : '';
     dk.innerHTML='<div class="qc">'+['💪 สู้ๆ','☕ พักบ้างนะ','🍜 ฝากข้าวไหม','🏁 ใกล้แล้ว'].map(function(q){ return '<button data-cheer="'+q+'">'+q+'</button>'; }).join('')+'</div>'+
       '<div class="send"><input id="cheerIn" maxlength="40" autocomplete="off" enterkeyhint="send" placeholder="เขียนกำลังใจ'+esc(to)+'…"><button data-cheer="" aria-label="ส่ง">↑</button></div>';
   }
@@ -1501,6 +1580,97 @@ body.demo .hn{color:#9A3412}
     closeModal(); render(); $('main').scrollTop=0; refresh(true);
   }
 
+
+  /* ================= v3.2: กุญแจ (เสีย/เอาคืน) · ข้อมูลไม่หาย · หน้าเวรเพื่อน ================= */
+  // เก็บในเครื่อง (ผูกกับวันเวร): ร่างฟอร์ม + รายการที่ server ไม่รับเพราะไม่ได้เป็นคนขับแล้ว
+  var OB_FN={ api_saveCase:1, api_setReceived:1, api_deleteCase:1, api_reorder:1, api_setWardTeams:1 };
+  function keepLoad(){
+    var k=null; try{ k=JSON.parse(LS.get('tc_keep')||'null'); }catch(e){}
+    if (k && k.dd===S.dd){ S.drafts=k.drafts||{}; S.outbox=k.outbox||[]; } else { S.drafts={}; S.outbox=[]; keepSave(); }
+  }
+  function keepSave(){ LS.set('tc_keep', JSON.stringify({ dd:S.dd, drafts:S.drafts, outbox:S.outbox })); }
+  function obLabel(o){
+    var a=o.args, c=a[1]||{}, byId=function(id){ var x=caseBy(id); return x ? (x.hn||wardShort(x.ward)) : 'เคส'; };
+    if (o.fn==='api_saveCase') return wardShort(c.ward||'')+' · '+(c.hn||'ไม่มี HN')+(c.pending?' · เตียงว่าง':c.dx?' · '+String(c.dx).replace(/\n/g,', '):'');
+    if (o.fn==='api_setReceived') return (a[3]?'ติ๊กรับ ':'ยกเลิกติ๊ก ')+byId(a[2]);
+    if (o.fn==='api_deleteCase') return 'ลบ '+byId(a[2]);
+    if (o.fn==='api_reorder') return 'เรียงลำดับเคสในวอร์ด';
+    return 'สลับวอร์ด';
+  }
+  function outboxHTML(){
+    if (!S.outbox.length || S.demo) return '';
+    var k=K(S.me), mine=k && k.you;
+    return '<div class="obx"><b>⚠ ยังไม่ได้บันทึก '+S.outbox.length+' รายการ</b><small>'+(mine?'กำลังส่งต่อ…':(k?esc(k.name)+' รับกุญแจต่อไปก่อนข้อมูลจะถึง':'ส่งไม่ทันก่อนเสียกุญแจ')+' · เก็บไว้ในเครื่องนี้แล้ว')+'</small>'+
+      S.outbox.map(function(o){ return '<div class="it">'+esc(obLabel(o))+'</div>'; }).join('')+
+      '<div class="bs">'+(mine?'':'<button class="pri" data-tool="takeback" data-team="'+esc(S.me)+'">เอากุญแจคืน แล้วส่งต่อ</button>')+'<button data-tool="obcopy">คัดลอกเป็นข้อความ</button></div>'+
+      '<button class="drop" data-tool="obdrop">ทิ้งรายการเหล่านี้</button></div>';
+  }
+  // ส่งของค้างต่อ (เรียกหลังได้กุญแจ) · ถ้ายังไม่ได้เป็นคนขับจริง server จะไม่รับ → กลับเข้ากล่องเอง
+  function flushOutbox(){
+    if (!S.outbox.length || S.demo) return;
+    var ops=S.outbox, n=ops.length; S.outbox=[]; keepSave();
+    ops.forEach(function(o){ if (o.fn==='api_saveCase' && o.args[1]) putLocal(o.args[1]); enqueue(o.fn, [S.pin].concat(o.args.slice(1))); });
+    render(); setTimeout(function(){ toast('ส่งต่อข้อมูลที่ค้างไว้ '+n+' รายการ', 3000); }, 600);
+  }
+  function outboxText(){
+    return S.outbox.map(function(o){ return o.fn==='api_saveCase' && o.args[1] ? caseText(o.args[1]) : '• '+obLabel(o); }).join('\n\n');
+  }
+  // เสียกุญแจ (มีคนรับต่อ): แผ่นเต็มจอ + ทางไปต่อ · ฟอร์มที่เปิดค้างเก็บเป็นร่างให้อัตโนมัติ
+  function lostSheet(t){
+    var k=K(t); if (!k || k.you || S.demo) return;
+    if (S.formOpen) closeForm();
+    S.kx={ t:t };
+    kOpen('<div class="sbus">'+busFront(t,{ led:k.name+' ขับ', driver:true, lights:true })+'</div><h3 class="c">'+esc(k.name)+' รับกุญแจเวร '+esc(t)+' ต่อแล้ว</h3>'+
+      '<p class="kp c" style="white-space:normal">'+(k.log?esc(k.log)+' · ':'')+'ตอนนี้คุณดูได้อย่างเดียว</p>'+
+      (S.outbox.length?'<div class="warnbox" style="margin:0 0 4px">มี '+S.outbox.length+' รายการที่ยังไม่ได้บันทึก — เก็บไว้ให้แล้ว ไม่หาย</div>':'')+
+      '<button class="choice" data-k="join"><b>นี่ฉันเอง · ใช้อีกเครื่อง</b><small>ใส่รหัสจากเครื่องที่กำลังขับ</small></button>'+
+      '<button class="choice pri" data-k="takeback"><b>🔑 เอากุญแจคืน</b><small>ได้คืนทันที · '+esc(k.name)+' จะเห็นว่าคุณเอาคืน</small></button>'+
+      '<button class="klink" data-k="x">ดูต่อ</button>', true);
+  }
+  // เอากุญแจคืน: ทันที (ใช้คำสั่งเดียวกับรับกุญแจต่อ)
+  function takeBack(t){
+    var nm=myName(); if (!nm) return sheetName(function(){ takeBack(t); });
+    var before=S.d.keys[t]||null;
+    Object.keys(S.d.keys).forEach(function(x){ if (x!==t && S.d.keys[x] && S.d.keys[x].you) delete S.d.keys[x]; });
+    S.d.keys[t]={ name:nm, at:new Date().toISOString(), log:before?nm+' รับกุญแจต่อจาก '+before.name+' · '+hhmm(new Date()):'', n:1, you:true };
+    S.sig=sigOf(S.d); openBoard(t); toast('🔑 ได้กุญแจคืนแล้ว'+(before?' · '+before.name+' จะเห็น':''), 2600);
+    enqueue('api_seizeKey', [S.pin, S.dd, t, t, nm], { err:function(e){ if (before) S.d.keys[t]=before; else delete S.d.keys[t]; S.sig=sigOf(S.d); render(); toast(friendly(e), 3500); } });
+    flushOutbox();
+  }
+  // เปลี่ยนชื่อ → ชื่อบนกุญแจเปลี่ยนตาม (server เก่าไม่มีคำสั่งนี้ = เงียบไว้ ไม่กระทบอย่างอื่น)
+  function renameOnKeys(v){
+    var any=false; Object.keys(S.d.keys||{}).forEach(function(t){ var k=S.d.keys[t]; if (k && k.you){ k.name=v; any=true; } });
+    if (any) S.sig=sigOf(S.d);
+    if (isTok(S.pin) && !S.demo) enqueue('api_renameMe', [S.pin, S.dd, v], { err:function(){} });
+  }
+  // ร่างฟอร์ม: ปิดโดยไม่บันทึก (ยกเลิก / แตะนอกกล่อง / เสียกุญแจ) แต่มีของที่พิมพ์ → เก็บไว้ เปิดเตียงเดิมแล้วทำต่อได้
+  var DRAFT_KEYS=['ward','from','hn','sex','age','ud','dx','mr'];
+  function draftOf(){ var c=collect(!!(S.edit && S.edit.pending)), o={}; DRAFT_KEYS.forEach(function(k){ o[k]=c[k]; }); return o; }
+  function draftChanged(d){
+    var e=S.edit||{}, base=S.drafts[e.id]||e;
+    return DRAFT_KEYS.some(function(k){ return String(d[k]==null?'':d[k])!==String(base[k]==null?'':base[k]); });
+  }
+  // หน้าเวรเพื่อน = ตั๋วรถอ่านอย่างเดียว · เห็น HN (คัดลอกได้) แต่ไม่โชว์ว่ารับเคสไหนแล้ว (ไม่จับจ้องคนอยู่เวร)
+  function renderView(){
+    var t=S.me, k=K(t), cl=(S.d.closed||{})[t], cs=teamCases(t), r=real(cs), mr=r.filter(function(c){ return c.mr; }).length, empty=[];
+    var col=teamColor(t), h='<div class="inner">'+outboxHTML()+
+      '<div class="tk" style="--tkc:'+col+';--tkbg:'+hexA(col,.12)+'"><div class="tkh">'+plateSVG(t,30)+'<div class="t"><b>'+(k?esc(k.name)+' ขับอยู่':cl?'จบเวรแล้ว':'ยังไม่มีคนขับ')+'</b><small>'+(k&&k.log?esc(k.log):(k?lastActive(t):''))+'</small></div><span class="ro">👀 ดูอย่างเดียว</span></div><div class="tkperf"></div>'+
+      '<div class="tkst"><div><b>'+r.length+'</b><span>เคส</span></div><div><b style="color:var(--orange)">'+mr+'</b><span>MR</span></div></div>';
+    myWards().forEach(function(n){
+      var list=myCasesIn(n); if (!list.length){ empty.push(wardShort(n)); return; }
+      h+='<div class="tkw">'+esc(n)+(wardLabel(n)!==n?'<i>'+esc(wardLabel(n))+'</i>':'')+'<em>'+real(list).length+' เคส</em></div>'+list.map(function(c){
+        if (c.pending) return '<div class="tkr slot"><span class="h">— — — —</span><span class="vx"><small>เตียงว่าง (จองไว้)</small></span><span></span></div>';
+        return '<button class="tkr" data-act="view" data-id="'+esc(c.id)+'"><span class="h">'+esc(c.hn||'ไม่มี HN')+'</span><span class="vx">'+(c.mr?'<span class="mr">MR</span>':'')+esc(ptText(c))+(c.dx?' · '+esc(c.dx.replace(/\n/g,', ')):' · <small>ยังไม่ใส่ Dx</small>')+'</span>'+
+          (c.hn?'<span class="tcp" role="button" aria-label="คัดลอก HN" data-act="copyhn" data-id="'+esc(c.id)+'">'+IC_COPY+'</span>':'<span></span>')+'</button>';
+      }).join('');
+    });
+    if (!cs.length) h+='<p class="tkemp" style="text-align:center;margin:18px 0 8px">ยังไม่มีเคส · มาเชียร์ไว้ก่อนได้</p>';
+    else if (empty.length) h+='<p class="tkemp">วอร์ดที่ยังว่าง: '+empty.map(esc).join(' · ')+'</p>';
+    h+='<p class="tkhint">แตะเคสเพื่อดูรายละเอียด · แตะ ⧉ เพื่อคัดลอก HN</p></div>'+cheersHTML(t);
+    if (k && !cl) h+='<p class="footnote">อยู่เวรนี้ด้วย? <a href="#" class="tklink" data-tool="kask" data-team="'+esc(t)+'">รับกุญแจต่อจาก '+esc(k.name)+'</a></p>';
+    $('main').innerHTML=h+'</div>';
+  }
+
   /* ================= render ================= */
   function render(){
     if(!S.d) return;
@@ -1516,7 +1686,7 @@ body.demo .hn{color:#9A3412}
     $('backBtn').classList.toggle('hidden', !board);
     $('meChip').classList.toggle('hidden', !board);
     $('meChip').classList.add('pc');
-    $('meChip').innerHTML = board ? plateSVG(S.me,26,!!S.demo)+(S.demo ? 'คุณขับ (ซ้อม)' : ro ? '👀 '+(k?esc(k.name)+'ขับ':'ไม่มีคนขับ') : '🔑 คุณขับ ▾') : '';
+    $('meChip').innerHTML = board ? plateSVG(S.me,26,!!S.demo)+(S.demo ? 'ซ้อม' : ro ? '👀' : '🔑 คุณ ▾') : '';
     $('tape').classList.toggle('hidden', !S.demo);
     document.body.classList.toggle('demo', !!S.demo);
     syncUI();
@@ -1574,12 +1744,13 @@ body.demo .hn{color:#9A3412}
   // ---- รายการเคส ----
   function renderTour(){
     // ทุกวอร์ดมีหัวของตัวเองตลอด (วอร์ดว่างก็มี) → ปุ่ม "+ เตียง" อยู่ที่เดิม กดซ้ำได้ไม่ต้องเลื่อนหา
-    var wards=myWards(), withCases=wards.filter(function(n){ return myCasesIn(n).length; }), ro=RO();
-    var h='<div class="inner">';
+    if (RO()) return renderView();
+    var wards=myWards(), ro=false;
+    var h='<div class="inner">'+outboxHTML();
     var mineN=real(teamCases(S.me)).length, msLeft=purgeAt()-new Date();
     if (!ro && S.ready && mineN && msLeft<3*3600000)
       h+='<div class="purge"><span>🕘 <b>ข้อมูลเคสจะถูกลบ '+purgeHH()+' น.</b> ('+purgeLeft()+')<br>อยากเก็บไว้ทบทวน คัดลอกเก็บเองก่อน</span><button data-tool="archive">คัดลอก</button></div>';
-    h+='<div class="lhead"><b>'+(ro?'วอร์ดเวร '+esc(S.me):'วอร์ดของฉัน')+'</b><span>'+wards.length+' วอร์ด</span><button class="linkbtn" data-tool="swap">⇄ สลับวอร์ด</button></div>';
+    h+='<div class="lhead"><b>วอร์ดของฉัน</b><span>'+wards.length+' วอร์ด</span><button class="linkbtn" data-tool="swap">⇄ สลับวอร์ด</button></div>';
     h+='<div class="sheet-list">';
     wards.forEach(function(n){
       var cs=myCasesIn(n), r=real(cs), dn=r.filter(function(c){ return c.received; }).length;
@@ -1596,17 +1767,10 @@ body.demo .hn{color:#9A3412}
   }
   function rowHTML(c){
     var id=' data-id="'+esc(c.id)+'"';
-    if (RO()){   // ผู้โดยสาร: ดูได้ คัดลอก HN ได้ แต่แก้ไม่ได้
-      if (c.pending) return '<div class="row slot ro" data-line="'+esc(c.id)+'"><span class="tick"><i></i></span><div class="rbody">เตียงว่าง</div></div>';
-      var tg = c.mr ? '<span class="tag mr">MR</span>' : '';
-      var l2 = [c.from?'<span class="from">'+esc(c.from)+'</span>':'', c.mr?'Morning report':(c.dx?esc(c.dx.replace(/\n/g,', ')):'')].filter(Boolean).join(' · ');
-      return '<div class="row ro'+(c.received?' done':'')+'" data-line="'+esc(c.id)+'"><span class="tick"><i>'+(c.received?'✓':'')+'</i></span>'+
-        '<div class="rbody" data-act="view"'+id+'><div class="r1"><span class="hn'+(c.hn?'':' none')+'">'+(c.hn?esc(c.hn):'ยังไม่มี HN')+'</span>'+(c.hn?'<button class="cp" data-act="copyhn"'+id+' title="คัดลอก HN">'+IC_COPY+'</button>':'')+'<span class="pt">'+esc(ptText(c))+'</span>'+tg+'</div>'+
-        (l2?'<div class="r2">'+l2+'</div>':'')+'</div></div>';
-    }
     var grip='<span class="grip" aria-label="ลากเพื่อเรียง">'+IC_GRIP+'</span>';
-    if (c.pending) return '<div class="row slot" data-line="'+esc(c.id)+'"><span class="tick"><i></i></span><div class="rbody" data-act="edit"'+id+'>เตียงว่าง · แตะเพื่อใส่ข้อมูล</div><button class="x" data-act="del"'+id+' title="ลบเตียงนี้">×</button>'+grip+'</div>';
-    var tag = c.mr ? '<span class="tag mr">MR</span>' : (!c.dx ? '<span class="tag dx">+ Dx</span>' : '');
+    var dr=!!S.drafts[c.id];
+    if (c.pending) return '<div class="row slot" data-line="'+esc(c.id)+'"><span class="tick"><i></i></span><div class="rbody" data-act="edit"'+id+'>'+(dr?'เตียงว่าง · <b style="color:#6D28D9">มีร่างค้างอยู่ แตะเพื่อทำต่อ</b>':'เตียงว่าง · แตะเพื่อใส่ข้อมูล')+'</div><button class="x" data-act="del"'+id+' title="ลบเตียงนี้">×</button>'+grip+'</div>';
+    var tag = dr ? '<span class="tag draft">ร่าง</span>' : c.mr ? '<span class="tag mr">MR</span>' : (!c.dx ? '<span class="tag dx">+ Dx</span>' : '');
     var line2 = [c.from?'<span class="from">'+esc(c.from)+'</span>':'', c.mr?'Morning report':(c.dx?esc(c.dx.replace(/\n/g,', ')):'')].filter(Boolean).join(' · ');
     return '<div class="row'+(c.received?' done':'')+'" data-line="'+esc(c.id)+'">'+
       '<button class="tick" data-act="rcv"'+id+' aria-label="รับแล้ว"><i>'+(c.received?'✓':'')+'</i></button>'+
@@ -1621,7 +1785,7 @@ body.demo .hn{color:#9A3412}
     var dt=driving() || (S.demo?S.me:''), canBuild=!!dt || d.enforce===false;
     d.teams.forEach(function(t){
       var st=stats(t), cl=(d.closed||{})[t], k=K(t);
-      var right = cl ? '<span class="state ok">✓ จบเวรแล้ว</span>' : k ? '<span class="state wait">🔑 '+esc(k.name)+'ขับอยู่</span>' : (!st.real ? '<span class="state skip">ไม่ได้ใช้แอป — ข้าม</span>' : '<span class="state skip">ไม่มีคนขับ</span>');
+      var right = cl ? '<span class="state ok">✓ จบเวรแล้ว</span>' : k ? '<span class="state wait">🔑 '+esc(k.name)+' ขับอยู่</span>' : (!st.real ? '<span class="state skip">ไม่ได้ใช้แอป — ข้าม</span>' : '<span class="state skip">ไม่มีคนขับ</span>');
       h+='<div class="trow"><span class="badge" style="--tc:'+tc(t)+(st.real?'':';opacity:.45')+'">'+esc(t)+'</span><div class="who">'+(t===dt?'เวรคุณ':'เวร '+esc(t))+
         '<small>'+st.real+' เคส'+(st.real?' · '+teamSlides(t).pages.length+' หน้า':'')+'</small></div>'+right+'</div>';
     });
@@ -1702,7 +1866,7 @@ body.demo .hn{color:#9A3412}
   // จอกว้าง: แผงขวาเป็น "สิ่งที่ยังค้าง" ให้กดไปทำต่อได้ทันที
   function renderPanel(){
     if (!desk.matches) return;
-    if (!onBoard() || RO()){ $('panel').innerHTML='<div class="pp"><h3>'+(onBoard()?'กำลังนั่งดู':'คืนนี้')+'</h3><p class="muted">'+(onBoard()?'ผู้โดยสารดูได้อย่างเดียว · เชียร์ได้ที่แถบด้านล่าง':'เลือกรถจากหน้าคืนนี้')+'</p></div>'; return; }
+    if (!onBoard() || RO()){ $('panel').innerHTML='<div class="pp"><h3>'+(onBoard()?'กำลังนั่งดู':'คืนนี้')+'</h3><p class="muted">'+(onBoard()?'ดูอย่างเดียว · เชียร์ได้ที่แถบด้านล่าง':'เลือกรถจากหน้าคืนนี้')+'</p></div>'; return; }
     var st=stats(S.me), todo=myLines().filter(function(c){ return !c.pending && (!c.received || (!c.mr && !c.dx)); });
     var h='<div class="pp"><h3>ยังค้างอยู่ ('+todo.length+')</h3>';
     if (!todo.length) h+='<p class="muted">'+(st.real?'ครบหมดแล้ว 🎉 ไปที่ "จบเวร" เพื่อสร้าง slide':'ยังไม่มีเคส')+'</p>';
@@ -1787,6 +1951,10 @@ body.demo .hn{color:#9A3412}
       else if (k==='rename') sheetName(function(){ render(); toast('เปลี่ยนชื่อแล้ว'); });
       else if (k==='unopen') openUnopened(+tl.getAttribute('data-i'));
       else if (k==='cheers') sheetCheers();
+      else if (k==='kask'){ e.preventDefault(); sheetAsk(tm); }
+      else if (k==='takeback') takeBack(tm||S.me);
+      else if (k==='obcopy') copyText(outboxText(), 'คัดลอก '+S.outbox.length+' รายการแล้ว');
+      else if (k==='obdrop'){ if (confirm('ทิ้ง '+S.outbox.length+' รายการที่ยังไม่ได้บันทึก?')){ S.outbox=[]; keepSave(); render(); toast('ทิ้งแล้ว'); } }
       return; }
     var bn=t.closest('[data-bean]');
     if (bn){ var bb=beanById(bn.getAttribute('data-bean')), own=beanOwned()[bb.id]; toast(own ? bb.name+' · '+bb.tag : (bb.secret?'ถั่วลับ · ':'')+bb.hint, 2600); return; }
@@ -1798,10 +1966,10 @@ body.demo .hn{color:#9A3412}
     if (t.id==='installBtn'){ openInstall(); return; }
     if (t.id==='reinstallBtn'){ var lk2=appLink(); if (lk2 && isTok(S.pin)) copyText(lk2+'?d='+S.pin, 'คัดลอกแล้ว — ลิงก์นี้มีรหัสเครื่องคุณ อย่าส่งให้เพื่อน'); return; }
     if (t.id==='inviteBtn'){ var lk=appLink(); if (lk) copyText(lk, 'คัดลอกลิงก์ชวนเพื่อนแล้ว (ไม่มีรหัสเครื่องของคุณ)'); return; }
-    if (t.closest('#meChip')){ if (S.demo) return; if (RO()) sheetOther(S.me); else sheetMenu(S.me); return; }
+    if (t.closest('#meChip')){ if (S.demo) return; if (RO()) sheetOther(S.me); else sheetMenu(S.me); return; }   // ของเรา = เมนูรถ · ของเพื่อน = ฉันคือใคร
     if (t.closest('#backBtn')){ goHome(); return; }
     if (t.closest('#refreshBtn')){ refresh().then(function(){ toast('ซิงก์แล้ว · '+hhmm(new Date())); }); return; }
-    if (t.id==='scrim'){ if (S.formOpen && !desk.matches) closeForm(); else closeModal(); return; }
+    if (t.id==='scrim'){ if (S.formOpen && !desk.matches) closeForm(); else closeModal(); return; }   // แตะนอกฟอร์ม = ปิด + เก็บร่าง
     var el=t.closest('[data-act]'); if (el && !el.closest('#form')) act(el);
   });
 
@@ -1863,7 +2031,7 @@ body.demo .hn{color:#9A3412}
     var a=el.getAttribute('data-act'), id=el.getAttribute('data-id'), ward=el.getAttribute('data-ward');
     if (a==='copyhn'){ var ch=caseBy(id); if (ch && ch.hn) copyText(ch.hn, 'คัดลอก HN '+ch.hn+' แล้ว'); return; }
     if (a==='view'){ var cv=caseBy(id); if (cv) sheetView(cv); return; }
-    if (RO()){ toast('ผู้โดยสารดูได้อย่างเดียว · แก้ได้เฉพาะคนขับ'); return; }
+    if (RO()){ toast('ดูอย่างเดียว · แก้ได้เฉพาะคนขับเวรนี้'); return; }
     if (!S.ready && a!=='rcv'){ toast('รอโหลดข้อมูลสักครู่…'); return; }
     if (a==='slot') addSlot(ward, el);
     else if (a==='add') openForm({ ward:lastWard(), team:S.me });
@@ -1975,6 +2143,9 @@ body.demo .hn{color:#9A3412}
     S.edit=JSON.parse(JSON.stringify(c));
     $('formTitle').textContent = c.id ? (c.pending?'ใส่ข้อมูลคนไข้':'แก้ไขเคส') : 'เคสใหม่';
     drawWards();
+    var dft=c.id && S.drafts[c.id]; if (dft) c=Object.assign({}, c, dft);   // มีร่างค้าง → เติมจากร่าง
+    $('fDraft').classList.toggle('hidden', !dft);
+    if (dft && dft.ward) S.edit.ward=dft.ward;
     $('fHn').value=c.hn||''; $('fFrom').value=c.from||''; $('fAge').value=c.age||'';
     $('fUd').value=c.ud||''; $('fDx').value=c.dx||'';
     setSex(c.sex||''); setMr(c.mr);
@@ -1994,7 +2165,12 @@ body.demo .hn{color:#9A3412}
     else if ((!c.id || c.pending) && !c.hn && c.from) $('fHn').focus({preventScroll:true});   // ลำดับ: มาจาก (แตะชิป) → HN → เพศ → อายุ
     setTimeout(function(){ autosize($('fUd')); autosize($('fDx')); if (focus==='dx') $('fDx').scrollIntoView({block:'center'}); },80);
   }
-  function closeForm(){
+  // keep=true: ปิดหลังบันทึก/ลบ (ไม่ต้องเก็บร่าง)
+  function closeForm(keep){
+    if (!keep && S.formOpen && S.edit && S.edit.id && !S.demo){
+      var d=draftOf();
+      if (draftChanged(d)){ S.drafts[S.edit.id]=d; keepSave(); toast('เก็บร่างไว้ให้แล้ว · แตะเตียงเดิมเพื่อทำต่อ', 2600); setTimeout(render, 0); }
+    }
     S.formOpen=false; S.edit=null;
     $('sheet').classList.add('hidden'); if ($('modal').classList.contains('hidden')) $('scrim').classList.add('hidden');
     document.body.appendChild(form); form.classList.add('hidden');
@@ -2012,7 +2188,8 @@ body.demo .hn{color:#9A3412}
   function save(pending){
     if (!S.edit.ward){ toast('เลือกวอร์ดก่อน'); return; }
     var obj=collect(pending); LS.set('tc_lastward', obj.ward);
-    putLocal(obj); closeForm(); render(); toast(pending?'จองเตียงว่างแล้ว':'บันทึกแล้ว');
+    if (S.drafts[obj.id]){ delete S.drafts[obj.id]; keepSave(); }
+    putLocal(obj); closeForm(true); render(); toast(pending?'จองเตียงว่างแล้ว':'บันทึกแล้ว');
     enqueue('api_saveCase', [S.pin, obj]);
   }
   $('fWards').addEventListener('click', function(e){ var b=e.target.closest('[data-w]'); if(!b) return; S.edit.wardOrig = S.edit.wardOrig || S.edit.ward; S.edit.ward=b.getAttribute('data-w'); drawWards(); });
@@ -2038,12 +2215,14 @@ body.demo .hn{color:#9A3412}
     var v=this.value, typing=!e.inputType || e.inputType.indexOf('insert')===0;
     if (typing && (v.length===3 || (v.length===2 && v!=='10'))) this.blur();   // อายุครบ 2 หลัก (หรือ 10x) → ไปต่อ
   });
-  $('fCancel').addEventListener('click', closeForm);
+  $('fCancel').addEventListener('click', function(){ closeForm(); });
+  $('fDropDraft').addEventListener('click', function(){ var id=S.edit && S.edit.id; if (!id) return; delete S.drafts[id]; keepSave(); var c=caseBy(id); closeForm(true); render(); if (c) openForm(c); toast('ทิ้งร่างแล้ว'); });
   $('fSave').addEventListener('click', function(){ save(false); });
   $('fDelete').addEventListener('click', function(){
     var e=S.edit; if(!e||!e.id) return;
     if(!confirm('ลบเคส '+(e.hn||'')+' ?')) return;
-    dropLocal(e.id); closeForm(); render(); toast('ลบแล้ว');
+    if (S.drafts[e.id]){ delete S.drafts[e.id]; keepSave(); }
+    dropLocal(e.id); closeForm(true); render(); toast('ลบแล้ว');
     enqueue('api_deleteCase', [S.pin, S.dd, e.id]);
   });
 
