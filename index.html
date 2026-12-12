@@ -66,6 +66,9 @@ button:active{transform:scale(.97)}
 /* ---------- Shell ---------- */
 /* เต็มจอจริงทุกเครื่อง (iPhone ที่เปิดจากไอคอน วัด 100dvh ขาดไปเท่าแถบเวลาด้านบน → เกิดแถบเทาล่างจอ) */
 #app{display:flex;flex-direction:column;position:fixed;inset:0}
+/* v3.1: iOS โหมดไอคอนบางรุ่น innerHeight = จอ − แถบเวลา แต่วาดจากขอบบนสุด → เหลือแถบเทาล่างจอ · JS ใส่ --fullH = ความสูงจอจริง */
+#app,#lock,.kover,.scrim,.party{height:var(--fullH,auto)}
+html,body{background:var(--bg)}
 /* หัวแอปแถวเดียว: ตัวตน (เวรฉัน) + วันที่ + สถานะซิงก์ — ที่เหลือไม่จำเป็นต้องเห็นตลอด */
 .topbar{flex:none;background:var(--navy);color:#fff;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
 .mechip{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;background:var(--me);color:#fff;font:700 15px var(--mono);white-space:nowrap}
@@ -293,11 +296,11 @@ body.dragging,body.dragging *{user-select:none;-webkit-user-select:none}
 .dexh b{font:600 14px var(--head);color:var(--ink2)}
 .dexh span{font:700 13px var(--mono);color:var(--orange)}
 .dex{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px}
-.dx{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 7px;border-radius:12px;background:var(--line2);border:1px solid var(--line)}
-.dx svg{width:46px;height:46px}
-.dx.no svg{opacity:.55}
-.dx span{font:600 10.5px var(--head);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.dx.no span{color:var(--mute2)}
+.dxi{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 7px;border-radius:12px;background:var(--line2);border:1px solid var(--line)}
+.dxi svg{width:46px;height:46px}
+.dxi.no svg{opacity:.55}
+.dxi span{font:600 10.5px var(--head);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dxi.no span{color:var(--mute2)}
 .btns{display:flex;gap:10px;margin-top:14px}
 .party{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;animation:fadeIn .2s ease;overflow:hidden}
 .pcard{position:relative;z-index:2;background:#fff;border-radius:24px;padding:24px 22px;width:min(340px,88vw);text-align:center}
@@ -1111,7 +1114,7 @@ body.demo .hn{color:#9A3412}
         '<button class="big orange" data-tool="close">จบเวร · เปิดถั่ว</button>';
     } else h+='<p class="muted" style="margin-top:-4px">ถั่วได้เฉพาะคนขับ ตอนจบเวร</p>';
     h+='<div class="dexh"><b>สมุดสะสมถั่ว</b><span>'+got+' / 9</span></div><div class="dex">'+
-      BEANS.map(function(x){ var o=!!owned[x.id]; return '<button class="dx'+(o?'':' no')+'" data-bean="'+x.id+'">'+beanSVG(x,!o)+'<span>'+(o?esc(x.name):(x.secret?'ถั่วลับ':'???'))+'</span></button>'; }).join('')+
+      BEANS.map(function(x){ var o=!!owned[x.id]; return '<button class="dxi'+(o?'':' no')+'" data-bean="'+x.id+'">'+beanSVG(x,!o)+'<span>'+(o?esc(x.name):(x.secret?'ถั่วลับ':'???'))+'</span></button>'; }).join('')+
       '</div><div class="hint">แตะถั่วเพื่อดูคำใบ้ · การ์ดมีแค่จำนวนเคส ไม่มี HN หรือ Dx</div></div>';
     return h;
   }
@@ -1482,7 +1485,7 @@ body.demo .hn{color:#9A3412}
     if (S.dragging){ S.dirty=true; return; }   // กำลังลากเรียง = อย่าวาดทับ
     S.dirty=false;
     if (S.team && S.d.teams.indexOf(S.team)<0) S.team='';
-    S.me = S.team || driving() || S.me || S.d.teams[0];
+    S.me = (S.view==='tour' ? S.team : '') || driving() || S.team || S.me || S.d.teams[0];
     var p=S.dd.split('-');
     document.documentElement.style.setProperty('--me', S.demo ? '#DB2777' : tc(S.me));
     $('dateLbl').textContent = DAY_TH[weekday(S.dd)]+' '+(+p[2])+' '+MON_TH[+p[1]-1];
@@ -1612,18 +1615,23 @@ body.demo .hn{color:#9A3412}
         (r.styled?'':'<div class="warnbox">จัดความกว้างคอลัมน์ไม่ได้ — เพิ่ม service "Google Slides API" ใน Apps Script</div>');
     } else h+='<div class="hint">สร้างเฉพาะเวรที่มีเคสในแอป · ใครกดก่อนก็ได้ทั้งสองเวรในไฟล์เดียว</div>';
     h+='</div>';
+    // สี slide + ตัวอย่าง: เวรของคุณบนสุด (เห็นผลทันทีที่แตะสี) แล้วค่อยเวรอื่นที่มีเคส
+    var dr=isDriver(S.me), order=(dr?[S.me]:[]).concat(inc.filter(function(t){ return !dr || t!==S.me; }));
+    if (order.length){
+      h+='<div class="card"><h3>'+(dr?'สี slide เวร '+esc(S.me):'ตัวอย่าง slide')+'</h3>'+(dr?swatches(S.me):'');
+      order.forEach(function(t){
+        var ts=teamSlides(t);
+        h+='<div class="sl-cap">เวร '+esc(t)+(t===S.me&&dr?' (ของคุณ)':'')+' · '+(ts.list.length?ts.pages.length+' หน้า':'ยังไม่มีเคส')+'</div><div class="slides" data-slteam="'+esc(t)+'" style="'+tvars(themeOf(t))+'">'+
+          ts.pages.map(function(rows,pi){ return '<div class="sl-wrap">'+slideHTML(ts.title, rows, pi, ts.pages.length, themeOf(t).id==='xmas')+'</div>'; }).join('')+'</div>';
+      });
+      h+='</div>';
+    }
     var myN=real(teamCases(S.me)).length;
     if (isDriver(S.me)) h+='<div class="card"><h3>เก็บเคสไว้ทบทวน</h3><p class="muted" style="margin-top:-4px">แอปล้างข้อมูลเคสทุกวัน <b>'+purgeHH()+' น.</b> ('+purgeLeft()+') — อยากเก็บไว้ทบทวน คัดลอกเป็นข้อความไปวางใน Notes / LINE Keep ของตัวเอง</p>'+
       '<button class="big" data-tool="archive"'+(myN?'':' disabled')+'>คัดลอกเคสทั้งหมด'+(myN?' ('+myN+')':'')+'</button>'+
       '<div class="hint">ข้อความล้วน ไม่มีชื่อแอป · มี HN — เก็บในที่ส่วนตัว · คัดลอกทีละเคสได้ในหน้าเคส</div></div>';
     h+=beanCardHTML();
-    h+='<div class="card"><h3>'+(isDriver(S.me)?'สี slide เวร '+esc(S.me):'ตัวอย่าง slide')+'</h3>'+(isDriver(S.me)?swatches(S.me):'');
-    inc.forEach(function(t){
-      var ts=teamSlides(t);
-      h+='<div class="sl-cap">เวร '+esc(t)+' · '+ts.pages.length+' หน้า</div><div class="slides" data-slteam="'+esc(t)+'" style="'+tvars(themeOf(t))+'">'+
-        ts.pages.map(function(rows,pi){ return '<div class="sl-wrap">'+slideHTML(ts.title, rows, pi, ts.pages.length, themeOf(t).id==='xmas')+'</div>'; }).join('')+'</div>';
-    });
-    h+='</div></div>';
+    h+='</div>';
     $('main').innerHTML=h;
     scaleSlides();
   }
@@ -2027,6 +2035,14 @@ body.demo .hn{color:#9A3412}
   document.addEventListener('visibilitychange', function(){ tick(true); });
   document.addEventListener('keydown', function(e){ if (e.key==='Enter' && e.target && e.target.id==='cheerIn'){ e.preventDefault(); sendCheer(e.target.value); } });
 
+  // วัดช่องว่างล่างจอ (โหมดไอคอน): ถ้า innerHeight สั้นกว่าจอจริงเท่ากับแถบเวลา → ขยาย #app ให้เต็มจอ
+  function fixFullH(){
+    var r=document.documentElement;
+    if (!standalone()){ r.style.removeProperty('--fullH'); return; }
+    var portrait=innerHeight>=innerWidth, sh=portrait?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height), gap=sh-innerHeight;
+    if (gap>0 && gap<=80) r.style.setProperty('--fullH', sh+'px'); else r.style.removeProperty('--fullH');
+  }
+  fixFullH(); window.addEventListener('resize', fixFullH); window.addEventListener('orientationchange', function(){ setTimeout(fixFullH, 300); });
   document.addEventListener('focusout', function(){ setTimeout(function(){ var a=document.activeElement; if ((!a || a===document.body) && (window.scrollY || document.documentElement.scrollTop)) window.scrollTo(0,0); }, 60); });
   $('tapeMq').innerHTML=Array(8).join('<span>🧪 สนามซ้อม · ข้อมูลปลอม · ไม่ส่งไปไหน</span>');
 
