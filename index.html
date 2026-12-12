@@ -96,14 +96,14 @@ html,body{background:var(--bg)}
 .prog-msg.done{color:#86EFAC}
 .nextbtn{margin-left:auto;display:flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 10px;border-radius:9px;background:var(--navy2);border:1px solid var(--navy3);color:#CBD5E1;font-size:12.5px;white-space:nowrap;max-width:52%}
 .nextbtn b{font:700 12.5px var(--mono);color:#fff;overflow:hidden;text-overflow:ellipsis}
-.road{position:relative;height:30px;margin:2px 16px 0 2px}
+.road{position:relative;height:30px;margin:2px 30px 0 2px}
 .track{position:absolute;left:0;right:0;bottom:4px;height:6px;border-radius:999px;background:var(--navy3);overflow:hidden}
 .track .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#16A34A,#4ADE80);transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .stop{position:absolute;bottom:5px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#64748B}
 .stop.on{background:#fff}
 .busi{position:absolute;bottom:4px;width:30px;height:30px;margin-left:-15px;transition:left .6s cubic-bezier(.2,.8,.2,1)}
 .busi svg{width:100%;height:100%}
-.goal{position:absolute;right:-8px;bottom:0;width:6px;height:18px;border-radius:1px;background:repeating-conic-gradient(#0F172A 0 25%,#fff 0 50%) 0 0/6px 6px;box-shadow:0 0 0 1px rgba(15,23,42,.25)}
+.goal{position:absolute;right:-24px;bottom:0;width:6px;height:18px;border-radius:1px;background:repeating-conic-gradient(#0F172A 0 25%,#fff 0 50%) 0 0/6px 6px;box-shadow:0 0 0 1px rgba(15,23,42,.25)}
 .bumpchip{position:absolute;right:8px;top:-4px;font:700 11px var(--mono);background:var(--orange);color:#fff;border-radius:999px;padding:1px 7px;animation:bump 4s ease forwards}
 
 .body{flex:1;display:flex;min-height:0}
@@ -340,12 +340,12 @@ body.dragging,body.dragging *{user-select:none;-webkit-user-select:none}
 .bc.off .nm{color:var(--mute2)}
 .bc.demo{background:#FFF7ED;box-shadow:none;border:1.5px dashed #FDBA74;margin-top:4px}
 .bc .cta{margin-left:auto;height:36px;padding:0 16px;border-radius:999px;background:var(--orange);color:#fff;font:600 14px var(--head);display:inline-flex;align-items:center}
-.broad{position:relative;height:28px;margin:10px 20px 0 2px}
+.broad{position:relative;height:28px;margin:10px 26px 0 2px}
 .broad .trk{position:absolute;left:0;right:0;bottom:4px;height:6px;border-radius:9px;background:#EEF2F7;overflow:hidden}
 .broad .trk i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#16A34A,#4ADE80);transition:width .5s}
 .broad .bi{position:absolute;bottom:3px;width:28px;height:28px;margin-left:-14px;transition:left .5s}
 .broad .bi svg{width:100%;height:100%}
-.broad .fl{position:absolute;right:-10px;bottom:0;width:6px;height:16px;border-radius:1px;background:repeating-conic-gradient(#0F172A 0 25%,#fff 0 50%) 0 0/6px 6px;box-shadow:0 0 0 1px rgba(15,23,42,.2)}
+.broad .fl{position:absolute;right:-22px;bottom:0;width:6px;height:16px;border-radius:1px;background:repeating-conic-gradient(#0F172A 0 25%,#fff 0 50%) 0 0/6px 6px;box-shadow:0 0 0 1px rgba(15,23,42,.2)}
 .bdone{display:flex;align-items:center;gap:10px;margin-top:8px;white-space:nowrap}
 .bdone>:first-child{flex:none}
 .bdone b{font:700 15px var(--head)}
@@ -1027,7 +1027,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   var IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var IC_GRIP='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="10.5" cy="13" r="1.5"/></svg>';
 
-  var UI_BUILD='4.4.1';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
+  var UI_BUILD='4.4.2';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
   var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0, outbox:[], drafts:{} };
   var DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
   var DAY_FULL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
@@ -1795,7 +1795,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     var sec=function(t,sub,list){ return '<div class="mhd">'+t+' <span>'+sub+'</span></div><div class="mgrid">'+list.map(function(c){ return slotHTML(c,d); }).join('')+'</div>'; };
     var chars=[]; SET_CH.concat(['pili','maca']).forEach(function(ch){ MC.ALL.forEach(function(c){ if (/^[PM]/.test(c.id) && c.ch===ch) chars.push(c); }); });
     h+=sec('ตัวละคร + อารมณ์', chars.length+' ใบ · ได้จากใบที่ 1–2', chars)+sec('ฉากเวร', '☆ 10 · ☆☆ 4 · 👑 2 · จากใบลุ้น', MC.SC)+sec('การ์ดลับ', 'เห็นแค่คำใบ้ จนกว่าจะมีคนในรุ่นค้นพบ', MC.SEC);
-    h+='<p class="footnote">1 เวร = ซอง 3 ใบ · ใบลุ้น ☆ 8% (เวร 13 เคสขึ้นไป 12%) · ☆☆ 2.5% · 👑 0.5% · ซองทอง 2%<br>ส่งกำลังใจให้เวรเพื่อน = ลุ้นวันละ 1 ใบ (◇ 60% · ◇◇ 32% · ◇◇◇ 8%) · การ์ดมีแค่จำนวนเคส ไม่มีข้อมูลคนไข้</p></div>';
+    h+='</div>';
     $('main').innerHTML=h;
   }
 
@@ -2457,16 +2457,15 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
       order.forEach(function(t, i){
         var ts=teamSlides(t);
         if (i===1 && dr) h+=swatches(S.me);
-        h+='<div class="sl-cap">เวร '+esc(t)+(t===S.me&&dr?' (ของคุณ)':'')+' · '+(ts.list.length?ts.pages.length+' หน้า':'ยังไม่มีเคส')+'</div><div class="slides" data-slteam="'+esc(t)+'" style="'+tvars(themeOf(t))+'">'+
+        h+='<div class="slides" data-slteam="'+esc(t)+'" style="'+tvars(themeOf(t))+'">'+
           ts.pages.map(function(rows,pi){ return '<div class="sl-wrap">'+slideHTML(ts.title, rows, pi, ts.pages.length, themeOf(t).special||'')+'</div>'; }).join('')+'</div>';
       });
       if (dr && order.length===1) h+=swatches(S.me);
       h+='</div>';
     }
     var myN=real(teamCases(S.me)).length;
-    if (isDriver(S.me)) h+='<div class="card"><h3>เก็บเคสไว้ทบทวน</h3><p class="muted" style="margin-top:-4px">แอปล้างข้อมูลเคสทุกวัน <b>'+purgeHH()+' น.</b> ('+purgeLeft()+') — อยากเก็บไว้ทบทวน คัดลอกเป็นข้อความไปวางใน Notes / LINE Keep ของตัวเอง</p>'+
-      '<button class="big" data-tool="archive"'+(myN?'':' disabled')+'>คัดลอกเคสทั้งหมด'+(myN?' ('+myN+')':'')+'</button>'+
-      '<div class="hint">ข้อความล้วน ไม่มีชื่อแอป · มี HN — เก็บในที่ส่วนตัว · คัดลอกทีละเคสได้ในหน้าเคส</div></div>';
+    if (isDriver(S.me)) h+='<div class="card"><h3>เก็บเคสไว้ทบทวน</h3><p class="muted" style="margin-top:-4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">ล้างทุกวัน '+purgeHH()+' น. · มี HN เก็บในที่ส่วนตัว</p>'+
+      '<button class="big" data-tool="archive"'+(myN?'':' disabled')+'>คัดลอกเคสทั้งหมด'+(myN?' ('+myN+')':'')+'</button></div>';
     h+='</div>';
     $('main').innerHTML=h;
     scaleSlides();
