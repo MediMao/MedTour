@@ -18,7 +18,9 @@ if (window.MT_PAGES) document.write(
   '<script src="config.js"><\/script>');
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- v4.2: โหลดฟอนต์แบบไม่บังหน้าจอ (เน็ตช้า = เห็นแอปก่อนด้วยฟอนต์เครื่อง แล้วค่อยเปลี่ยนเป็น Prompt/Sarabun) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap"></noscript>
 <style>
 /* ================================================================
    MedTour v3.1 — design tokens
@@ -1010,7 +1012,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   var IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var IC_GRIP='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="10.5" cy="13" r="1.5"/></svg>';
 
-  var UI_BUILD='4.1.1';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
+  var UI_BUILD='4.2.0';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
   var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0, outbox:[], drafts:{} };
   var DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
   var DAY_FULL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
@@ -1235,8 +1237,62 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   }
   // cb = { ok(res), err(e) } — มี cb = ไม่ลองซ้ำ (คำสั่งกุญแจ/เชียร์/จบเวร: ถ้า server ปฏิเสธให้ย้อนจอกลับ)
   function enqueue(fn, args, cb){ if (S.demo){ S.demo.n=(S.demo.n||0)+1; return; } S.wseq=(S.wseq||0)+1; Q.push({ fn:fn, args:args, cb:cb }); syncUI(); pump(); }   // ลองขับ = ไม่ส่งอะไรไป server
+  /* v4.2: คำสั่งเคสที่ค้างในคิว (ลง/แก้/ลบ/ติ๊ก/เรียง/สลับวอร์ด) ส่งรวมรอบเดียว → server ใช้ lock + อ่านชีตครั้งเดียว
+     ลำดับเหมือนเดิม · ติ๊กเคสเดียวกันซ้ำๆ ส่งแค่สถานะสุดท้าย · server เก่าไม่มี api_batch → กลับไปส่งทีละคำสั่งเอง */
+  var BATCH_FN={ api_saveCase:1, api_setReceived:1, api_deleteCase:1, api_reorder:1, api_setWardTeams:1 };
+  function batchLen(){ var n=0; while (n<Q.length && n<25 && !Q[n].cb && BATCH_FN[Q[n].fn]) n++; return n; }
+  function coalesce(ops){
+    var out=[];
+    ops.forEach(function(o){
+      if (o.fn==='api_setReceived'){ for (var i=out.length-1;i>=0;i--){ var p=out[i]; if (p.fn==='api_setReceived' && p.args[2]===o.args[2]){ out.splice(i,1); break; } if (p.args[2]===o.args[2] || p.fn!=='api_setReceived') break; } }
+      if (o.fn==='api_saveCase' && out.length){ var q=out[out.length-1]; if (q.fn==='api_saveCase' && q.args[1] && o.args[1] && q.args[1].id===o.args[1].id) out.pop(); }
+      out.push(o);
+    });
+    return out;
+  }
+  function pumpBatch(n){
+    qBusy=true;
+    var ops=coalesce(Q.slice(0,n));
+    call('api_batch', S.pin, ops.map(function(o){ return { fn:o.fn, args:o.args }; })).then(function(res){
+      qBusy=false; qFails=0;
+      var rs=(res && res.results)||[], stop=-1, why='';
+      for (var i=0;i<ops.length;i++){
+        var r=rs[i];
+        if (!r){ stop=i; why='NOT_SENT'; break; }
+        if (r.ok) continue;
+        var m=String(r.message||'');
+        if (m.indexOf('NOT_DRIVER')>=0 || m.indexOf('PIN_INVALID')>=0){ stop=i; why=m; break; }
+        toast('บันทึกไม่สำเร็จ ('+m+')', 3500); tk('save_fail', String(ops[i].fn).replace('api_','')+' · '+m.slice(0,40));
+      }
+      Q.splice(0,n);
+      if (why.indexOf('PIN_INVALID')>=0){ Q=[]; fail(new Error('PIN_INVALID')); return; }
+      if (why==='NOT_SENT'){ Q=ops.slice(stop).concat(Q); syncUI(); pump(); return; }
+      if (stop>=0){   // ไม่ได้เป็นคนขับแล้ว → ที่เหลือเก็บเข้ากล่อง "ยังไม่ได้บันทึก" (เหมือนเดิม)
+        var e=new Error(why), rest=ops.slice(stop).concat(Q); Q=[];
+        rest.forEach(function(o){ if (o.cb){ try{ o.cb.err && o.cb.err(e); }catch(x){} } else if (OB_FN[o.fn]) S.outbox.push({ fn:o.fn, args:o.args }); });
+        if (S.outbox.length) tk('outbox', S.outbox.length+' รายการ', S.me);
+        keepSave(); syncUI(); render(); refresh(true); return;
+      }
+      if (res && res.list && res.list.cases) lastRes=res.list;
+      if (!Q.length){
+        var r2=lastRes; lastRes=null; S.lastSync=new Date();
+        if (r2) applyServer(r2);
+        if (!r2 || r2.dutyDate!==S.dd) refresh(true);
+      }
+      syncUI(); pump();
+    }).catch(function(e){
+      qBusy=false; var m=(e && e.message) || String(e);
+      if (/UNKNOWN_FN|not found|api_batch/i.test(m)){ S.noBatch=true; pump(); return; }   // Code.gs ยังเป็นรุ่นเก่า
+      if (m.indexOf('PIN_INVALID')>=0){ Q=[]; fail(e); return; }
+      qFails++;
+      if (qFails>=3){ qFails=0; S.batchOffUntil=Date.now()+60000; syncUI(); pump(); return; }   // ส่งเป็นชุดพลาดซ้ำ → ส่งทีละคำสั่งสักพัก (หาตัวที่มีปัญหา)
+      syncUI(); setTimeout(pump, 1500*qFails);
+    });
+  }
   function pump(){
     if (qBusy || !Q.length) return;
+    var bn = (S.noBatch || (S.batchOffUntil && Date.now()<S.batchOffUntil)) ? 0 : batchLen();
+    if (bn>=2) return pumpBatch(bn);
     qBusy=true; var op=Q[0];
     call.apply(null,[op.fn].concat(op.args)).then(function(res){
       Q.shift(); qBusy=false; qFails=0;
@@ -1305,7 +1361,10 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
       var newCh = seen!=null && mine.length>seen ? mine[mine.length-1] : null;
       S.seenCheers[S.dd+now]=mine.length;
     }
-    if (sig!==S.sig || was || force){ S.sig=sig; render(); }   // ไม่มีอะไรเปลี่ยน = ไม่วาดหน้าใหม่ (ไม่กระตุก)
+    if (sig!==S.sig || was || force){   // ไม่มีอะไรเปลี่ยน = ไม่วาดหน้าใหม่ (ไม่กระตุก)
+      S.sig=sig;
+      if (was || force || viewSig()!==S.vsig) render(); else navBadges();   // v4.2: เปลี่ยนแต่ส่วนที่หน้านี้ไม่ได้ใช้ → อัปเดตแค่ป้ายตัวเลขด้านล่าง
+    }
     if (now && newCh){ if (!(onBoard() && S.team===now && bubble(newCh))) toast('💬 '+newCh.name+': '+newCh.text, 3500); try{ navigator.vibrate && navigator.vibrate(8); }catch(e){} }
   }
   function refresh(silent){
@@ -1464,8 +1523,15 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     return art;
   }
   // o = { xm:ปีคริสต์มาส, gold:กรอบทอง(ครบเซ็ต) }
+  // v4.2: การ์ดใบเดิม (ใบ/ปีคริสต์มาส/กรอบทอง เดิม) ใช้ภาพที่วาดไว้แล้ว ไม่ต้องสร้าง SVG ใหม่ทุกครั้งที่หน้าวาดใหม่
+  var CARD_MEMO={};
   function cardHTML(c, o){
     o=o||{}; if (!c) return '';
+    var mk=c.id+'|'+(o.xm||0)+'|'+(o.gold?1:0);
+    if (CARD_MEMO[mk]) return CARD_MEMO[mk];
+    return (CARD_MEMO[mk]=cardHTMLraw(c, o));
+  }
+  function cardHTMLraw(c, o){
     var xm=o.xm||0, nm=c.nm, q=c.q;
     return '<div class="mcd '+(xm?'mr7':'mr'+c.r)+(o.gold?' mgold':'')+'"><div class="mci'+(c.dk&&!xm?' mdk':'')+'"><svg viewBox="0 0 298 422">'+uniq(MC.DEF+cardArt(c,xm))+'</svg>'+
       '<div class="mcn"><b style="font-size:'+(nm.length>16?16:nm.length>10?19:24)+'px">'+esc(nm)+'</b>'+(nm.length>10?'':'<i>'+esc(c.en||'')+'</i>')+'<s>'+(xm?'❄ ':'')+esc(c.dia)+'</s></div>'+
@@ -1773,8 +1839,10 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     return m;
   }
   // คำสั่งที่ต้องรอคำตอบก่อนเปลี่ยนจอ (กุญแจสำรอง, เปิดซอง, ลุ้น, แลก) — รอคิวว่างแล้วยิงตรง
+  // v4.2: เปิดซอง / แลก / ลุ้นการ์ด ไม่เกี่ยวกับเคส → ไม่ต้องรอคิวเคสว่างก่อน (เดิมต้องรอทุกคำสั่งที่ค้าง)
+  var NO_WAIT={ api_openPack:1, api_buyCard:1, api_cheerPick:1 };
   function keyCall(fn, args){
-    return whenIdle().then(function(){ return call.apply(null,[fn].concat(args)); }).then(function(res){
+    return (NO_WAIT[fn] ? Promise.resolve() : whenIdle()).then(function(){ return call.apply(null,[fn].concat(args)); }).then(function(res){
       var L=res && res.list ? res.list : res;
       if (L && L.cases) applyServer(L, true);
       return res;
@@ -2234,9 +2302,8 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     document.body.classList.toggle('demo', !!S.demo);
     syncUI();
     Array.prototype.forEach.call($('nav').children, function(b){ b.classList.toggle('on', b.getAttribute('data-view')===S.view); });
-    var dt=driving(), dst=dt?stats(dt):null, left=dst?dst.real-dst.done:0;
-    $('navCount').textContent=left; $('navCount').classList.toggle('hidden', !left);
-    var pk=(dev().unopened||[]).length + S.d.teams.filter(canPick).length; $('navPack').textContent=pk; $('navPack').classList.toggle('hidden', !pk);
+    navBadges();
+    S.vsig=viewSig();
     var st=stats(S.me);
     trackBump(st);
     $('prog').classList.toggle('hidden', !board);
@@ -2259,6 +2326,23 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     });
     buildDock();
     if (!S.formOpen) renderPanel();
+  }
+  function navBadges(){
+    var dt=driving(), dst=dt?stats(dt):null, left=dst?dst.real-dst.done:0;
+    $('navCount').textContent=left; $('navCount').classList.toggle('hidden', !left);
+    var pk=(dev().unopened||[]).length + S.d.teams.filter(canPick).length; $('navPack').textContent=pk; $('navPack').classList.toggle('hidden', !pk);
+  }
+  // v4.2: ลายเซ็นข้อมูลที่ "หน้านี้" ใช้จริง → ข้อมูลส่วนอื่นเปลี่ยน (เช่น เพื่อนเปิดซองได้การ์ด ตอนเรากำลังดูเคส) ไม่ต้องวาดหน้าใหม่ทั้งหน้า
+  function viewSig(){
+    var d=S.d; if (!d) return '';
+    var head=[S.view, onBoard()?S.team:'', S.dd, !!S.demo, S.ready, S.outbox.length];
+    try{
+      if (S.view==='settings') return JSON.stringify(head.concat([d.admin, d.deck, d.version]));
+      if (S.view==='book') return JSON.stringify(head.concat([d.pst, d.myCheers, d.closed, d.keys, dev()]));
+      if (S.view==='slides') return JSON.stringify(head.concat([d.cases, d.keys, d.closed, d.teamTheme]));
+      if (onBoard()) return JSON.stringify(head.concat([d.cases, d.keys, d.closed, d.cheers, d.overrides, dev().pulls, dev().pity]));
+    }catch(e){}
+    return S.sig+'|'+JSON.stringify(head);   // หน้าแรก: ใช้ทุกอย่าง
   }
   function trackBump(st){
     var key=S.dd+'|'+S.me, prev=S.lastTotal[key];
@@ -2427,12 +2511,13 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     var box=$('adm'); box.classList.remove('hidden');
     // ช่องทางให้หน้าหลังบ้าน (ใน iframe ต้นทางเดียวกัน) เรียก server ผ่านแอปนี้ · ใช้รหัสเครื่องนี้ยืนยันตัว
     window.MT_ADMIN={ key:S.pin, call:function(fn, args){ return call.apply(null, [fn].concat(args||[])); }, close:closeAdmin };
+    if (!admHtml){ try{ var ck=JSON.parse(LS.get('tc_admui')||'null'); if (ck && ck.v===S.d.version && ck.h) admHtml=ck.h; }catch(e){} }   // v4.2: จำหน้าหลังบ้านไว้ในเครื่อง → เปิดทันที
     if (admHtml){ showAdmin(); return; }
     box.innerHTML='<div class="admload">กำลังเปิดหลังบ้าน…</div>';
-    call('api_adminUi', S.pin).then(function(r){ admHtml=(r && r.html)||''; if (!admHtml) throw new Error('ไม่พบหน้า Admin'); showAdmin(); })
+    call('api_adminUi', S.pin).then(function(r){ admHtml=(r && r.html)||''; if (!admHtml) throw new Error('ไม่พบหน้า Admin'); LS.set('tc_admui', JSON.stringify({ v:S.d.version, h:admHtml })); showAdmin(); })
       .catch(function(e){
         var m=(e && e.message)||String(e);
-        if (/ADMIN_PIN/.test(m)){ S.d.admin=false; render(); }
+        if (/ADMIN_PIN/.test(m)){ S.d.admin=false; LS.del('tc_admui'); render(); }
         box.innerHTML='<div class="admload">'+esc(/ADMIN_PIN/.test(m)?'เครื่องนี้ไม่มีสิทธิ์หลังบ้านแล้ว':'เปิดไม่สำเร็จ: '+m)+'<button data-tool="adminclose">ปิด</button></div>';
       });
   }
@@ -2440,7 +2525,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   function closeAdmin(){ var box=$('adm'); box.classList.add('hidden'); box.innerHTML=''; }
   function adminLeave(){
     if (!confirm('ถอดสิทธิ์หลังบ้านของเครื่องนี้? (เปิดใหม่ได้ด้วยรหัสแอดมิน)')) return;
-    call('api_adminLeave', S.pin).then(function(){ S.d.admin=false; admHtml=''; render(); toast('ถอดสิทธิ์แล้ว'); }).catch(function(e){ toast('ไม่สำเร็จ: '+((e && e.message)||e), 3000); });
+    call('api_adminLeave', S.pin).then(function(){ S.d.admin=false; admHtml=''; LS.del('tc_admui'); LS.del('mt_acache_v1'); render(); toast('ถอดสิทธิ์แล้ว'); }).catch(function(e){ toast('ไม่สำเร็จ: '+((e && e.message)||e), 3000); });
   }
 
   // จอกว้าง: แผงขวาเป็น "สิ่งที่ยังค้าง" ให้กดไปทำต่อได้ทันที
