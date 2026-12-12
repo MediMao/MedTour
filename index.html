@@ -207,7 +207,7 @@ body.dragging,body.dragging *{user-select:none;-webkit-user-select:none}
 .sl-strip{height:4px;background:var(--d)}
 .sl table{position:absolute;left:20px;top:66px;width:680px;border-collapse:collapse;table-layout:fixed}
 .sl th{background:var(--d);color:#fff;font-size:15px;font-weight:700;height:32px;border:.75px solid var(--l)}
-.sl td{font-size:14px;border:.75px solid var(--l);padding:4px 8px;text-align:center;vertical-align:middle;line-height:1.38}
+.sl td{font-size:14px;font-weight:500;border:.75px solid var(--l);padding:4px 8px;text-align:center;vertical-align:middle;line-height:1.38}
 .sl tr:nth-child(even) td{background:var(--t)}
 .sl tr.mr td{background:var(--s)}
 .sl td.w{font-weight:700;font-size:16px;color:var(--d)}
@@ -631,7 +631,7 @@ body.demo .hn{color:#9A3412}
   var IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var IC_GRIP='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="10.5" cy="13" r="1.5"/></svg>';
 
-  var UI_BUILD='3.2.0';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
+  var UI_BUILD='3.2.1';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
   var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0, outbox:[], drafts:{} };
   var DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
   var DAY_FULL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
