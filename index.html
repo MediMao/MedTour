@@ -633,6 +633,37 @@ body.demo .hn{color:#9A3412}
 .msets{display:flex;flex-wrap:wrap;gap:6px}
 .msets span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font:500 13px var(--head);color:var(--ink2);white-space:nowrap}
 .msets span.full{background:#FEF3C7;border-color:#FCD34D;color:#92400E;font-weight:700}
+/* v4.5: สมุดแบบภาพล้วน */
+.mbhead{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:4px}
+.mbhead .r1{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.mbhead .mbig{font:700 30px/1 var(--head)}.mbhead .mbig small{font:600 16px var(--head);color:var(--mute)}
+.mbhead .r1 span{font-size:12.5px;color:var(--mute)}.mbhead .r1 .rt{margin-left:auto}
+.mbar{height:8px;border-radius:4px;background:#E2E8F0;margin-top:10px;overflow:hidden}.mbar i{display:block;height:100%;border-radius:4px;background:var(--orange)}
+.mg4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px}
+.mg4+.mg4{margin-top:12px}
+.mbc{position:relative;min-width:0;cursor:pointer}.mbc.no{cursor:default}
+.mbn{font:500 11px/15px var(--head);text-align:center;margin-top:4px;height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink2)}
+.mth{position:relative;width:100%;aspect-ratio:298/422;border-radius:10px;padding:3px;box-shadow:0 4px 10px -6px rgba(15,23,42,.45)}
+.mth .mti{position:relative;width:100%;height:100%;border-radius:7px;overflow:hidden}
+.mth svg{position:absolute;inset:0;width:100%;height:100%}
+.mth .mtr{position:absolute;top:4px;left:4px;font:700 9px/1.5 Prompt,sans-serif;padding:0 5px;border-radius:999px;background:rgba(255,255,255,.88);color:#334155;letter-spacing:.3px;white-space:nowrap}
+.mth.lk{background:#E2E8F0;box-shadow:none}
+.mth.lk .mti{background:linear-gradient(170deg,#273449,#1A2333)}
+.mth.lk .mtr{background:none;color:#64748B;top:auto;bottom:6px;right:0;left:0;text-align:center;font-size:11px}
+.mth.lk .mq{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#64748B;font:800 24px/1 Prompt,sans-serif}
+.mth.lk .mq small{font:500 10px/1.3 Prompt,sans-serif;color:#FDBA74;padding:0 4px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mbc .mn{position:absolute;top:-5px;right:-5px;z-index:3;background:var(--orange);color:#fff;font:700 10.5px/1.5 var(--head);border-radius:999px;padding:0 6px;border:2px solid var(--bg)}
+.mbc .mxs{position:absolute;top:-5px;left:-5px;z-index:3;background:#16A34A;color:#fff;font:700 10px/1.5 var(--head);border-radius:999px;padding:0 5px;border:2px solid var(--bg)}
+.mlab{aspect-ratio:298/422;border-radius:10px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px;text-align:center;min-width:0}
+.mlab b{font:700 13px/1.2 var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mlab span{font:600 12px var(--head);color:var(--mute)}
+.mlab.full{background:#FFF7ED;border-color:#FDBA74}.mlab.full span{color:var(--orange)}
+.mlab .dt{display:flex;gap:3px}.mlab .dt i{width:6px;height:6px;border-radius:50%;background:#E2E8F0}.mlab .dt i.on{background:var(--orange)}
+.mfan{position:relative;width:56px;height:52px;flex:none}
+.mfan .mth{position:absolute;width:30px;top:4px;padding:2px;border-radius:6px}.mfan .mth .mti{border-radius:4px}.mfan .mth .mtr{display:none}
+.mfan .mth:nth-child(1){left:0;transform:rotate(-10deg)}.mfan .mth:nth-child(2){left:13px;top:1px;z-index:1}.mfan .mth:nth-child(3){left:26px;transform:rotate(10deg);z-index:2}
+.msum .mslot .mth{width:var(--tw)}.msum .mslot .mbn{color:#CBD5E1;width:var(--tw)}
+.mmeta div+div{margin-top:3px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px 8px;justify-items:center}
 .mbslot{position:relative;cursor:pointer;padding-bottom:20px}
 .mbslot.no{cursor:default}
@@ -1027,7 +1058,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   var IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var IC_GRIP='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="10.5" cy="13" r="1.5"/></svg>';
 
-  var UI_BUILD='4.4.2';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
+  var UI_BUILD='4.5.0';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
   var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0, outbox:[], drafts:{} };
   var DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
   var DAY_FULL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
@@ -1553,6 +1584,38 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
       '<div class="mcb"><div class="t">'+esc(c.t)+'</div><div class="q" style="font-size:'+(q.length>22?14.5:16)+'px">'+esc(q)+'</div><div class="f"><span>No.'+c.id+' · ชุด 1</span><span>MedTour</span></div></div>'+
       (c.foil||xm?'<div class="mcf"></div>':'')+(c.sheen?'<div class="mcs"></div>':'')+'<div class="mcg"></div></div></div>';
   }
+  // v4.5: การ์ดแบบภาพล้วน (ใช้ในสมุด / แถบซอง / สรุปซอง) — ไม่มีกล่องคำบรรยาย ไม่มีชื่อบนภาพ
+  var TH_MEMO={};
+  function thumbHTML(c, xm){
+    if (!c) return ''; xm=xm||0; var k=c.id+'|'+xm;
+    if (TH_MEMO[k]) return TH_MEMO[k];
+    var r=MC.RK[c.rk]||{};
+    return (TH_MEMO[k]='<div class="mth '+(xm?'mr7':'mr'+c.r)+'"><div class="mti"><svg viewBox="0 0 298 422" preserveAspectRatio="xMidYMid slice">'+uniq(MC.DEF+cardArt(c,xm))+'</svg>'+
+      '<span class="mtr">'+(xm?'❄':esc(r.s||''))+'</span></div></div>');
+  }
+  // ตัดเอาเฉพาะกลุ่มตัวละครจากภาพ (char() ใน MTC) เพื่อทำเงา
+  function charPart(svg){
+    var i=svg.indexOf('<g transform="translate(149 '); if (i<0) return '';
+    var re=/<g[\s>]|<\/g>/g, dep=0, m; re.lastIndex=i;
+    while ((m=re.exec(svg))){ if (m[0]==='</g>'){ if (--dep===0) return svg.slice(i, m.index+4); } else dep++; }
+    return '';
+  }
+  var SIL_MEMO={};
+  function lockedHTML(c){
+    if (SIL_MEMO[c.id]) return SIL_MEMO[c.id];
+    var r=MC.RK[c.rk]||{}, inner='';
+    if (c.rk==='x'){
+      var f=pst().first[c.id];
+      inner='<div class="mq">?<small>'+esc(f?'ค้นพบแล้ว':(c.hint||''))+'</small></div>';
+    } else {
+      var ch=/^[PM]/.test(c.id) ? charPart(c.svg) : '';
+      if (ch) inner='<svg viewBox="0 0 298 422">'+uniq('<defs><filter id="sil" x="-20%" y="-20%" width="140%" height="140%"><feFlood flood-color="#3B4A63"/><feComposite operator="in" in2="SourceAlpha"/></filter></defs><g filter="url(#sil)">'+ch+'</g>')+'</svg>';
+      inner+='<span class="mtr">'+esc(r.s||'')+'</span>';
+    }
+    var h='<div class="mth lk"><div class="mti">'+inner+'</div></div>';
+    if (c.rk!=='x') SIL_MEMO[c.id]=h;
+    return h;
+  }
   function sized(html, w){ return '<div class="msz" style="zoom:'+(w/310).toFixed(3)+'">'+html+'</div>'; }
   function backHTML(c){
     var r=MC.RK[c.rk]||{}, f=pst().first[c.id], hh;
@@ -1624,7 +1687,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
       var hit=P.items[2]||P.items[P.items.length-1];
       var head = P.demo ? (P.gold?'ซองทอง! ':'')+'ซองลองสุ่ม · ไม่นับในสมุด' : P._cheer ? 'ลุ้นจากเวร '+P.team : P.gold ? 'ซองทอง!' : 'ซองเวร '+(P.team||'')+(P.count!=null?' · '+P.count+' เคส':'');
       mto('<div class="mtag'+(P.gold?' gold':'')+'">'+esc(head)+'</div>'+
-        '<div class="msum">'+P.items.map(function(it){ var c=CARD[it.id]; return c ? '<div class="mslot" data-mcard="'+it.id+'">'+sized(cardHTML(c,{ xm:P.xm }), Math.min(innerWidth/3.7,150))+(it.isNew&&!P.demo?'<span class="mnew">ใหม่</span>':'')+'</div>' : ''; }).join('')+'</div>'+
+        '<div class="msum">'+P.items.map(function(it){ var c=CARD[it.id]; return c ? '<div class="mslot" data-mcard="'+it.id+'" style="--tw:'+Math.round(Math.min(innerWidth/3.6,150))+'px">'+thumbHTML(c, P.xm)+'<div class="mbn">'+esc(c.nm)+'</div>'+(it.isNew&&!P.demo?'<span class="mnew">ใหม่</span>':'')+'</div>' : ''; }).join('')+'</div>'+
         '<div class="mbtns">'+(P.demo?'<button class="alt" id="magain">สุ่มอีกซอง</button>':'<button class="alt" id="mshare">แชร์ใบลุ้น</button>')+'<button id="mok">'+(P.demo?'ปิด':'เก็บเข้าสมุด')+'</button></div>');
       if ($('magain')) $('magain').onclick=function(){ tk('try_pack', 'สุ่มอีกซอง'); tryPack(P.count!=null?P.count:9, P.team); };
       $('mok').onclick=function(){ mtoClose(); render(); };
@@ -1643,9 +1706,10 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     tk('card_view', id+(o.who?' · '+o.who:''));
     var mine=dev().cards[id], own=pst().owners[id]||0, f=pst().first[id];
     var xm = o.xm!=null ? o.xm : 0;
-    var meta = mine ? 'ได้ครั้งแรก '+esc(shortDate(mine.f))+(mine.s?' · #'+('00'+mine.s).slice(-3):'')+' · มี ×'+mine.n : (o.who ? esc(o.who) : 'ยังไม่มีใบนี้');
+    var l1 = mine ? 'ได้ครั้งแรก '+esc(shortDate(mine.f))+(mine.s?' · ใบที่ #'+('00'+mine.s).slice(-3)+' ของรุ่น':'')+(mine.n>1?' · มี ×'+mine.n:'') : (o.who ? esc(o.who) : 'ยังไม่มีใบนี้');
+    var l2 = 'มีในรุ่น '+own+' คน'+(f&&f.n?' · ค้นพบคนแรกโดย '+esc(f.n):'');
     mto('<div id="mcwrap">'+sized(cardHTML(c,{ xm:xm }), cardW())+'</div>'+
-      '<div class="mmeta">'+meta+' · มีในรุ่น '+own+' คน'+(c.rk==='x'&&f?' · ค้นพบครั้งแรกโดย '+esc(f.n):'')+'</div>'+
+      '<div class="mmeta"><div>'+l1+'</div><div>'+l2+'</div></div>'+
       '<div class="mbtns">'+(mine&&mine.x&&!xm?'<button class="alt" id="mxm">ดูแบบ XMAS '+mine.x+'</button>':'')+(mine?'<button class="alt" id="mshr">แชร์</button>':'')+'<button id="mcl">'+(o.back?'‹ กลับ':'ปิด')+'</button></div>');
     tilt($('mto').querySelector('.mcd'));
     $('mcl').onclick=function(){ if (o.back) o.back(); else mtoClose(); };
@@ -1759,16 +1823,16 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
 
   /* ---- หน้า "สมุด" ---- */
   function slotHTML(c, d){
-    var e=d.cards[c.id], own=pst().owners[c.id]||0;
-    if (e) return '<div class="mbslot" data-mcard="'+c.id+'">'+sized(cardHTML(c), 104)+(e.n>1?'<span class="mn">×'+e.n+'</span>':'')+(e.x?'<span class="mx">❄ XMAS</span>':'')+'<span class="mown">มีในรุ่น '+own+'</span></div>';
-    return '<div class="mbslot no">'+sized(backHTML(c), 104)+'<span class="mown">มีในรุ่น '+own+'</span></div>';
+    var e=d.cards[c.id];
+    if (e) return '<div class="mbc" data-mcard="'+c.id+'">'+thumbHTML(c)+(e.n>1?'<span class="mn">×'+e.n+'</span>':'')+(e.x?'<span class="mxs">❄</span>':'')+'<div class="mbn">'+esc(c.nm)+'</div></div>';
+    return '<div class="mbc no">'+lockedHTML(c)+'</div>';
   }
   // ซองของเวรที่ขับอยู่คืนนี้ (แทนปุ่ม "จบเวร" เดิม)
   function pullRowHTML(){
     var t=driving() || (S.demo?S.me:''); if (!t) return '';
     var cl=(S.d.closed||{})[t], st=stats(t);
     if (cl){
-      if ((cl.mine || cl.demo) && cl.pack){ var hc=CARD[cl.pack[2]]||CARD[cl.pack[0]]; return '<div class="unop ghostrow"><div class="art mthumb">'+(hc?sized(cardHTML(hc,{ xm:cl.xm }),46):'🃏')+'</div><div style="min-width:0"><b>ซองเวร '+esc(t)+' · เปิดแล้ว</b><small>'+cl.count+' เคส'+(cl.gold?' · ซองทอง ✨':'')+'</small></div><button data-tool="share">ดูซอง</button></div>'; }
+      if ((cl.mine || cl.demo) && cl.pack){ var fan=cl.pack.map(function(id){ return thumbHTML(CARD[id], cl.xm); }).join(''); return '<div class="unop ghostrow"><div class="mfan">'+fan+'</div><div style="min-width:0"><b>ซองเวร '+esc(t)+' · เปิดแล้ว</b><small>'+cl.count+' เคส'+(cl.gold?' · ซองทอง ✨':'')+'</small></div><button data-tool="share">ดูซอง</button></div>'; }
       return '<div class="unop ghostrow"><div class="art mpackic">🃏</div><div style="min-width:0"><b>ซองเวร '+esc(t)+' เปิดไปแล้ว</b><small>'+(cl.by?'โดย '+esc(cl.by)+' · ':'')+'เวรละ 1 ซอง</small></div></div>';
     }
     var why = !st.real ? 'ยังไม่มีเคส' : st.slots ? 'ยังมีเตียงว่าง '+st.slots+' เตียง' : '';
@@ -1791,10 +1855,24 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     var h='<div class="inner">'+packsHTML()+'<h2 class="ttl" style="font:700 28px/1.1 var(--head);margin:6px 2px 12px">สมุดการ์ด</h2>';
     if (!isTok(S.pin)) h+='<div class="warnbox" style="margin-bottom:12px">เครื่องนี้ยังไม่ได้จำ (ใช้ PIN แบบเดิม) — เปิดแอปใหม่เพื่อเริ่มสะสมการ์ด</div>';
     h+='<button class="mtry" data-tool="trypack"><b>🎲 ลองสุ่มซอง</b><span>อัตราเดียวกับของจริง · ไม่นับในสมุด</span></button>';
-    h+='<div class="mprog"><div><b>'+have+'/'+CARD_TOTAL+'</b><span>การ์ดที่มี</span></div><div><b>'+(d.pulls||0)+'</b><span>ซองที่เปิดแล้ว</span></div></div>';
-    var sec=function(t,sub,list){ return '<div class="mhd">'+t+' <span>'+sub+'</span></div><div class="mgrid">'+list.map(function(c){ return slotHTML(c,d); }).join('')+'</div>'; };
-    var chars=[]; SET_CH.concat(['pili','maca']).forEach(function(ch){ MC.ALL.forEach(function(c){ if (/^[PM]/.test(c.id) && c.ch===ch) chars.push(c); }); });
-    h+=sec('ตัวละคร + อารมณ์', chars.length+' ใบ · ได้จากใบที่ 1–2', chars)+sec('ฉากเวร', '☆ 10 · ☆☆ 4 · 👑 2 · จากใบลุ้น', MC.SC)+sec('การ์ดลับ', 'เห็นแค่คำใบ้ จนกว่าจะมีคนในรุ่นค้นพบ', MC.SEC);
+    h+='<div class="mbhead"><div class="r1"><span class="mbig">'+have+' <small>/ '+CARD_TOTAL+'</small></span><span>ใบที่มี</span><span class="rt">เปิดแล้ว '+(d.pulls||0)+' ซอง</span></div><div class="mbar"><i style="width:'+Math.round(have*100/(CARD_TOTAL||1))+'%"></i></div></div>';
+    var cnt=function(list){ return list.filter(function(c){ return d.cards[c.id]; }).length; };
+    var grid=function(cells){ return '<div class="mg4">'+cells+'</div>'; };
+    var row=function(name, list){
+      var n=cnt(list), full=n===list.length;
+      return '<div class="mlab'+(full?' full':'')+'"><b>'+esc(name)+'</b><span>'+n+'/'+list.length+'</span><div class="dt">'+list.map(function(c){ return '<i class="'+(d.cards[c.id]?'on':'')+'"></i>'; }).join('')+'</div></div>'+list.map(function(c){ return slotHTML(c,d); }).join('');
+    };
+    var byCh=function(ch){ return MC.ALL.filter(function(c){ return /^[PM]/.test(c.id) && c.ch===ch; }); };
+    var chars=[]; SET_CH.forEach(function(ch){ chars=chars.concat(byCh(ch)); });
+    var rare=byCh('pili').concat(byCh('maca'));
+    h+='<div class="mhd">ตัวละคร <span>'+cnt(chars.concat(rare))+'/'+(chars.length+rare.length)+'</span></div>';
+    h+=SET_CH.map(function(ch){ return grid(row(SET_NAME[ch], byCh(ch))); }).join('');
+    if (rare.length) h+=grid(row('ถั่วหายาก', rare));
+    [['s1','☆ ฉากเวร'],['s2','☆☆ ภาพเต็มใบ'],['k','👑 มงกุฎ']].forEach(function(g){
+      var list=MC.SC.filter(function(c){ return c.rk===g[0]; }); if (!list.length) return;
+      h+='<div class="mhd">'+g[1]+' <span>'+cnt(list)+'/'+list.length+'</span></div>'+grid(list.map(function(c){ return slotHTML(c,d); }).join(''));
+    });
+    h+='<div class="mhd">การ์ดลับ <span>'+cnt(MC.SEC)+'/'+MC.SEC.length+'</span></div>'+grid(MC.SEC.map(function(c){ return slotHTML(c,d); }).join(''));
     h+='</div>';
     $('main').innerHTML=h;
   }
