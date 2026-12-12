@@ -202,18 +202,19 @@ body.dragging,body.dragging *{user-select:none;-webkit-user-select:none}
 .slides{display:grid;gap:10px;margin-top:4px}
 .sl-cap{font:600 12px var(--mono);color:var(--mute);margin:10px 0 -4px}
 .sl-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff}
-.sl{position:absolute;left:0;top:0;width:720px;height:405px;transform-origin:0 0;background:#fff;font-family:var(--slf,'Prompt'),'Prompt',sans-serif;color:#2B2B2B}
+.sl{position:absolute;left:0;top:0;width:720px;height:405px;transform-origin:0 0;background:#fff;font-family:var(--slf,Arial),Arial,'Helvetica Neue',sans-serif;color:#111827}
 .sl-bar{height:52px;background:var(--p);color:var(--on);display:flex;align-items:center;justify-content:center;white-space:nowrap;font:700 28px 'Prompt',sans-serif;transition:background .2s}
 .sl-strip{height:4px;background:var(--d)}
 .sl table{position:absolute;left:20px;top:66px;width:680px;border-collapse:collapse;table-layout:fixed}
-.sl th{background:var(--d);color:#fff;font-size:15px;font-weight:700;height:32px;border:.75px solid var(--l)}
-.sl td{font-size:14px;font-weight:400;border:.75px solid var(--l);padding:4px 8px;text-align:center;vertical-align:middle;line-height:1.38}
+.sl th{background:var(--d);color:#fff;font-size:13px;font-weight:700;height:32px;border:.75px solid var(--l)}
+.sl td{font-size:13px;font-weight:400;color:#374151;border:.75px solid var(--l);padding:4px 8px;text-align:center;vertical-align:middle;line-height:1.38}
 .sl tr:nth-child(even) td{background:var(--t)}
 .sl tr.mr td{background:var(--s)}
-.sl td.w{font-weight:700;font-size:16px;color:var(--d)}
+.sl td.w{font-weight:700;font-size:15px;color:var(--d)}
+.sl td.dx{color:#111827}.sl .ud{color:#4B5563}
 .sl td.dx{text-align:left}
 .sl td.dx b.lb{color:var(--d)}
-.sl td.mrc{font-size:18px;font-weight:700;color:var(--d)}
+.sl td.mrc{font-size:16px;font-weight:700;color:var(--d)}
 .sl .pg{position:absolute;right:20px;bottom:3px;font-size:10px;color:#9AA0A6}
 .linkbox{display:flex;gap:8px;align-items:center;background:var(--line2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:500 12px var(--mono);word-break:break-all}
 .linkbox button{flex:none;font:600 13px var(--head);color:var(--blue)}
@@ -631,14 +632,14 @@ body.demo .hn{color:#9A3412}
   var IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var IC_GRIP='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="10.5" cy="13" r="1.5"/></svg>';
 
-  var UI_BUILD='3.2.2';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
+  var UI_BUILD='3.2.3';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
   var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0, outbox:[], drafts:{} };
   var DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
   var DAY_FULL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
   var MON_TH = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
   var FROM_QUICK = ['ER','แพทย์เวร','OPD'];
   var SHIFT_COLOR = { '1664':'#2563EB', '1666':'#DC2626', '1667':'#D97706', '1653':'#7C3AED', '1652':'#0891B2', '1654':'#059669' };
-  var G = { H:405, TOP:66, HEAD:32, BOTTOM:16, MINROW:44, LINE:20, PAD:14, CPL:46, STRETCH:26, MAXROWS:6 };
+  var G = { H:405, TOP:66, HEAD:32, BOTTOM:16, MINROW:44, LINE:18, PAD:14, CPL:54, STRETCH:26, MAXROWS:6 };
   var desk = window.matchMedia('(min-width:1100px)');
 
   function $(id){ return document.getElementById(id); }
@@ -807,7 +808,7 @@ body.demo .hn{color:#9A3412}
       keepLoad();   // v3.2: ร่าง + รายการยังไม่ได้บันทึก ของวันนี้ (เก็บในเครื่อง)
       S.ready=true; S.lastSync=new Date(); shellSave(d);
       S.sig=sigOf(d);
-      document.documentElement.style.setProperty('--slf', "'"+String(d.slideFont||'Prompt').replace(/[^\w ]/g,'')+"'");   // ตัวอย่าง slide ใช้ฟอนต์เดียวกับของจริง
+      document.documentElement.style.setProperty('--slf', "'"+String(d.slideFont||'Arial').replace(/[^\w ]/g,'')+"'");   // ตัวอย่าง slide ใช้ฟอนต์เดียวกับของจริง
       d.keys=d.keys||{}; d.closed=d.closed||{}; d.cheers=d.cheers||[]; d.cheerCount=d.cheerCount||{};
       if (d.device){ applyDevice(d.device); }
       if (!S.booted){ S.booted=true; S.team = driving() || ''; }   // คนขับเปิดแอป → เข้ากระดานตัวเองเลย
@@ -949,7 +950,7 @@ body.demo .hn{color:#9A3412}
       var pt=[c.sex, c.age?c.age+' ปี':''].filter(Boolean).join(' ')||'-';
       var dx = c.mr ? '<td class="mrc">Morning report</td>' :
         '<td class="dx">'+diagLines(c).map(function(l){
-          return (l.label?'<b class="lb">'+esc(l.label)+'</b>':'')+(l.bold?'<b>'+esc(l.text)+'</b>':esc(l.text));
+          return (l.label?'<b class="lb">'+esc(l.label)+'</b>':'')+(l.bold?'<b>'+esc(l.text)+'</b>':'<span class="ud">'+esc(l.text)+'</span>');
         }).join('<br>')+'</td>';
       h+='<tr class="'+(c.mr?'mr':'')+'" style="height:'+hs[i]+'px"><td class="w">'+esc(wardLabel(c.ward))+'</td><td>'+esc(c.from||'-')+'</td><td>'+esc(pt)+'</td>'+dx+'</tr>';
     });
