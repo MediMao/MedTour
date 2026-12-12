@@ -1023,7 +1023,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   var IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var IC_GRIP='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="10.5" cy="13" r="1.5"/></svg>';
 
-  var UI_BUILD='4.3.0';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
+  var UI_BUILD='4.4.0';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
   var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0, outbox:[], drafts:{} };
   var DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
   var DAY_FULL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
@@ -1509,11 +1509,8 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   var CARD_TOTAL = MC.ALL.length;
   var SET_CH = ['lisong','almond','soy','pista','red','cashew','black'];
   var SET_NAME = { lisong:'ลิสง', almond:'อัลมอนด์', soy:'ถั่วเหลือง', pista:'พิสตาชิโอ', red:'ถั่วแดง', cashew:'หิมพานต์', black:'ถั่วดำ' };
-  var SHELL_COST = { c1:30, c2:60, c3:120, s1:300 };
   var HIT = { s1:1, s2:1, k:1, x:1 };
   var GLOW = { c1:'#FFF3D6', c2:'#4ADE80', c3:'#60A5FA', s1:'#FB7185', s2:'#FF6AD5', k:'#FFC83D', x:'#A78BFA' };
-  function setIds(ch){ return MC.ALL.filter(function(c){ return c.ch===ch && /^[PM]/.test(c.id); }).map(function(c){ return c.id; }); }
-  function setsDone(cards){ return SET_CH.filter(function(ch){ return setIds(ch).every(function(id){ return cards && cards[id]; }); }); }
   function dev(){ return (S.d && S.d.device) || { cards:{}, unopened:[], shells:0, pity:0, pulls:0, show:[], cheerDay:'' }; }
   function pst(){ return (S.d && S.d.pst) || { owners:{}, first:{}, feed:[] }; }
   function rkOf(id){ return (CARD[id]||{}).rk || 'c1'; }
@@ -1620,9 +1617,9 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
       $('mnx').onclick=function(){ idx++; step(); };
     }
     function summary(){
-      var gain=P.items.reduce(function(a,b){ return a+(b.gain||0); },0), hit=P.items[2]||P.items[P.items.length-1];
-      var head = P.demo ? (P.gold?'ซองทอง! ':'')+'ซองลองสุ่ม · ไม่นับในสมุด' : P._cheer ? 'ลุ้นจากเวร '+P.team : P._buy ? 'แลกด้วยเปลือกถั่ว' : P.gold ? 'ซองทอง!' : 'ซองเวร '+(P.team||'')+(P.count!=null?' · '+P.count+' เคส':'');
-      mto('<div class="mtag'+(P.gold?' gold':'')+'">'+esc(head)+(gain?' · +'+gain+' เปลือก 🥜':'')+'</div>'+
+      var hit=P.items[2]||P.items[P.items.length-1];
+      var head = P.demo ? (P.gold?'ซองทอง! ':'')+'ซองลองสุ่ม · ไม่นับในสมุด' : P._cheer ? 'ลุ้นจากเวร '+P.team : P.gold ? 'ซองทอง!' : 'ซองเวร '+(P.team||'')+(P.count!=null?' · '+P.count+' เคส':'');
+      mto('<div class="mtag'+(P.gold?' gold':'')+'">'+esc(head)+'</div>'+
         '<div class="msum">'+P.items.map(function(it){ var c=CARD[it.id]; return c ? '<div class="mslot" data-mcard="'+it.id+'">'+sized(cardHTML(c,{ xm:P.xm }), Math.min(innerWidth/3.7,150))+(it.isNew&&!P.demo?'<span class="mnew">ใหม่</span>':'')+'</div>' : ''; }).join('')+'</div>'+
         '<div class="mbtns">'+(P.demo?'<button class="alt" id="magain">สุ่มอีกซอง</button>':'<button class="alt" id="mshare">แชร์ใบลุ้น</button>')+'<button id="mok">'+(P.demo?'ปิด':'เก็บเข้าสมุด')+'</button></div>');
       if ($('magain')) $('magain').onclick=function(){ tk('try_pack', 'สุ่มอีกซอง'); tryPack(P.count!=null?P.count:9, P.team); };
@@ -1686,12 +1683,13 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
       openPack({ items:r.items, gold:!!r.item.gold, xm:r.item.xm||0, team:r.item.team, count:r.item.count, dd:r.item.dd });
     }).catch(function(e){ kClose(); toast(friendly(e), 3000); });
   }
+  // v4.4: ส่งกำลังใจให้เวรเพื่อน → ลุ้นได้ทันที วันละ 1 ใบ (ไม่ต้องรอเพื่อนเปิดซอง)
   function canPick(t){
-    var cl=(S.d.closed||{})[t];
-    return !!(isTok(S.pin) && !S.demo && cl && cl.pack && (S.d.myCheers||{})[t] && !isDriver(t) && dev().cheerDay!==S.dd);
+    return !!(isTok(S.pin) && !S.demo && (S.d.myCheers||{})[t] && !isDriver(t) && dev().cheerDay!==S.dd);
   }
+  function pickTeam(){ return S.d.teams.filter(canPick)[0] || ''; }
   function cheerPick(t){
-    var pickHTML='<div class="mtag">ลุ้นจากเวร '+esc(t)+' · เลือก 1 ใบ</div><div class="msum">'+[0,1,2].map(function(i){ return '<div class="mslot mpick" data-i="'+i+'">'+sized(FACEDOWN, Math.min(innerWidth/3.7,150))+'</div>'; }).join('')+'</div><div class="mmsg">ขอบคุณที่ส่งกำลังใจ · ได้ ◇ หรือ ◇◇</div><div class="mbtns"><button class="alt" id="mcl">ไว้ทีหลัง</button></div>';
+    var pickHTML='<div class="mtag">ลุ้นจากเวร '+esc(t)+' · เลือก 1 ใบ</div><div class="msum">'+[0,1,2].map(function(i){ return '<div class="mslot mpick" data-i="'+i+'">'+sized(FACEDOWN, Math.min(innerWidth/3.7,150))+'</div>'; }).join('')+'</div><div class="mmsg">ขอบคุณที่ส่งกำลังใจ · ◇ 60% · ◇◇ 32% · ◇◇◇ 8%</div><div class="mbtns"><button class="alt" id="mcl">ไว้ทีหลัง</button></div>';
     mto(pickHTML);
     $('mcl').onclick=mtoClose;
     Array.prototype.forEach.call(document.querySelectorAll('#mto .mpick'), function(el){ el.onclick=function(){
@@ -1701,18 +1699,6 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
         .catch(function(e){ mtoClose(); toast(friendly(e), 3000); });
     }; });
   }
-  function buyCard(id){
-    var c=CARD[id], cost=SHELL_COST[c.rk]; if (!cost) return;
-    if (dev().shells<cost){ toast('เปลือกถั่วไม่พอ (มี '+dev().shells+' · ต้องใช้ '+cost+')'); return; }
-    sheetPan('กำลังแลก…');
-    keyCall('api_buyCard', [S.pin, id]).then(function(r){ kClose(); applyDevice(r.device); render(); openPack({ items:r.items, xm:0, gold:false, _buy:1, direct:1 }); })
-      .catch(function(e){ kClose(); toast(friendly(e), 3000); });
-  }
-  function saveShowcase(ids){
-    var d=dev(), bak=d.show; d.show=ids; render();
-    enqueue('api_setShowcase', [S.pin, ids], { ok:function(r){ if (r && r.device) applyDevice(r.device); }, err:function(e){ d.show=bak; render(); toast(friendly(e), 3000); } });
-  }
-
   /* ---- ภาพแชร์ 1080×1920 (story) — มีแค่จำนวนเคส/วันที่ ไม่มี HN/Dx ---- */
   var FRAME={ 1:['#F8FAFC','#94A3B8'], 2:['#ECFDF5','#4ADE80'], 3:['#EFF6FF','#60A5FA'], 4:['#F0ABFC','#67E8F9'], 5:['#FFF3C4','#C9962B'], 6:['#FFE4E6','#E77B7B'], 7:['#FCA5A5','#16A34A'], 8:['#7C3AED','#22D3EE'] };
   function loadImg(src){ return new Promise(function(res,rej){ var im=new Image(); im.onload=function(){ res(im); }; im.onerror=rej; im.src=src; }); }
@@ -1768,10 +1754,10 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   }
 
   /* ---- หน้า "สมุด" ---- */
-  function slotHTML(c, d, edit){
-    var e=d.cards[c.id], own=pst().owners[c.id]||0, cost=SHELL_COST[c.rk], sel=edit && (S.showSel||[]).indexOf(c.id)>=0;
-    if (e) return '<div class="mbslot'+(sel?' sel':'')+'" data-'+(edit?'shot':'mcard')+'="'+c.id+'">'+sized(cardHTML(c), 104)+(e.n>1?'<span class="mn">×'+e.n+'</span>':'')+(e.x?'<span class="mx">❄ XMAS</span>':'')+(sel?'<span class="mchk">'+((S.showSel.indexOf(c.id))+1)+'</span>':'')+'<span class="mown">มีในรุ่น '+own+'</span></div>';
-    return '<div class="mbslot no">'+sized(backHTML(c), 104)+(cost&&!edit?'<button class="mbuy" data-buy="'+c.id+'"'+(d.shells<cost?' disabled':'')+'>แลก 🥜 '+cost+'</button>':'')+'<span class="mown">มีในรุ่น '+own+'</span></div>';
+  function slotHTML(c, d){
+    var e=d.cards[c.id], own=pst().owners[c.id]||0;
+    if (e) return '<div class="mbslot" data-mcard="'+c.id+'">'+sized(cardHTML(c), 104)+(e.n>1?'<span class="mn">×'+e.n+'</span>':'')+(e.x?'<span class="mx">❄ XMAS</span>':'')+'<span class="mown">มีในรุ่น '+own+'</span></div>';
+    return '<div class="mbslot no">'+sized(backHTML(c), 104)+'<span class="mown">มีในรุ่น '+own+'</span></div>';
   }
   // ซองของเวรที่ขับอยู่คืนนี้ (แทนปุ่ม "จบเวร" เดิม)
   function pullRowHTML(){
@@ -1790,36 +1776,25 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     un.forEach(function(u,i){
       h+='<div class="unop"><div class="art mpackic">🃏</div><div style="min-width:0"><b>'+(u.bonus?'โบนัส! ซองการ์ดลับ':'ซองรอเปิด')+'</b><small>เวร '+esc(u.team)+' · '+esc(shortDate(u.dd))+(u.bonus?'':' · '+u.count+' เคส')+'</small></div><button data-tool="packopen" data-i="'+i+'">เปิด</button></div>';
     });
-    S.d.teams.forEach(function(t){ if (canPick(t)) h+='<div class="unop mcheer"><div class="art mpackic">🎁</div><div style="min-width:0"><b>ลุ้นการ์ดจากเวร '+esc(t)+'</b><small>คุณส่งกำลังใจไว้ · เลือก 1 ใน 3</small></div><button data-tool="cpick" data-team="'+esc(t)+'">ลุ้น</button></div>'; });
+    var pt=pickTeam();
+    if (pt) h+='<div class="unop mcheer"><div class="art mpackic">🎁</div><div style="min-width:0"><b>ลุ้นการ์ดวันนี้ 1 ใบ</b><small>ขอบคุณที่ส่งกำลังใจเวร '+esc(pt)+' · เลือก 1 ใน 3</small></div><button data-tool="cpick" data-team="'+esc(pt)+'">ลุ้น</button></div>';
+    else if (isTok(S.pin) && !S.demo && dev().cheerDay!==S.dd && !driving()) h+='<div class="unop ghostrow"><div class="art mpackic">💬</div><div style="min-width:0"><b>ส่งกำลังใจเพื่อน = ลุ้นการ์ด</b><small>วันละ 1 ใบ · เข้ารถเวรเพื่อนแล้วส่งข้อความ</small></div></div>';
     return h;
   }
+  // v4.4: สมุดเรียบลง — ซอง → ลองสุ่ม → มีกี่ใบ → การ์ด (ไม่มีเปลือกถั่ว/แลก/การันตี/เซ็ต/ตู้โชว์/ฟีด)
   function renderBook(){
-    var d=dev(), have=MC.ALL.filter(function(c){ return d.cards[c.id]; }).length, edit=!!S.showEdit, done=setsDone(d.cards);
+    var d=dev(), have=MC.ALL.filter(function(c){ return d.cards[c.id]; }).length;
     var h='<div class="inner">'+packsHTML()+'<h2 class="ttl" style="font:700 28px/1.1 var(--head);margin:6px 2px 12px">สมุดการ์ด</h2>';
     if (!isTok(S.pin)) h+='<div class="warnbox" style="margin-bottom:12px">เครื่องนี้ยังไม่ได้จำ (ใช้ PIN แบบเดิม) — เปิดแอปใหม่เพื่อเริ่มสะสมการ์ด</div>';
     h+='<button class="mtry" data-tool="trypack"><b>🎲 ลองสุ่มซอง</b><span>อัตราเดียวกับของจริง · ไม่นับในสมุด</span></button>';
-    h+='<div class="mprog"><div><b>'+have+'/'+CARD_TOTAL+'</b><span>การ์ดที่มี</span></div><div><b>🥜 '+d.shells+'</b><span>เปลือกถั่ว</span></div><div><b>'+(d.pulls?Math.max(0,6-d.pity):'☆')+'</b><span>'+(d.pulls?'ซองถึงการันตี ☆':'ซองแรกได้ ☆')+'</span></div></div>';
-    // ตู้โชว์
-    var show=(d.show||[]).filter(function(id){ return d.cards[id]; });
-    h+='<div class="mhd">ตู้โชว์ <span>'+(edit?'แตะการ์ดที่มี เลือกได้ 3 ใบ':'เพื่อนเห็นในหน้าคืนนี้ตอนคุณขับ')+'</span>'+(edit?'<button class="mlink" data-tool="showsave">บันทึก</button>':'<button class="mlink" data-tool="showedit">'+(show.length?'แก้':'ตั้งตู้โชว์')+'</button>')+'</div>';
-    h+='<div class="mshow">'+(edit?S.showSel:show).map(function(id){ var c=CARD[id]; return c?'<div data-mcard="'+id+'">'+sized(cardHTML(c,{ gold:done.indexOf(c.ch)>=0 && /^[PM]/.test(id) }), 92)+'</div>':''; }).join('')+([0,1,2].slice((edit?S.showSel:show).length).map(function(){ return '<div class="mempty">ว่าง</div>'; }).join(''))+'</div>';
-    // เซ็ต
-    h+='<div class="mhd">เซ็ตตัวละคร <span>ครบเซ็ต = กรอบทองในตู้โชว์</span></div><div class="msets">'+SET_CH.map(function(ch){ var ids=setIds(ch), n=ids.filter(function(id){ return d.cards[id]; }).length; return '<span class="'+(n===ids.length?'full':'')+'">'+SET_NAME[ch]+' '+n+'/'+ids.length+(n===ids.length?' ✓':'')+'</span>'; }).join('')+'</div>';
-    var sec=function(t,sub,list){ return '<div class="mhd">'+t+' <span>'+sub+'</span></div><div class="mgrid">'+list.map(function(c){ return slotHTML(c,d,edit); }).join('')+'</div>'; };
+    h+='<div class="mprog"><div><b>'+have+'/'+CARD_TOTAL+'</b><span>การ์ดที่มี</span></div><div><b>'+(d.pulls||0)+'</b><span>ซองที่เปิดแล้ว</span></div></div>';
+    var sec=function(t,sub,list){ return '<div class="mhd">'+t+' <span>'+sub+'</span></div><div class="mgrid">'+list.map(function(c){ return slotHTML(c,d); }).join('')+'</div>'; };
     var chars=[]; SET_CH.concat(['pili','maca']).forEach(function(ch){ MC.ALL.forEach(function(c){ if (/^[PM]/.test(c.id) && c.ch===ch) chars.push(c); }); });
     h+=sec('ตัวละคร + อารมณ์', chars.length+' ใบ · ได้จากใบที่ 1–2', chars)+sec('ฉากเวร', '☆ 10 · ☆☆ 4 · 👑 2 · จากใบลุ้น', MC.SC)+sec('การ์ดลับ', 'เห็นแค่คำใบ้ จนกว่าจะมีคนในรุ่นค้นพบ', MC.SEC);
-    h+=feedHTML();
-    h+='<p class="footnote">1 เวร = ซอง 3 ใบ · ใบลุ้น ☆ 8% (เวร 13 เคสขึ้นไป 12%) · ☆☆ 2.5% · 👑 0.5% · ซองทอง 2%<br>ได้ซ้ำ = เปลือกถั่ว ◇ 5 · ◇◇ 10 · ◇◇◇ 20 · ☆ 40 · แลกได้ถึง ☆ · การ์ดมีแค่จำนวนเคส ไม่มีข้อมูลคนไข้</p></div>';
+    h+='<p class="footnote">1 เวร = ซอง 3 ใบ · ใบลุ้น ☆ 8% (เวร 13 เคสขึ้นไป 12%) · ☆☆ 2.5% · 👑 0.5% · ซองทอง 2%<br>ส่งกำลังใจให้เวรเพื่อน = ลุ้นวันละ 1 ใบ (◇ 60% · ◇◇ 32% · ◇◇◇ 8%) · การ์ดมีแค่จำนวนเคส ไม่มีข้อมูลคนไข้</p></div>';
     $('main').innerHTML=h;
   }
-  // ฟีดในหน้าคืนนี้: ใครเพิ่งได้ ☆☆ / 👑 / การ์ดลับ / ซองทอง
-  function feedHTML(){
-    var f=(pst().feed||[]).slice(0,5); if (!f.length) return '';
-    return '<div class="zh light" style="margin-top:6px">🃏 เพิ่งเปิดได้<span>ทั้งรุ่น</span></div><div class="mfeed">'+f.map(function(x){
-      var c=x.id && CARD[x.id];
-      return '<button class="mfi"'+(c?' data-mcard="'+x.id+'" data-who="'+esc(x.n)+'"':'')+'><b>'+esc(x.n)+'</b> '+(x.gold?'เปิดได้ <em class="gold">ซองทอง ✨</em>':'ได้ <em>'+esc(rkName(x.id))+'</em> '+esc(c?c.nm:''))+'<small>'+esc(shortDate(x.d))+'</small></button>';
-    }).join('')+'</div>';
-  }
+
   /* ================= my shift ================= */
   function ensureMe(){
     var m=LS.get('tc_me');
@@ -1857,7 +1832,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   }
   // คำสั่งที่ต้องรอคำตอบก่อนเปลี่ยนจอ (กุญแจสำรอง, เปิดซอง, ลุ้น, แลก) — รอคิวว่างแล้วยิงตรง
   // v4.2: เปิดซอง / แลก / ลุ้นการ์ด ไม่เกี่ยวกับเคส → ไม่ต้องรอคิวเคสว่างก่อน (เดิมต้องรอทุกคำสั่งที่ค้าง)
-  var NO_WAIT={ api_openPack:1, api_buyCard:1, api_cheerPick:1 };
+  var NO_WAIT={ api_openPack:1, api_cheerPick:1 };
   function keyCall(fn, args){
     return (NO_WAIT[fn] ? Promise.resolve() : whenIdle()).then(function(){ return call.apply(null,[fn].concat(args)); }).then(function(res){
       var L=res && res.list ? res.list : res;
@@ -1923,8 +1898,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     var cheer=((S.d.cheerCount||{})[t])||0;
     var right = st.done+'/'+st.total+(cheer?' · 💬 '+cheer:'');   // v4.3: ไม่มี "จบเวรแล้ว" · ถั่วถึงเส้นชัย = รับครบ · เปิดเตียงเพิ่ม = ถอยกลับเอง
     var body = broad(st, 'h'+t);
-    var show=(k && k.show)||[], sets=(k && k.sets)||[];
-    var shw = show.length ? '<div class="bshow">'+show.map(function(id){ var c=CARD[id]; return c?sized(cardHTML(c,{ gold:sets.indexOf(c.ch)>=0 && /^[PM]/.test(id) }),34):''; }).join('')+'</div>' : '';
+    var shw='';   // v4.4: ไม่มีตู้โชว์บนหน้าแรก
     return '<button class="bc" data-tool="kopen" data-team="'+esc(t)+'"><div class="r">'+pl+'<span class="nm">'+who+'</span><span class="st">'+right+'</span></div>'+body+shw+
       (k && k.log ? '<div class="log">'+esc(k.log)+'</div>' : '')+'</button>';
   }
@@ -2172,7 +2146,10 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     var i=$('cheerIn'); if (i && i.value.trim()===text) i.value='';
     S.sig=sigOf(S.d); render(); bubble(m, true);
     enqueue('api_cheer', [S.pin, S.dd, team, text, myName()], {
-      ok:function(){ m.sending=false; },
+      ok:function(){
+        m.sending=false; S.d.myCheers=S.d.myCheers||{}; S.d.myCheers[team]=1; navBadges();
+        if (canPick(team)) toastAct('💌 ส่งแล้ว · ได้ลุ้นการ์ดวันนี้ 1 ใบ', 'ลุ้นเลย', function(){ cheerPick(team); }, 7000);
+      },
       err:function(e){ S.d.cheers=S.d.cheers.filter(function(c){ return c!==m; }); if (S.d.cheerCount[team]) S.d.cheerCount[team]--; S.lastCheer=0; S.sig=sigOf(S.d); render(); toast('ส่งไม่สำเร็จ: '+friendly(e), 3000); }
     });
   }
@@ -2355,7 +2332,6 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
       var nf=$('prog').querySelector('.fill'), nb=$('prog').querySelector('.busi');
       if (oldW!=null && nf && nf.style.width!==oldW){ var nw=nf.style.width; nf.style.transition=nb.style.transition='none'; nf.style.width=nb.style.left=oldW; void nf.offsetWidth; nf.style.transition=nb.style.transition=''; nf.style.width=nb.style.left=nw; }
     }
-    if (S.view!=='book') S.showEdit=0;
     var main=$('main'), top=main.scrollTop, prevKey=S.viewKey, key=S.view+'|'+(board?S.team:'')+'|'+(S.demo?'d':'');
     var oldP={}; Array.prototype.forEach.call(main.querySelectorAll('[data-rk]'), function(el){ oldP[el.getAttribute('data-rk')]=el.getAttribute('data-p'); });
     if (S.view==='tour') (board ? renderTour() : renderHome()); else if (S.view==='slides') renderEnd(); else if (S.view==='book') renderBook(); else renderSettings();
@@ -2372,7 +2348,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   function navBadges(){
     var dt=driving(), dst=dt?stats(dt):null, left=dst?dst.real-dst.done:0;
     $('navCount').textContent=left; $('navCount').classList.toggle('hidden', !left);
-    var pk=(dev().unopened||[]).length + S.d.teams.filter(canPick).length + (canPull()?1:0); $('navPack').textContent=pk; $('navPack').classList.toggle('hidden', !pk);
+    var pk=(dev().unopened||[]).length + (pickTeam()?1:0) + (canPull()?1:0); $('navPack').textContent=pk; $('navPack').classList.toggle('hidden', !pk);
   }
   // v4.2: ลายเซ็นข้อมูลที่ "หน้านี้" ใช้จริง → ข้อมูลส่วนอื่นเปลี่ยน (เช่น เพื่อนเปิดซองได้การ์ด ตอนเรากำลังดูเคส) ไม่ต้องวาดหน้าใหม่ทั้งหน้า
   function viewSig(){
@@ -2658,8 +2634,6 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
       else if (k==='packopen') openUnopened(+tl.getAttribute('data-i'));
       else if (k==='trypack'){ tk('try_pack', 'สมุด'); tryPack(9); }
       else if (k==='cpick') cheerPick(tm);
-      else if (k==='showedit'){ S.showEdit=1; S.showSel=(dev().show||[]).filter(function(id){ return dev().cards[id]; }); render(); }
-      else if (k==='showsave'){ S.showEdit=0; saveShowcase((S.showSel||[]).slice(0,3)); toast('บันทึกตู้โชว์แล้ว'); }
       else if (k==='cheers') sheetCheers();
       else if (k==='vtap') verTap();
       else if (k==='admin') openAdmin();
@@ -2671,11 +2645,6 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
       else if (k==='obdrop'){ if (confirm('ทิ้ง '+S.outbox.length+' รายการที่ยังไม่ได้บันทึก?')){ S.outbox=[]; keepSave(); render(); toast('ทิ้งแล้ว'); } }
       return; }
     if (!t.closest('#mto')){
-      var by=t.closest('[data-buy]'); if (by){ buyCard(by.getAttribute('data-buy')); return; }
-      var sh=t.closest('[data-shot]');
-      if (sh){ var sid=sh.getAttribute('data-shot'), sl=S.showSel||(S.showSel=[]), ix=sl.indexOf(sid);
-        if (ix>=0) sl.splice(ix,1); else if (sl.length<3) sl.push(sid); else toast('ตู้โชว์ได้ 3 ใบ · แตะใบที่เลือกแล้วเพื่อเอาออก');
-        render(); return; }
       var mc=t.closest('[data-mcard]'); if (mc){ cardModal(mc.getAttribute('data-mcard'), { who:mc.getAttribute('data-who') ? 'ของ '+mc.getAttribute('data-who') : '' }); return; }
     }
     var nx=t.closest('[data-next]'); if (nx){ gotoLine(nx.getAttribute('data-next')); return; }
