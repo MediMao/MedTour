@@ -574,6 +574,7 @@ body.demo .hn{color:#9A3412}
   var IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var IC_GRIP='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="10.5" cy="13" r="1.5"/></svg>';
 
+  var UI_BUILD='3.1.3';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
   var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0 };
   var DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
   var DAY_FULL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
@@ -1283,9 +1284,13 @@ body.demo .hn{color:#9A3412}
   }
   function sheetMenu(t){
     var k=K(t); S.kx={ t:t, ret:0 };
-    kOpen('<h3>กุญแจรถ '+esc(t)+'</h3><p class="kp">ใช้อีกเครื่อง: ใส่รหัสนี้ที่เครื่องนั้น (10 นาที)</p><div class="kcode" id="kSpare">····</div>'+
+    // รหัสกุญแจสำรอง: สุ่มในเครื่องแล้วโชว์ทันที → ส่งให้ server จำเบื้องหลัง · เปิดซ้ำภายใน 9 นาทีใช้รหัสเดิม
+    S.spare=S.spare||{};
+    var sp=S.spare[S.dd+t], fresh=!(sp && Date.now()-sp.at<9*60000);
+    if (fresh){ sp=S.spare[S.dd+t]={ code:String(1000+Math.floor(Math.random()*9000)), at:Date.now() }; }
+    kOpen('<h3>กุญแจรถ '+esc(t)+'</h3><p class="kp">ใช้อีกเครื่อง: ใส่รหัสนี้ที่เครื่องนั้น (10 นาที)</p><div class="kcode" id="kSpare">'+sp.code+'</div>'+
       '<p class="kp c">ใช้อยู่ '+((k&&k.n)||1)+' เครื่อง</p><button class="kbig" data-k="ret" style="color:var(--red)">คืนกุญแจ (รับผิดคัน / ลงจากรถ)</button><button class="klink" data-k="x">ปิด</button>');
-    whenIdle().then(function(){ return call('api_spareCode', S.pin, S.dd, t); }).then(function(r){ var el=$('kSpare'); if (el) el.textContent=r.code; }).catch(function(e){ var el=$('kSpare'); if (el) el.textContent='—'; toast(friendly(e)); });
+    if (fresh) enqueue('api_spareCode', [S.pin, S.dd, t, sp.code], { ok:function(r){ if (r && r.code && r.code!==sp.code){ sp.code=r.code; var el=$('kSpare'); if (el) el.textContent=r.code; } }, err:function(e){ delete S.spare[S.dd+t]; var el=$('kSpare'); if (el) el.textContent='—'; toast('ออกรหัสไม่สำเร็จ: '+friendly(e), 3000); } });
   }
   function sheetClose(t){
     S.kx={ t:t };
@@ -1687,7 +1692,7 @@ body.demo .hn{color:#9A3412}
       '<div class="card"><h3>ข้อมูลผู้ป่วย</h3><p class="muted">เก็บแค่ HN ไม่เก็บชื่อ · คนมี PIN เห็น HN ได้ แต่แก้ได้เฉพาะคนถือกุญแจ · ล้างข้อมูลเคสและข้อความกำลังใจทุกวัน '+purgeHH()+' น. — อยากเก็บไว้ทบทวน ใช้ "คัดลอกเคสทั้งหมด" ในแท็บจบเวร · slide และการ์ดถั่วไม่มี HN</p></div>'+
       '<div class="card"><h3>เครื่องนี้</h3><button class="btn" id="logoutBtn" style="width:100%;color:var(--red)">ออกจากระบบ (ล้าง PIN)</button>'+
         '<details style="margin-top:10px"><summary class="muted" style="cursor:pointer">📱 ข้อมูลหน้าจอ (ไว้แจ้งปัญหา)</summary><pre class="linkbox" style="white-space:pre-wrap;margin-top:8px">'+esc(screenInfo())+'</pre></details>'+
-        '<p class="muted" style="text-align:center;margin-top:10px">MedTour (เม็ดถั่ว) v'+esc(S.d.version)+'<br>© 2026 MediMao by ChiepzzGolf</p></div></div>';
+        '<p class="muted" style="text-align:center;margin-top:10px">MedTour (เม็ดถั่ว) v'+esc(S.d.version)+' · UI '+UI_BUILD+'<br>© 2026 MediMao by ChiepzzGolf</p></div></div>';
   }
 
   // จอกว้าง: แผงขวาเป็น "สิ่งที่ยังค้าง" ให้กดไปทำต่อได้ทันที
