@@ -290,21 +290,6 @@ body.dragging,body.dragging *{user-select:none;-webkit-user-select:none}
 .shareimg{display:block;width:100%;max-width:300px;margin:0 auto;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
 .flipin{animation:flipin .8s cubic-bezier(.2,.8,.2,1)}
 @keyframes flipin{0%{transform:perspective(900px) rotateY(100deg) scale(.85);opacity:0}60%{opacity:1}100%{transform:none}}
-.btoday{display:flex;gap:14px;align-items:center;margin-bottom:12px;cursor:pointer}
-.bart{flex:none;width:96px;height:96px;border-radius:22px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(15,23,42,.06)}
-.bart svg{width:86px;height:86px}
-.binfo b{display:block;font:700 20px var(--head)}
-.binfo small{display:block;color:var(--mute);font-size:13px;margin:2px 0 6px}
-.rpill{display:inline-block;font:700 11.5px var(--head);border-radius:999px;padding:2px 9px}
-.dexh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px}
-.dexh b{font:600 14px var(--head);color:var(--ink2)}
-.dexh span{font:700 13px var(--mono);color:var(--orange)}
-.dex{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px}
-.dxi{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 7px;border-radius:12px;background:var(--line2);border:1px solid var(--line)}
-.dxi svg{width:46px;height:46px}
-.dxi.no svg{opacity:.55}
-.dxi span{font:600 10.5px var(--head);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.dxi.no span{color:var(--mute2)}
 .btns{display:flex;gap:10px;margin-top:14px}
 .party{position:fixed;inset:0;z-index:70;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;animation:fadeIn .2s ease;overflow:hidden}
 .pcard{position:relative;z-index:2;background:#fff;border-radius:24px;padding:24px 22px;width:min(340px,88vw);text-align:center}
@@ -360,7 +345,7 @@ body.dragging,body.dragging *{user-select:none;-webkit-user-select:none}
 .broad .bi svg{width:100%;height:100%}
 .broad .fl{position:absolute;right:-18px;bottom:2px;font-size:13px}
 .bdone{display:flex;align-items:center;gap:10px;margin-top:8px;white-space:nowrap}
-.bdone div:first-child{width:44px;height:44px;flex:none}
+.bdone>:first-child{flex:none}
 .bdone b{font:700 15px var(--head)}
 .unop{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFF7ED,#FEF3C7);border:1px solid #FCD34D;border-radius:18px;padding:12px 14px;margin-bottom:14px;white-space:nowrap}
 .unop .art{width:48px;height:48px;flex:none}
@@ -374,8 +359,8 @@ body.dragging,body.dragging *{user-select:none;-webkit-user-select:none}
 .cmsg b{font-family:var(--head)}
 .beanrow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:14px;white-space:nowrap}
 .beanrow .art{width:52px;height:52px;border-radius:14px;background:linear-gradient(#FEF3C7,#FDBA74);display:flex;align-items:center;justify-content:center;flex:none}
-.beanrow .art svg{width:46px;height:46px}
-.beanrow .art.roast svg{animation:wob 1.6s ease-in-out infinite}
+.beanrow .art>svg{width:46px;height:46px}
+.beanrow .art.roast>svg{animation:wob 1.6s ease-in-out infinite}
 @keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
 .beanrow b{display:block;font:700 15px var(--head)}
 .beanrow small{color:var(--mute2);font-size:13px}
@@ -475,7 +460,7 @@ body.demo .hn{color:#9A3412}
 .ci em{font-style:normal;font-size:11.5px;color:var(--mute2);margin-left:4px}
 .cempty{padding:12px 14px;color:var(--mute2);font-size:13.5px}
 .klist{margin:0 -20px 4px;max-height:60vh;overflow:auto}
-/* กระทะคั่วถั่ว (ระหว่างรอ server เลือกสายพันธุ์) */
+/* กระทะคั่วถั่ว (ระหว่างรอ server สุ่มซอง) */
 .pan{display:flex;flex-direction:column;align-items:center;padding:10px 0 6px}
 .pan svg{width:190px}
 .pan .jump{animation:jump .5s ease-in-out infinite alternate}
@@ -547,6 +532,111 @@ body.demo .hn{color:#9A3412}
 .bay .bf{transition:transform .15s}
 .bay:active .bf{transform:translateY(3px) scale(.97)}
 
+
+/* ---------- v4: การ์ดถั่ว (คลาสขึ้นต้นด้วย m เพื่อไม่ชนของเดิม) ---------- */
+.msz{display:inline-block;vertical-align:top}
+.mcd{--rx:0deg;--ry:0deg;--px:50%;--py:50%;position:relative;width:310px;height:434px;border-radius:18px;padding:6px;box-shadow:0 20px 40px -18px rgba(0,0,0,.7);transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));touch-action:none;user-select:none;-webkit-user-select:none}
+.mr1{background:linear-gradient(150deg,#F8FAFC,#CBD5E1 45%,#F8FAFC 60%,#94A3B8)}
+.mr2{background:linear-gradient(150deg,#ECFDF5,#86EFAC 45%,#F0FDF4 60%,#4ADE80)}
+.mr3{background:linear-gradient(150deg,#EFF6FF,#93C5FD 45%,#EFF6FF 60%,#60A5FA)}
+.mr4{background:linear-gradient(150deg,#FAE8FF,#E879F9 30%,#A5F3FC 55%,#FDE68A 80%,#C4B5FD)}
+.mr5{background:linear-gradient(150deg,#FFF3C4,#C9962B 30%,#FFE9A8 52%,#8A6100 78%,#F3D27A)}
+.mr6{background:linear-gradient(150deg,#FFE4E6,#F9A8A8 30%,#FFF1F2 52%,#E77B7B 78%,#FECDD3)}
+.mr7{background:linear-gradient(150deg,#FCA5A5,#DC2626 30%,#FEF2F2 50%,#16A34A 72%,#BBF7D0)}
+.mr8{background:linear-gradient(150deg,#312E81,#7C3AED 28%,#22D3EE 52%,#F0ABFC 76%,#312E81)}
+.mcd.mgold{box-shadow:0 0 0 5px #F6C344,0 20px 40px -18px rgba(0,0,0,.7)}
+.mci{position:relative;height:100%;border-radius:13px;overflow:hidden}
+.mci>svg{position:absolute;inset:0;width:100%;height:100%}
+.mcn{position:absolute;top:12px;left:14px;right:14px;display:flex;align-items:baseline;gap:8px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.mcn b{font:700 24px/1.1 Prompt,sans-serif;white-space:nowrap}
+.mcn i{font:400 12px Prompt,sans-serif;font-style:normal;opacity:.9;white-space:nowrap}
+.mcn s{margin-left:auto;text-decoration:none;font:600 13px Prompt,sans-serif;letter-spacing:1px;white-space:nowrap}
+.mdk .mcn{color:#2E211B;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.mcb{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(255,255,255,.92);color:#2E211B;border-radius:11px;padding:9px 12px 8px;text-align:left}
+.mcb .t{font:600 13px Prompt,sans-serif;color:#7C5A3A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcb .q{font:600 16px/1.35 Prompt,sans-serif;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcb .f{display:flex;justify-content:space-between;font:400 11px Prompt,sans-serif;color:#8B7B6B;margin-top:5px}
+.mcf{position:absolute;inset:0;border-radius:13px;pointer-events:none;mix-blend-mode:soft-light;opacity:.65;background:linear-gradient(115deg,transparent 20%,#ff9ad5 35%,#9ff 47%,#ffe08a 58%,transparent 72%);background-size:250% 250%;background-position:var(--px) var(--py)}
+.mcs{position:absolute;inset:0;border-radius:13px;pointer-events:none;background:linear-gradient(120deg,transparent 35%,rgba(255,250,220,.4) 45%,transparent 55%);background-size:250% 250%;background-position:var(--px) var(--py)}
+.mcg{position:absolute;inset:0;border-radius:13px;pointer-events:none;background:radial-gradient(circle at var(--px) var(--py),rgba(255,255,255,.35),transparent 45%);mix-blend-mode:overlay}
+.mcst{position:absolute;top:44px;right:12px;font:700 11px Prompt,sans-serif;color:#fff;background:#B3122E;padding:2px 8px;border-radius:6px;transform:rotate(6deg)}
+.mbk{width:310px;height:434px;border-radius:18px;padding:6px;background:#CBD5E1}
+.mbk .mci{background:repeating-linear-gradient(45deg,#1E293B 0 10px,#22304A 10px 20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
+.mbk .q1{font:800 64px/1 Prompt,sans-serif;color:#475569}.mbk .q1.sm{font-size:40px}
+.mbk .rr{font:700 22px Prompt,sans-serif;color:#CBD5E1}
+.mbk .hh{font:400 18px/1.4 Prompt,sans-serif;color:#94A3B8}.mbk .hh em{font-style:normal;color:#FDBA74}
+/* แผ่นเปิดซอง */
+.mto{position:fixed;inset:0;z-index:75;background:radial-gradient(ellipse at 50% 40%,#1E2A48,#070B16 72%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 16px calc(20px + env(safe-area-inset-bottom));color:#F1F5F9;overflow-y:auto}
+.mto.hidden{display:none}
+.mtflash{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:76}
+.mtflash.go{animation:mfl .9s ease-out}
+@keyframes mfl{0%{opacity:.9}100%{opacity:0}}
+.mmsg{font:600 16px var(--head);color:#CBD5E1;margin-top:16px;text-align:center;min-height:24px}
+.mmeta{font:500 13px var(--head);color:#94A3B8;margin-top:14px;text-align:center;max-width:320px}
+.mtag{font:700 15px var(--head);padding:6px 14px;border-radius:999px;margin-bottom:14px;white-space:nowrap;background:#334155;color:#E2E8F0;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.mtag.new{background:#FDE68A;color:#78350F}.mtag.gold{background:linear-gradient(90deg,#FDE68A,#F59E0B);color:#78350F}
+.mdots{display:flex;gap:6px;margin-bottom:12px}.mdots i{width:22px;height:6px;border-radius:3px;background:#334155}.mdots i.d{background:#94A3B8}.mdots i.c{background:#FDBA74}
+.mflip{cursor:pointer;animation:mbob 1.6s ease-in-out infinite}@keyframes mbob{50%{transform:translateY(-6px)}}
+.mrv{animation:mpop .8s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes mpop{0%{transform:scale(.2) rotateY(180deg);opacity:0}100%{transform:none;opacity:1}}
+.mbtns{margin-top:18px;display:flex;gap:10px}
+.mbtns button{border-radius:999px;padding:12px 22px;font:700 16px var(--head);background:#F1F5F9;color:#0F172A;white-space:nowrap}
+.mbtns button.alt{background:transparent;color:#CBD5E1;border:1px solid #475569}
+.msum{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mslot{position:relative;cursor:pointer}
+.mpick{transition:opacity .3s,transform .3s}.mpick.dim{opacity:.3}.mpick.chosen{transform:translateY(-10px) scale(1.04)}
+.mnew{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:3;background:#FDE68A;color:#78350F;font:700 11px var(--head);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.mshell{width:200px;height:220px;position:relative;cursor:pointer;touch-action:manipulation}
+.mshell svg{width:100%;height:100%;overflow:visible}
+.mshell .glow{position:absolute;inset:-30px;border-radius:50%;filter:blur(28px);opacity:0;transition:opacity .4s}
+.mshell.k1 .glow{opacity:.35}.mshell.k2 .glow{opacity:.9}
+.mshell.rb .glow{animation:mhue 1.2s linear infinite}
+@keyframes mhue{to{filter:blur(28px) hue-rotate(360deg)}}
+.mshell.shake{animation:msh .35s}
+@keyframes msh{20%{transform:rotate(-6deg)}50%{transform:rotate(5deg) scale(1.03)}80%{transform:rotate(-2deg)}}
+.mshell .ck{stroke-width:3.5;fill:none;stroke-linecap:round;opacity:0;transition:opacity .15s}
+.mshell.k1 .c1,.mshell.k2 .c1,.mshell.k2 .c2{opacity:1}
+.mshell .hl,.mshell .hr{transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s;transform-origin:100px 200px}
+.mshell.open .hl{transform:translate(-90px,40px) rotate(-35deg);opacity:0}
+.mshell.open .hr{transform:translate(90px,40px) rotate(35deg);opacity:0}
+.mto .pan p{color:#CBD5E1}
+/* สมุด */
+.mprog{display:flex;gap:8px;margin-bottom:6px}
+.mtry{display:flex;align-items:baseline;gap:8px;width:100%;margin-bottom:10px;padding:11px 14px;border-radius:14px;border:1.5px dashed #FDBA74;background:#FFF7ED;color:#9A3412;text-align:left;white-space:nowrap;overflow:hidden}
+.mtry b{font:700 15px var(--head)}.mtry span{font-size:12.5px;color:#C2410C;overflow:hidden;text-overflow:ellipsis}
+.mprog div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.mprog b{display:block;font:700 20px var(--head);white-space:nowrap}
+.mprog span{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.mhd{display:flex;align-items:baseline;gap:8px;font:700 16px var(--head);margin:18px 2px 8px;white-space:nowrap}
+.mhd span{font:500 12.5px 'Sarabun';color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.mhd .mlink{margin-left:auto;flex:none;font:600 13px var(--head);color:var(--blue);padding:4px}
+.mshow{display:flex;gap:10px}
+.mshow>div{cursor:pointer}
+.mempty{width:92px;height:129px;border-radius:12px;border:1.5px dashed #CBD5E1;display:flex;align-items:center;justify-content:center;color:var(--mute2);font:600 13px var(--head)}
+.msets{display:flex;flex-wrap:wrap;gap:6px}
+.msets span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font:500 13px var(--head);color:var(--ink2);white-space:nowrap}
+.msets span.full{background:#FEF3C7;border-color:#FCD34D;color:#92400E;font-weight:700}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px 8px;justify-items:center}
+.mbslot{position:relative;cursor:pointer;padding-bottom:20px}
+.mbslot.no{cursor:default}
+.mbslot.sel .msz{outline:3px solid var(--orange);outline-offset:3px;border-radius:12px}
+.mbslot .mn{position:absolute;top:-6px;right:-6px;z-index:3;background:var(--orange);color:#fff;font:700 12px var(--head);border-radius:999px;padding:1px 7px;border:2px solid var(--bg)}
+.mbslot .mchk{position:absolute;top:-6px;left:-6px;z-index:3;background:var(--navy);color:#fff;font:700 12px var(--head);border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.mbslot .mx{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:3;background:#16A34A;color:#fff;font:600 10px var(--head);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.mbslot .mown{position:absolute;bottom:0;left:0;right:0;text-align:center;font:500 11.5px var(--head);color:var(--mute);white-space:nowrap}
+.mbuy{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:3;border-radius:999px;background:var(--orange);color:#fff;font:600 11.5px var(--head);padding:4px 9px;white-space:nowrap}
+.mbuy:disabled{background:#94A3B8}
+.mpackic{display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(#FEF3C7,#FDBA74)!important;border-radius:14px}
+.unop .art.mpackic{width:48px;height:48px}
+.unop.mcheer{background:linear-gradient(135deg,#EFF6FF,#E0E7FF);border-color:#A5B4FC}
+.unop.mcheer small{color:#4338CA}
+.beanrow .art.mthumb{background:none!important;width:52px;height:52px}
+.mfeed{display:grid;gap:6px;margin-bottom:14px}
+.mfi{display:flex;align-items:baseline;gap:6px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font-size:14px;white-space:nowrap;overflow:hidden}
+.mfi b{font-family:var(--head)}.mfi em{font-style:normal;color:#7C3AED;font-weight:600}.mfi em.gold{color:#B45309}
+.mfi small{margin-left:auto;flex:none;color:var(--mute2);font-size:12px}
+.bshow{display:flex;gap:6px;margin-top:8px}
+
 /* panel (จอกว้าง) */
 .pp{padding:18px}
 .pp h3{font:600 14px var(--head);color:var(--mute);margin:0 0 10px}
@@ -588,6 +678,7 @@ body.demo .hn{color:#9A3412}
   <div class="nav" id="nav">
     <button data-view="tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14 8h3M14 14h3"/></svg><span class="nb">คืนนี้<em id="navCount" class="hidden"></em></span></button>
     <button data-view="slides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Slide</span></button>
+    <button data-view="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="11" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/><path d="M8.5 11l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L5.5 13.3l2-.3z"/></svg><span class="nb">สมุด<em id="navPack" class="hidden"></em></span></button>
     <button data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>ตั้งค่า</span></button>
   </div>
 </div>
@@ -619,7 +710,287 @@ body.demo .hn{color:#9A3412}
   </div>
 </div>
 
+<div id="mto" class="mto hidden"></div>
+<div id="mtflash" class="mtflash"></div>
 <div id="toast" class="toast hidden"></div>
+<script>
+/* ===== MedTour การ์ดถั่ว ชุด 1: ภาพการ์ดทั้งหมด (SVG ล้วน · แยก scope ไม่ชนกับตัวแอป) ===== */
+window.MTC=(function(){
+"use strict";
+const chatIco=(x,y,s=1,badge='')=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-11" y="-11" width="22" height="22" rx="6" fill="#06C755"/><ellipse cx="0" cy="-1" rx="7.5" ry="5.8" fill="#fff"/><path d="M-3 3.5 l-2.5 4.5 l6 -3.4Z" fill="#fff"/>${badge!==''?`<circle cx="11" cy="-11" r="6.5" fill="#EF4444" stroke="#fff" stroke-width="1.4"/><text x="11" y="-8" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="8" fill="#fff">${badge}</text>`:''}</g>`;
+
+const L='#2E211B',W=2.2;
+const ln=(d,w=W)=>`<path d="${d}" stroke="${L}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+let u=0;
+function body(d,fill,shade){const i='c'+(u++);return `<defs><clipPath id="${i}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="${fill}"/><g clip-path="url(#${i})"><ellipse cx="72" cy="82" rx="42" ry="30" fill="${shade}" opacity=".55"/><ellipse cx="36" cy="26" rx="12" ry="6" fill="#fff" opacity=".6" transform="rotate(-30 36 26)"/></g><path d="${d}" fill="none" stroke="${L}" stroke-width="${W}" stroke-linejoin="round"/>`}
+const blush=(x,y,o=.5)=>`<ellipse cx="${x-12}" cy="${y+5}" rx="4.2" ry="2.4" fill="#FB7185" opacity="${o}"/><ellipse cx="${x+12}" cy="${y+5}" rx="4.2" ry="2.4" fill="#FB7185" opacity="${o}"/>`;
+const legs=(y,a=42,b=58)=>ln(`M${a} ${y} v6 M${b} ${y} v6`)+`<ellipse cx="${a-1}" cy="${y+7}" rx="4" ry="2.2" fill="${L}"/><ellipse cx="${b+1}" cy="${y+7}" rx="4" ry="2.2" fill="${L}"/>`;
+const FACE={
+ panic:(x,y)=>`<circle cx="${x-7}" cy="${y}" r="4.6" fill="#fff" stroke="${L}" stroke-width="1.6"/><circle cx="${x+7}" cy="${y}" r="4.6" fill="#fff" stroke="${L}" stroke-width="1.6"/><circle cx="${x-7}" cy="${y+.5}" r="1.5" fill="${L}"/><circle cx="${x+7}" cy="${y+.5}" r="1.5" fill="${L}"/>${ln(`M${x-4} ${y+9} q2 -2 4 0 q2 2 4 0`,1.6)}`,
+ dead:(x,y)=>ln(`M${x-11} ${y} h7 M${x+4} ${y} h7`,2.2)+ln(`M${x-2} ${y+8} h4`,1.8),
+ smile:(x,y)=>ln(`M${x-11} ${y+1} q3.5 -5 7 0 M${x+4} ${y+1} q3.5 -5 7 0`,2)+`<path d="M${x-5} ${y+6} q5 7 10 0Z" fill="${L}"/>`,
+ sleep:(x,y)=>ln(`M${x-11} ${y} q3.5 3 7 0 M${x+4} ${y} q3.5 3 7 0`,1.9)+`<circle cx="${x+5}" cy="${y+9}" r="3" fill="#BAE6FD" stroke="${L}" stroke-width="1.2"/>`,
+ wired:(x,y)=>`<circle cx="${x-7}" cy="${y}" r="5" fill="#fff" stroke="${L}" stroke-width="1.6"/><circle cx="${x+7}" cy="${y}" r="5" fill="#fff" stroke="${L}" stroke-width="1.6"/><circle cx="${x-7}" cy="${y}" r="1" fill="${L}"/><circle cx="${x+7}" cy="${y}" r="1" fill="${L}"/>`+ln(`M${x-6} ${y+9} h12`,1.8)+ln(`M${x-6} ${y+9} v2 M${x-2} ${y+9} v2 M${x+2} ${y+9} v2 M${x+6} ${y+9} v2`,1.2),
+ grump:(x,y)=>ln(`M${x-12} ${y-5} l7 3 M${x+12} ${y-5} l-7 3`,2)+`<circle cx="${x-7}" cy="${y+1}" r="2" fill="${L}"/><circle cx="${x+7}" cy="${y+1}" r="2" fill="${L}"/>`+ln(`M${x-4} ${y+10} q4 -4 8 0`,1.8),
+ owl:(x,y)=>`<path d="M${x-12} ${y} a5 5 0 0 0 10 0Z" fill="#fff" stroke="#fff" stroke-width="1"/><path d="M${x+2} ${y} a5 5 0 0 0 10 0Z" fill="#fff"/><circle cx="${x-7}" cy="${y+2}" r="1.6" fill="#111"/><circle cx="${x+7}" cy="${y+2}" r="1.6" fill="#111"/>`+`<path d="M${x-12} ${y} h10 M${x+2} ${y} h10" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M${x-12} ${y+7} q5 3 10 0 M${x+2} ${y+7} q5 3 10 0" stroke="#8B5CF6" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M${x-2} ${y+12} h4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`,
+ smug:(x,y)=>ln(`M${x-12} ${y} q3.5 2.5 7 0 M${x+5} ${y} q3.5 2.5 7 0`,2)+ln(`M${x-13} ${y-2} l-2 -2 M${x+13} ${y-2} l2 -2`,1.4)+ln(`M${x-3} ${y+8} q4 3 8 -1`,1.8),
+ boss:(x,y)=>ln(`M${x-12} ${y-6} l7 1 M${x+5} ${y-7} l7 -2`,2)+`<path d="M${x-12} ${y} a3.5 2.6 0 0 0 7 0Z" fill="${L}"/><path d="M${x+5} ${y} a3.5 2.6 0 0 0 7 0Z" fill="${L}"/>`+ln(`M${x-4} ${y+9} q5 3 9 -2`,1.9)
+};
+const sweat=(x,y)=>`<path d="M${x} ${y} q3.5 6 0 9 q-3.5 -3 0 -9Z" fill="#7DD3FC" stroke="${L}" stroke-width="1"/>`;
+const sp=(x,y,s,c='#fff')=>`<path d="M${x} ${y-s} Q${x+s*.18} ${y-s*.18} ${x+s} ${y} Q${x+s*.18} ${y+s*.18} ${x} ${y+s} Q${x-s*.18} ${y+s*.18} ${x-s} ${y} Q${x-s*.18} ${y-s*.18} ${x} ${y-s}Z" fill="${c}"/>`;
+const DEF=`<defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter><filter id="bl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+<filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .5 0"/></filter>
+<radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs>`;
+const bokeh=(arr,c)=>arr.map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="${c}" opacity="${b[3]||.35}" filter="url(#bl2)"/>`).join('');
+const sky=(id,a,b,c)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient></defs><rect width="298" height="422" fill="url(#${id})"/>`;
+const ground=(c,y=330)=>`<ellipse cx="149" cy="${y+60}" rx="230" ry="80" fill="${c}"/>`;
+const shadow=(y)=>`<ellipse cx="149" cy="${y}" rx="52" ry="9" fill="#000" opacity=".22" filter="url(#bl2)"/>`;
+const finish=`<rect width="298" height="422" fill="url(#vig)"/>`;
+const char=(inner,s=2,cy=228)=>`<g transform="translate(149 ${cy}) scale(${s}) translate(-50 -50)">${inner}</g>`;
+
+/* body paths (100 box) */
+const P={
+ peanut:'M50 12 C65 12 70 25 63 35 C60 40 60 44 63 49 C72 62 64 84 50 84 C36 84 28 62 37 49 C40 44 40 40 37 35 C30 25 35 12 50 12Z',
+ almond:'M50 10 C69 25 75 52 67 73 C62 86 38 86 33 73 C25 52 31 25 50 10Z',
+ soy:'M50 18 C69 18 79 33 78 51 C77 71 65 84 50 84 C35 84 23 71 22 51 C21 33 31 18 50 18Z',
+ red:'M53 16 C71 15 81 30 79 48 C77 67 64 80 49 79 C34 78 24 69 26 56 C27 49 32 46 31 38 C30 26 39 17 53 16Z',
+ cashew:'M68 18 C85 29 87 62 71 79 C59 91 35 89 27 75 C21 65 29 57 39 60 C50 63 57 54 55 42 C53 30 56 21 68 18Z',
+ black:'M53 16 C71 15 81 30 79 48 C77 67 64 80 49 79 C34 78 24 69 26 56 C27 49 32 46 31 38 C30 26 39 17 53 16Z',
+ pili:'M50 8 C63 24 67 54 62 76 C59 88 41 88 38 76 C33 54 37 24 50 8Z',
+ maca:'M50 22 C66 22 76 34 76 50 C76 66 65 76 50 76 C35 76 24 66 24 50 C24 34 34 22 50 22Z',
+ pistaK:'M50 22 C62 22 68 36 68 52 C68 68 61 80 50 80 C39 80 32 68 32 52 C32 36 38 22 50 22Z'
+};
+const C=[];
+/* 1 ถั่วลิสง — มือใหม่ */
+C.push({r:1,dia:'◇',nm:'ลิสง',en:'Peanut',t:'มือใหม่ ตื่นเต้นทุกไลน์',q:'"อันนี้ต้องโทรใครครับ"',svg:
+ sky('s1','#9BD7E8','#CFEFF5','#F3FAFB')+bokeh([[40,60,18],[250,90,24],[220,30,10,.5],[70,150,8,.5]],'#fff')+
+ [[48,110,-20],[236,150,15],[60,250,10],[250,260,-12]].map(p=>`<g transform="rotate(${p[2]} ${p[0]} ${p[1]})" opacity=".9"><rect x="${p[0]-14}" y="${p[1]-18}" width="28" height="36" rx="2" fill="#fff" stroke="#9CC9D6" stroke-width="1.2"/><path d="M${p[0]-9} ${p[1]-9} h18 M${p[0]-9} ${p[1]-3} h14 M${p[0]-9} ${p[1]+3} h16" stroke="#B7DCE5" stroke-width="1.6"/></g>`).join('')+
+ ground('#E6F4F1')+shadow(318)+char(body(P.peanut,'#F0CF96','#D9A866')+ln('M44 24 l6 6 M56 22 l5 5 M52 34 l5 5 M42 66 l6 6 M56 64 l6 6',1.2).replace(/stroke="#2E211B"/g,'stroke="#C08A4A"')+legs(84)+
+ ln('M37 54 q-9 2 -12 9')+ln('M63 54 q8 2 10 10')+`<g transform="rotate(-8 50 70)"><rect x="34" y="60" width="32" height="24" rx="3" fill="#fff" stroke="${L}" stroke-width="2"/><rect x="44" y="57" width="12" height="5" rx="1.5" fill="#94A3B8" stroke="${L}" stroke-width="1.4"/><path d="M39 69 h22 M39 75 h16" stroke="#CBD5E1" stroke-width="2"/></g>`+FACE.panic(50,44)+blush(50,44)+sweat(66,26)+sweat(31,32),1.95,222)+finish});
+/* 2 อัลมอนด์ — ชิล */
+C.push({r:1,dia:'◇',nm:'อัลมอนด์',en:'Almond',t:'ชิลทุกสถานการณ์',q:'"เคสที่ 15… ได้ครับ"',svg:
+ sky('s2','#FBC9A8','#FDE3CF','#FFF5EC')+`<circle cx="210" cy="120" r="54" fill="#FFF1D6" opacity=".9"/>`+bokeh([[60,80,26,.4],[90,40,12,.5],[250,230,16,.4]],'#fff')+
+ `<path d="M0 300 C70 280 120 300 170 290 C220 280 260 295 298 288 V422 H0Z" fill="#F7D3B4"/>`+shadow(322)+
+ char(body(P.almond,'#C98B57','#9C6235')+ln('M44 22 C38 40 38 62 43 80 M56 22 C62 40 62 62 57 80',1.1).replace(/stroke="#2E211B"/g,'stroke="#8A5A33"')+legs(84)+
+ ln('M33 56 q-6 6 -2 12')+ln('M67 56 q8 4 7 12')+`<path d="M66 66 h14 v8 a7 7 0 0 1 -14 0Z" fill="#fff" stroke="${L}" stroke-width="2"/><path d="M80 68 q5 0 4 4 q-1 3 -4 2" stroke="${L}" stroke-width="1.6" fill="none"/>`+ln('M70 60 q-2 -4 1 -7 M75 60 q-2 -4 1 -7',1.3)+FACE.dead(50,48)+blush(50,48,.35),1.95,224)+finish});
+/* 3 ถั่วเหลือง — คาเฟอีน */
+C.push({r:1,dia:'◇',nm:'ถั่วเหลือง',en:'Soybean',t:'สายคาเฟอีน',q:'"แก้วที่ 4 ยังไม่ตื่น"',svg:
+ sky('s3','#B98B63','#E6CBAA','#F6EADB')+bokeh([[50,70,20,.3],[240,60,28,.25],[260,180,12,.4]],'#FFF7EC')+
+ [[50,170],[245,140],[230,250]].map(p=>`<g opacity=".55"><path d="M${p[0]-11} ${p[1]-8} h22 v12 a11 11 0 0 1 -22 0Z" fill="#FFF7EC"/></g>`).join('')+
+ ground('#EBD9C2')+shadow(322)+
+ char(body(P.soy,'#F4DE95','#D9B560')+ln('M45 22 q5 3 10 0',1.4)+legs(84)+ln('M23 56 q-7 4 -6 12')+ln('M77 54 q8 4 8 14')+
+ `<path d="M72 60 h20 l-3 26 h-14Z" fill="#fff" stroke="${L}" stroke-width="2" stroke-linejoin="round"/><rect x="70" y="56" width="24" height="6" rx="2" fill="#7C4A2B" stroke="${L}" stroke-width="1.6"/><text x="82" y="78" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="9" fill="#7C4A2B">×4</text>`+ln('M78 52 q-3 -5 1 -9 M86 52 q-3 -5 1 -9',1.3)+FACE.wired(50,50)+blush(50,50,.35),1.95,224)+finish});
+/* 4 พิสตาชิโอ — ยิ้มสู้ */
+C.push({r:2,dia:'◇◇',nm:'พิสตาชิโอ',en:'Pistachio',t:'ยิ้มสู้ทุกเคส',q:'"ยิ้มไว้ เดี๋ยวก็เช้า"',svg:
+ sky('s4','#9EDDB9','#CFF0DC','#F1FBF5')+bokeh([[50,60,22],[250,70,16],[230,230,26,.3],[40,240,10]],'#fff')+
+ [[60,110,'#FDE68A'],[240,120,'#FBCFE8'],[70,200,'#BFDBFE'],[230,200,'#FDE68A']].map(p=>sp(p[0],p[1],7,p[2])).join('')+
+ ground('#DDF3E6')+shadow(322)+
+ char(`<path d="M50 14 C30 18 22 52 30 76 C34 86 42 90 48 90 C40 70 38 42 50 14Z" fill="#EADBB9" stroke="${L}" stroke-width="${W}" stroke-linejoin="round"/>`+body(P.pistaK,'#A6CF55','#7DA73A')+`<path d="M36 34 C40 26 46 24 50 26 C44 32 40 42 38 50Z" fill="#B57FD6" opacity=".7"/>`+`<path d="M50 14 C70 18 78 52 70 76 C66 86 58 90 52 90 C60 70 62 42 50 14Z" fill="#EADBB9" stroke="${L}" stroke-width="${W}" stroke-linejoin="round"/>`+legs(88)+
+ ln('M33 56 q-8 -2 -12 -10')+`<circle cx="20" cy="44" r="5" fill="#A6CF55" stroke="${L}" stroke-width="1.8"/>`+ln('M20 39 v-5',2)+FACE.smile(50,48)+blush(50,48)+sweat(64,26),1.95,220)+finish});
+/* 5 ถั่วแดง — หัวร้อน */
+C.push({r:2,dia:'◇◇',nm:'ถั่วแดง',en:'Red bean',t:'หัวร้อน แต่ใจดี',q:'"ตีสามใครไลน์มาอีก!"',svg:
+ sky('s5','#F49A9A','#FBCACA','#FDF0F0')+bokeh([[50,70,24,.3],[250,60,18],[240,240,22,.3]],'#fff')+
+ `<path d="M30 90 l14 -10 l-4 14 l14 -8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><path d="M250 120 l-14 -8 l6 14 l-14 -6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`+
+ ground('#F9DEDE')+shadow(320)+
+ char(body(P.red,'#D9534A','#A9322B')+legs(79,42,58)+ln('M27 58 q-8 2 -10 10')+ln('M76 50 q8 0 10 -8')+
+ `<g transform="rotate(14 86 30)"><rect x="78" y="14" width="16" height="28" rx="3.5" fill="#1F2937" stroke="${L}" stroke-width="1.8"/><rect x="80.5" y="17.5" width="11" height="20" rx="1.5" fill="#fff"/>${chatIco(86,27.5,.42,'9')}</g>`+ln('M101 22 l4 -3 M102 30 l5 0',1.6)+
+ `<path d="M62 18 l4 4 m0 -4 l-4 4 M68 14 l4 4 m0 -4 l-4 4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`+FACE.grump(52,44)+blush(52,44,.4),1.95,226)+finish});
+/* 6 มะม่วงหิมพานต์ — ขี้เซา */
+C.push({r:2,dia:'◇◇',nm:'หิมพานต์',en:'Cashew',t:'หลับได้ทุกที่',q:'"ขอ 5 นาที… 30 นาที"',svg:
+ sky('s6','#5B57B8','#9C93E0','#D9D3F7')+`<path d="M232 64 A26 26 0 1 0 248 108 A21 21 0 1 1 232 64Z" fill="#FFF4CC"/>`+[[40,50],[90,30],[160,60],[60,120],[270,160],[30,200]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.6" fill="#fff"/>`).join('')+
+ `<g fill="#fff" opacity=".95"><ellipse cx="149" cy="300" rx="110" ry="30"/><circle cx="80" cy="288" r="32"/><circle cx="130" cy="272" r="40"/><circle cx="190" cy="278" r="36"/><circle cx="236" cy="292" r="26"/></g>`+
+ char(body(P.cashew,'#F3E2BC','#D3B57E')+FACE.sleep(62,56)+blush(62,56,.4)+`<text x="80" y="30" font-family="Prompt" font-weight="700" font-size="10" fill="${L}">z</text><text x="88" y="20" font-family="Prompt" font-weight="700" font-size="14" fill="${L}">Z</text>`,1.9,236)+finish});
+/* 7 ถั่วดำ — นกฮูกเวรดึก */
+C.push({r:3,dia:'◇◇◇',nm:'ถั่วดำ',en:'Black bean',t:'นกฮูกเวรดึก ตาคล้ำถาวร',q:'"ตีสามคือเวลางาน"',svg:
+ sky('s7','#0E1631','#1E2A55','#3A3F7A')+`<rect x="34" y="40" width="96" height="120" rx="4" fill="#0B1024" stroke="#4B5BA0" stroke-width="2"/>`+[[44,50],[70,50],[96,50],[44,80],[96,80],[70,110],[44,110]].map(p=>`<rect x="${p[0]}" y="${p[1]}" width="18" height="20" fill="#FDE68A" opacity="${.3+(p[0]%3)*.2}"/>`).join('')+
+ `<circle cx="224" cy="90" r="30" fill="#0B1024" stroke="#8B9BE0" stroke-width="2.5"/><text x="224" y="97" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="18" fill="#C7D2FE">3:33</text>`+bokeh([[200,240,40,.35],[80,250,26,.3]],'#6366F1')+
+ ground('#1A2048')+shadow(320)+
+ char(`<circle cx="50" cy="48" r="40" fill="#A5B4FC" opacity=".35" filter="url(#bl)"/>`+body(P.black,'#2B2B35','#0E0E14').replace(`stroke="${L}"`,'stroke="#0A0A0F"')+legs(79,42,58)+ln('M27 58 q-8 2 -8 12').replace(L,'#C7D2FE')+ln('M76 54 q8 2 8 12').replace(L,'#C7D2FE')+
+ `<rect x="78" y="62" width="12" height="20" rx="2.5" fill="#111827" stroke="#C7D2FE" stroke-width="1.6"/><path d="M84 62 L70 40 L98 40Z" fill="#E0E7FF" opacity=".25"/>`+FACE.owl(52,44),1.95,226)+finish});
+/* 8 พิลี่ — ไฮโซ */
+C.push({r:6,dia:'☆',nm:'พิลี่',en:'Pili nut',t:'ไฮโซ คาเวียร์แห่งถั่ว',q:'"ขอเวรแบบ VIP นะคะ"',foil:1,svg:
+ sky('s8','#C9B6F2','#EADFFB','#FBF7FF')+`<path d="M0 0 C40 80 20 200 60 422 H0Z" fill="#B49BE6" opacity=".55"/><path d="M298 0 C258 80 278 200 238 422 H298Z" fill="#B49BE6" opacity=".55"/>`+bokeh([[90,80,14],[210,70,20],[150,40,8]],'#FDE68A')+
+ [[70,140,8],[230,130,10],[60,240,6],[240,250,7],[150,90,5]].map(p=>sp(p[0],p[1],p[2],'#FDE68A')).join('')+
+ ground('#EFE6FC')+shadow(326)+
+ char(body(P.pili,'#F7EEDA','#D8C49B')+`<path d="M50 10 C45 26 42 46 44 62 C45 72 42 80 43 84 C39 74 37 52 40 34 C42 22 46 14 50 10Z" fill="#9A6B47" opacity=".7"/>`+legs(85,44,56)+
+ `<g><rect x="36" y="20" width="12" height="7" rx="3.5" fill="#1F2937" stroke="${L}" stroke-width="1.4"/><rect x="52" y="20" width="12" height="7" rx="3.5" fill="#1F2937" stroke="${L}" stroke-width="1.4"/>`+ln('M48 23 h4',1.4)+`</g>`+
+ ln('M38 56 q-8 0 -10 -8')+`<path d="M22 34 h12 l-6 10Z" fill="#FECDD3" stroke="${L}" stroke-width="1.6" stroke-linejoin="round"/>`+ln('M28 44 v8 M24 52 h8',1.6)+ln('M62 58 q6 4 6 12')+FACE.smug(50,46)+blush(50,46,.45)+`<path d="M41 62 q9 5 18 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-dasharray="0.1 4" stroke-linecap="round"/>`,1.95,222)+finish});
+/* 9 แมคคาเดเมีย — ตัวพ่อ */
+C.push({r:4,dia:'☆☆',nm:'แมคคาเดเมีย',en:'Macadamia',t:'ตัวพ่อ เปลือกแข็งที่สุด',q:'"20 เคส? เพิ่งวอร์มอัพ"',foil:1,svg:
+ `<defs><radialGradient id="s9" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#FFF1C2"/><stop offset=".5" stop-color="#F2C35B"/><stop offset="1" stop-color="#B07A12"/></radialGradient></defs><rect width="298" height="422" fill="url(#s9)"/>`+
+ `<g opacity=".35" fill="#FFF8E1">${Array.from({length:18},(_,i)=>{const a=i*20*Math.PI/180;return `<path d="M149 210 L${149+400*Math.cos(a)} ${210+400*Math.sin(a)} L${149+400*Math.cos(a+.17)} ${210+400*Math.sin(a+.17)}Z"/>`}).join('')}</g>`+
+ bokeh([[60,70,16,.5],[240,80,20,.4],[250,250,12,.5]],'#fff')+shadow(328)+
+ char(`<path d="M18 58 C16 92 84 92 82 58 L76 62 L70 56 L63 62 L56 56 L50 62 L44 56 L37 62 L30 56 L24 62Z" fill="#7A4A2A" stroke="${L}" stroke-width="${W}" stroke-linejoin="round"/>`+body(P.maca,'#F6E6C0','#D7B97A')+
+ `<path d="M36 24 L39 10 L45 18 L50 6 L55 18 L61 10 L64 24Z" fill="#F6C344" stroke="${L}" stroke-width="1.8" stroke-linejoin="round"/><circle cx="50" cy="17" r="2" fill="#DC2626"/>`+
+ ln('M32 58 q10 8 20 2 q-8 4 -2 -4')+ln('M68 58 q-10 8 -20 2')+FACE.boss(50,44)+blush(50,44,.35),2,222)+finish}
+);
+
+/* ===== faces เพิ่ม ===== */
+FACE.worry=(x,y)=>ln(`M${x-12} ${y-4} l6 -3 M${x+12} ${y-4} l-6 -3`,1.8)+`<circle cx="${x-7}" cy="${y+1}" r="2" fill="${L}"/><circle cx="${x+7}" cy="${y+1}" r="2" fill="${L}"/>`+ln(`M${x-5} ${y+10} q2.5 -2 5 0 q2.5 2 5 0`,1.6);
+FACE.yum=(x,y)=>ln(`M${x-11} ${y+1} q3.5 -5 7 0 M${x+4} ${y+1} q3.5 -5 7 0`,2)+`<path d="M${x-4} ${y+6} q4 6 8 0Z" fill="${L}"/><path d="M${x-1.5} ${y+8} q1.5 3 3 0" fill="#FB7185"/>`;
+FACE.shockO=(x,y,k=L)=>`<circle cx="${x-7}" cy="${y}" r="4.6" fill="#fff" stroke="${k}" stroke-width="1.6"/><circle cx="${x+7}" cy="${y}" r="4.6" fill="#fff" stroke="${k}" stroke-width="1.6"/><circle cx="${x-7}" cy="${y}" r="1.6" fill="${k}"/><circle cx="${x+7}" cy="${y}" r="1.6" fill="${k}"/>`+`<path d="M${x-13} ${y-8} l5 -2 M${x+13} ${y-8} l-5 -2" stroke="${k}" stroke-width="1.6" stroke-linecap="round"/>`;
+FACE.grit=(x,y,k=L)=>`<path d="M${x-12} ${y-5} l7 2.5 M${x+12} ${y-5} l-7 2.5" stroke="${k}" stroke-width="1.9" stroke-linecap="round"/><circle cx="${x-7}" cy="${y+1}" r="2" fill="${k}"/><circle cx="${x+7}" cy="${y+1}" r="2" fill="${k}"/><rect x="${x-6}" y="${y+7}" width="12" height="5" rx="1.5" fill="#fff" stroke="${k}" stroke-width="1.4"/>`;
+FACE.happyW=(x,y,k='#fff')=>`<path d="M${x-11} ${y+1} q3.5 -5 7 0 M${x+4} ${y+1} q3.5 -5 7 0" stroke="${k}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${x-4} ${y+6} q4 5 8 0" stroke="${k}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+
+/* ===== body builders (100 box) ===== */
+const B={
+ lisong:f=>body(P.peanut,'#F0CF96','#D9A866')+ln('M44 24 l6 6 M56 22 l5 5 M52 34 l5 5 M42 66 l6 6 M56 64 l6 6',1.2).replace(/stroke="#2E211B"/g,'stroke="#C08A4A"')+f,
+ almond:f=>body(P.almond,'#C98B57','#9C6235')+ln('M44 22 C38 40 38 62 43 80 M56 22 C62 40 62 62 57 80',1.1).replace(/stroke="#2E211B"/g,'stroke="#8A5A33"')+f,
+ soy:f=>body(P.soy,'#F4DE95','#D9B560')+ln('M45 22 q5 3 10 0',1.4)+f,
+ red:f=>body(P.red,'#D9534A','#A9322B')+f,
+ cashew:f=>body(P.cashew,'#F3E2BC','#D3B57E')+f,
+ black:f=>body(P.black,'#2B2B35','#0E0E14').replace(`stroke="${L}"`,'stroke="#0A0A0F"')+f,
+ pista:(f,k=['#A6CF55','#7DA73A'])=>`<path d="M50 14 C30 18 22 52 30 76 C34 86 42 90 48 90 C40 70 38 42 50 14Z" fill="#EADBB9" stroke="${L}" stroke-width="${W}" stroke-linejoin="round"/>`+body(P.pistaK,k[0],k[1])+`<path d="M50 14 C70 18 78 52 70 76 C66 86 58 90 52 90 C60 70 62 42 50 14Z" fill="#EADBB9" stroke="${L}" stroke-width="${W}" stroke-linejoin="round"/>`+f,
+ maca:f=>`<path d="M18 58 C16 92 84 92 82 58 L76 62 L70 56 L63 62 L56 56 L50 62 L44 56 L37 62 L30 56 L24 62Z" fill="#7A4A2A" stroke="${L}" stroke-width="${W}" stroke-linejoin="round"/>`+body(P.maca,'#F6E6C0','#D7B97A')+`<path d="M36 24 L39 10 L45 18 L50 6 L55 18 L61 10 L64 24Z" fill="#F6C344" stroke="${L}" stroke-width="1.8" stroke-linejoin="round"/><circle cx="50" cy="17" r="2" fill="#DC2626"/>`+f
+};
+const phone=(x,y,rot=0,badge='')=>`<g transform="rotate(${rot} ${x} ${y})"><rect x="${x-7}" y="${y-12}" width="14" height="24" rx="3" fill="#1F2937" stroke="${L}" stroke-width="1.6"/><rect x="${x-5}" y="${y-9}" width="10" height="17" rx="1.4" fill="#fff"/>${chatIco(x,y-.5,.36,badge)}</g>`;
+const chip=(x,y,label,badge)=>`<g transform="translate(${x} ${y})"><rect x="0" y="0" width="${34+label.length*7.4}" height="28" rx="14" fill="#fff" opacity=".97"/>${chatIco(15,14,.62)}<text x="29" y="18.5" font-family="Prompt" font-weight="600" font-size="12" fill="#14532D">${label}</text><circle cx="${34+label.length*7.4}" cy="2" r="9" fill="#EF4444"/><text x="${34+label.length*7.4}" y="5.5" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="${String(badge).length>2?7.5:9.5}" fill="#fff">${badge}</text></g>`;
+const clock=(x,y,t,bg='#fff',fg='#1E1B4B',st='#4338CA')=>`<circle cx="${x}" cy="${y}" r="30" fill="${bg}" stroke="${st}" stroke-width="2.5"/><text x="${x}" y="${y+7}" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="${t.length>4?16:19}" fill="${fg}">${t}</text>`;
+const radial=(id,a,b,c)=>`<defs><radialGradient id="${id}" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient></defs><rect width="298" height="422" fill="url(#${id})"/>`;
+const rays=(c,o=.3,cy=220)=>`<g opacity="${o}" fill="${c}">${Array.from({length:18},(_,i)=>{const a=i*20*Math.PI/180;return `<path d="M149 ${cy} L${149+420*Math.cos(a)} ${cy+420*Math.sin(a)} L${149+420*Math.cos(a+.17)} ${cy+420*Math.sin(a+.17)}Z"/>`}).join('')}</g>`;
+const speed=(c='#fff',o=.6)=>`<g stroke="${c}" stroke-width="3" stroke-linecap="round" opacity="${o}"><path d="M14 150 h46 M8 190 h60 M20 230 h40 M238 170 h46 M244 210 h40"/></g>`;
+const stars=(n,o=.85)=>Array.from({length:n},(_,i)=>`<circle cx="${(i*67+23)%298}" cy="${(i*43+17)%250}" r="${1.2+(i%3)*.5}" fill="#fff" opacity="${o}"/>`).join('');
+
+const SC=[];
+const addS=(o)=>SC.push(o);
+/* ---------- ☆ ฉากเวร (10) ---------- */
+addS({id:'S01',r:6,dia:'☆',nm:'ถั่วแดง consult Sx',en:'03:00',t:'ฉากเวร · ถั่วแดง',q:'"ขอโทษที่โทรตอนตีสาม…"',ch:'red',svg:
+ sky('x1','#1F3B57','#3D6A86','#9CC3D3')+clock(226,84,'3:00','#0F2233','#E0F2FE','#9CC3D3')+bokeh([[60,80,22,.25],[80,200,14,.3],[250,220,26,.2]],'#fff')+
+ `<g opacity=".92"><rect x="34" y="96" width="74" height="26" rx="13" fill="#fff"/><text x="71" y="114" text-anchor="middle" font-family="Prompt" font-weight="600" font-size="12" fill="#1F3B57">ตู๊ด… ตู๊ด…</text></g>`+ground('#B9D6E1')+shadow(322)+
+ char(B.red(legs(79,42,58)+ln('M27 56 q-6 6 -2 14')+ln('M74 44 q6 -6 4 -14')+`<g transform="rotate(-20 76 30)"><rect x="70" y="14" width="13" height="24" rx="3" fill="#1F2937" stroke="${L}" stroke-width="1.8"/><rect x="72" y="17" width="9" height="16" rx="1.5" fill="#7DD3FC"/></g>`+FACE.worry(50,46)+blush(50,46,.45)+sweat(32,26)+sweat(66,58)),1.95,226)+finish});
+addS({id:'S02',r:6,dia:'☆',nm:'ลิสง ลิฟต์ไม่มา',en:'22F',t:'ฉากเวร · ลิสง',q:'"22 ชั้น ขาไม่ใช่ของเรา"',dk:1,ch:'lisong',svg:
+ sky('x2','#FFE3B3','#FFF0D6','#FFF9EE')+`<g fill="#F6D29A">${Array.from({length:9},(_,i)=>`<rect x="${i*36-10}" y="${330-i*28}" width="60" height="${100+i*28}"/>`).join('')}</g><g stroke="#E2B46E" stroke-width="2">${Array.from({length:9},(_,i)=>`<path d="M${i*36-10} ${330-i*28} h36"/>`).join('')}</g>`+
+ `<rect x="200" y="44" width="70" height="44" rx="8" fill="#16A34A"/><text x="235" y="74" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="22" fill="#fff">22F</text>`+
+ `<g opacity=".85"><rect x="30" y="54" width="52" height="60" rx="5" fill="#fff" stroke="#E2B46E" stroke-width="2"/><text x="56" y="80" text-anchor="middle" font-family="Prompt" font-weight="600" font-size="10" fill="#B45309">ลิฟต์</text><text x="56" y="100" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="13" fill="#DC2626">ปิดซ่อม</text></g>`+shadow(330)+
+ char(B.lisong(FACE.panic(50,44)+blush(50,44)+sweat(66,26)+sweat(30,30)+sweat(70,40))+ln('M37 52 q-10 -4 -14 -12')+ln('M63 54 q10 4 12 14')+ln('M44 84 l-8 8 M56 84 l9 4')+`<ellipse cx="35" cy="93" rx="4" ry="2.2" fill="${L}"/><ellipse cx="66" cy="89" rx="4" ry="2.2" fill="${L}"/>`+ln('M8 40 h10 M4 52 h12 M8 64 h8',1.6),1.9,220)+finish});
+addS({id:'S03',r:6,dia:'☆',nm:'ถั่วเหลือง ข้าวยังร้อน',en:'21:00',t:'ฉากเวร · สบายแบบสุดๆ',q:'"ข้าวยังร้อน = เวรดี"',dk:1,ch:'soy',svg:
+ sky('x3','#FCD9A8','#FDEBD2','#FFF8EF')+bokeh([[60,70,24,.4],[240,90,30,.3],[230,240,14,.5]],'#fff')+
+ `<rect x="0" y="300" width="298" height="122" fill="#E8C49A"/><rect x="0" y="300" width="298" height="6" fill="#D4A673"/>`+shadow(304)+
+ char(B.soy(ln('M24 58 q4 8 14 10')+ln('M76 58 q-4 8 -14 10')+`<path d="M26 66 h48 q-2 20 -24 22 q-22 -2 -24 -22Z" fill="#fff" stroke="${L}" stroke-width="2"/><path d="M30 66 q20 -12 40 0Z" fill="#FFFBF2" stroke="${L}" stroke-width="1.6"/><path d="M38 60 l10 -2 l8 3" stroke="#B45309" stroke-width="2.4" stroke-linecap="round"/>`+ln('M64 50 l12 -22 M68 52 l12 -22',1.6)+ln('M40 52 q-3 -6 1 -11 M50 50 q-3 -6 1 -11 M60 52 q-3 -6 1 -11',1.3).replace(/#2E211B/g,'#A8A29E')+FACE.yum(50,40)+blush(50,40,.5)),1.95,222)+finish});
+addS({id:'S04',r:6,dia:'☆',nm:'พิสตาชิโอ ไลน์เด้ง',en:'3 กลุ่ม',t:'ฉากเวร · พิสตาชิโอ',q:'"เด้งสามกลุ่ม… ยิ้มไว้"',dk:1,ch:'pista',svg:
+ sky('x4a','#9EDDB9','#CFF0DC','#F1FBF5')+bokeh([[50,60,22],[250,70,16],[230,250,26,.3]],'#fff')+
+ chip(24,58,'ward 20N','12')+chip(160,96,'ER','5')+chip(40,140,'R3 รุ่น','99+')+ground('#DDF3E6')+shadow(326)+
+ char(B.pista(legs(88)+ln('M68 56 q8 2 10 -6')+phone(80,42,12,'')+ln('M32 56 q-8 4 -8 12')+FACE.smile(50,48)+blush(50,48)+sweat(64,26)+sweat(36,30))+ln('M88 30 l5 -3 M90 38 l6 0 M88 46 l5 3',1.4),1.9,230)+finish});
+addS({id:'S05',r:6,dia:'☆',nm:'หิมพานต์ ตี 5:55',en:'เคสใหม่',t:'ฉากเวร · หิมพานต์',q:'"อีก 5 นาทีจะได้นอน…"',ch:'cashew',svg:
+ sky('x5a','#141A3A','#2B3470','#4E4A9A')+stars(14)+clock(224,80,'5:55','#0E1330','#FCA5A5','#F87171')+
+ `<rect x="24" y="250" width="250" height="24" rx="8" fill="#C7D2FE"/><rect x="24" y="274" width="14" height="40" fill="#6366F1"/><rect x="260" y="274" width="14" height="40" fill="#6366F1"/><rect x="34" y="226" width="70" height="30" rx="14" fill="#fff"/>`+
+ `<path d="M120 236 C150 210 240 210 262 240 L264 252 H116Z" fill="#818CF8" stroke="#4338CA" stroke-width="2"/>`+
+ char(B.cashew(FACE.shockO(62,54)+blush(62,54,.4)+sweat(80,36)),1.25,226).replace('translate(149 226)','translate(96 220)')+
+ phone(220,300,-10,'1')+ln('M206 286 l-6 -4 M234 286 l6 -4 M220 282 v-6',1.6).replace(/#2E211B/g,'#FCA5A5')+finish});
+addS({id:'S06',r:6,dia:'☆',nm:'อัลมอนด์ ข้าวกล่องเย็นชืด',en:'04:10',t:'ฉากเวร · อัลมอนด์',q:'"มื้อเย็นเป็นมื้อเช้า"',ch:'almond',svg:
+ sky('x6a','#8FA3B8','#BAC8D6','#E3E9EF')+clock(228,80,'04:10','#fff','#334155','#64748B')+bokeh([[50,90,20,.3],[90,40,12,.4]],'#fff')+
+ `<rect x="0" y="300" width="298" height="122" fill="#A7B4C2"/><rect x="0" y="300" width="298" height="6" fill="#8796A6"/>`+shadow(304)+
+ char(B.almond(ln('M33 58 q2 10 12 12')+ln('M67 58 q-2 10 -12 12')+`<path d="M24 68 h52 l-4 18 h-44Z" fill="#F8FAFC" stroke="${L}" stroke-width="2" stroke-linejoin="round"/><path d="M28 68 q22 -8 44 0" fill="#E2E8F0" stroke="${L}" stroke-width="1.4"/><path d="M36 64 h6 M48 62 h5 M58 64 h6" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>`+ln('M66 54 l10 -18',1.6)+`<text x="80" y="62" font-family="Prompt" font-weight="700" font-size="8" fill="#60A5FA">เย็น</text>`+FACE.dead(50,46)+blush(50,46,.3)),1.95,222)+finish});
+addS({id:'S07',r:6,dia:'☆',nm:'ลิสง แยกร่าง',en:'3 เตียง',t:'ฉากเวร · ลิสง',q:'"ER ส่งมาเป็นแพ็ก"',dk:1,ch:'lisong',svg:
+ sky('x7a','#FFD3C2','#FFE7DC','#FFF6F1')+`<rect x="104" y="44" width="90" height="32" rx="8" fill="#DC2626"/><text x="149" y="66" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="16" fill="#fff">ER</text>`+ground('#FBE3D8')+
+ [[60,'1'],[149,'2'],[238,'3']].map((p,i)=>shadow(318).replace('cx="149"',`cx="${p[0]}"`).replace('rx="52"','rx="30"')+char(B.lisong(FACE.panic(50,44)+blush(50,44)+sweat(66,26))+legs(84)+ln('M37 54 q-8 2 -10 10')+ln('M63 54 q8 2 10 10'),1.05,262-(i===1?14:0)).replace('translate(149',`translate(${p[0]}`)+`<g transform="translate(${p[0]-20} ${172-(i===1?14:0)})"><rect width="40" height="20" rx="10" fill="#fff" stroke="#FCA5A5" stroke-width="1.5"/><text x="20" y="14.5" text-anchor="middle" font-family="Prompt" font-weight="600" font-size="10.5" fill="#B91C1C">เตียง ${p[1]}</text></g>`).join('')+finish});
+addS({id:'S08',r:6,dia:'☆',nm:'ถั่วดำ 7:45',en:'note ไม่ทัน',t:'ฉากเวร · ถั่วดำ',q:'"morning report อีก 15 นาที"',ch:'black',svg:
+ sky('x8a','#2B2A6B','#B05C8C','#F7B77A')+clock(230,78,'7:45','#1E1B4B','#FDE68A','#FDBA74')+
+ [0,1,2,3,4,5,6].map(i=>`<rect x="${86+(i%2)*6}" y="${300-i*14}" width="126" height="14" rx="2" fill="#fff" stroke="#E5E7EB"/>`).join('')+`<rect x="70" y="314" width="160" height="10" rx="3" fill="#7C2D12" opacity=".5"/>`+
+ char(B.black(ln('M27 58 q-6 8 0 14').replace(L,'#C7D2FE')+ln('M76 54 q8 4 6 12').replace(L,'#C7D2FE')+`<path d="M80 66 l10 -14" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>`+FACE.owl(52,44)),1.55,166)+finish});
+addS({id:'S09',r:6,dia:'☆',nm:'ถั่วแดง ABG รอบที่ 4',en:'pH 7.12',t:'ฉากเวร · ถั่วแดง',q:'"pH ยังไม่ขึ้นเลย…"',dk:1,ch:'red',svg:
+ sky('x9a','#F7B5B5','#FBD5D5','#FEF2F2')+bokeh([[60,70,20,.4],[240,60,24,.3]],'#fff')+
+ `<g transform="translate(176 56) rotate(4)"><rect width="88" height="64" rx="6" fill="#fff" stroke="#FCA5A5" stroke-width="1.5"/><text x="12" y="26" font-family="Prompt" font-weight="700" font-size="16" fill="#DC2626">pH 7.12</text><path d="M12 38 h60 M12 48 h44" stroke="#FECACA" stroke-width="3" stroke-linecap="round"/></g>`+
+ `<rect x="28" y="300" width="242" height="18" rx="6" fill="#E5E7EB" stroke="#CBD5E1"/>`+[0,1,2].map(i=>`<g transform="translate(${44+i*34} 286)"><rect width="26" height="10" rx="2" fill="#fff" stroke="#94A3B8"/><rect x="2" y="2" width="12" height="6" fill="#B91C1C"/><path d="M26 5 h8" stroke="#94A3B8" stroke-width="1.5"/><text x="13" y="-3" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="9" fill="#B91C1C">${i+1}</text></g>`).join('')+
+ char(B.red(legs(79,42,58)+ln('M27 58 q-8 2 -10 10')+ln('M76 52 q8 -2 10 -10')+`<g transform="rotate(-40 88 38)"><rect x="76" y="34" width="26" height="9" rx="2" fill="#fff" stroke="${L}" stroke-width="1.5"/><rect x="78" y="36" width="12" height="5" fill="#B91C1C"/><path d="M102 38.5 h8" stroke="${L}" stroke-width="1.5"/></g>`+`<text x="96" y="20" font-family="Prompt" font-weight="700" font-size="11" fill="#B91C1C">4</text>`+FACE.grump(52,44)+blush(52,44,.4)),1.6,206)+finish});
+addS({id:'S10',r:6,dia:'☆',nm:'หิมพานต์ได้นอน 4 ชม.',en:'02:00–06:00',t:'ฉากเวร · สบายแบบสุดๆ',q:'"นอนได้ 4 ชม. ปาฏิหาริย์"',ch:'cashew',svg:
+ sky('x10','#3B3486','#6E5FD0','#A89BEB')+stars(10)+`<path d="M236 56 A24 24 0 1 0 252 98 A19 19 0 1 1 236 56Z" fill="#FFF4CC"/>`+
+ `<rect x="24" y="250" width="250" height="24" rx="8" fill="#E0E7FF"/><rect x="24" y="274" width="14" height="40" fill="#4338CA"/><rect x="260" y="274" width="14" height="40" fill="#4338CA"/><rect x="34" y="226" width="74" height="30" rx="14" fill="#fff"/>`+
+ `<path d="M120 236 C150 206 240 206 262 240 L264 252 H116Z" fill="#A78BFA" stroke="#5B21B6" stroke-width="2"/><g fill="#DDD6FE">${[150,184,218,248].map((x,i)=>`<circle cx="${x}" cy="${232+(i%2)*8}" r="4"/>`).join('')}</g>`+
+ char(B.cashew(FACE.sleep(62,56)+blush(62,56,.45)),1.25,226).replace('translate(149 226)','translate(96 220)')+
+ `<text x="150" y="150" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="30" fill="#fff" opacity=".9">02:00 → 06:00</text><text x="150" y="178" text-anchor="middle" font-family="Prompt" font-weight="600" font-size="14" fill="#E0E7FF">ไลน์เงียบทั้งคืน</text>`+finish});
+/* ---------- ☆☆ ภาพเต็มใบ (4) ---------- */
+addS({id:'S11',r:4,dia:'☆☆',nm:'พิสตาชิโอ methylene blue',en:'MAP 58',t:'ภาพเต็มใบ · เยินระดับตำนาน',q:'"pressor สามตัว… ยิ้มไว้"',foil:1,ch:'pista',svg:
+ radial('x11','#1D4ED8','#0B1B4A','#030A22')+`<path d="M60 30 V200 M20 40 H120" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>`+[['NE',26,'#FDE68A'],['VASO',56,'#FBCFE8'],['ADR',86,'#FECACA']].map(b=>`<rect x="${b[1]}" y="48" width="22" height="36" rx="5" fill="${b[2]}"/><text x="${b[1]+11}" y="70" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="${b[0].length>3?7:9}" fill="#0F172A">${b[0]}</text>`).join('')+
+ `<rect x="64" y="94" width="28" height="44" rx="7" fill="#2563EB" stroke="#93C5FD" stroke-width="2"/><text x="78" y="121" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="11" fill="#fff">MB</text><path d="M78 138 q0 50 60 66" stroke="#60A5FA" stroke-width="2.5" fill="none"/>`+
+ `<rect x="176" y="40" width="106" height="74" rx="8" fill="#020617" stroke="#475569" stroke-width="2"/><path d="M184 68 h14 l4 -12 l6 22 l4 -10 h14 l4 -12 l6 22 l4 -10 h24" stroke="#22C55E" stroke-width="2" fill="none"/><text x="186" y="104" font-family="Prompt" font-weight="700" font-size="19" fill="#EF4444">MAP 58</text>`+
+ `<circle cx="149" cy="236" r="80" fill="#3B82F6" opacity=".45" filter="url(#bl)"/>`+shadow(326)+char(B.pista(legs(88)+FACE.smile(50,48)+blush(50,48)+sweat(64,26)+sweat(36,30),['#60A5FA','#2563EB']),1.95,224)+finish});
+addS({id:'S12',r:4,dia:'☆☆',nm:'ลิสง Code D',en:'Difficult airway',t:'ภาพเต็มใบ · ใส่ ETT ไม่เข้า',q:'"เห็นแต่ epiglottis!"',foil:1,ch:'lisong',svg:
+ radial('x12','#7F1D1D','#3B0A12','#14040A')+`<path d="M149 0 L40 300 H258Z" fill="#FDE68A" opacity=".12"/><rect x="186" y="44" width="92" height="30" rx="15" fill="#DC2626"/><text x="232" y="64" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="14" fill="#fff">CODE D</text>`+
+ `<g opacity=".92" transform="translate(40 70)"><circle cx="34" cy="34" r="30" fill="#F9A8D4" stroke="#fff" stroke-width="2"/><path d="M20 30 q14 -22 28 0 q-14 -6 -28 0Z" fill="#BE185D"/><text x="34" y="80" text-anchor="middle" font-family="Prompt" font-weight="600" font-size="10" fill="#FECDD3">epiglottis</text></g>`+bokeh([[250,250,22,.25],[40,260,16,.3]],'#F87171')+shadow(326)+
+ char(B.lisong(FACE.panic(50,44)+blush(50,44)+sweat(66,26)+sweat(30,30))+legs(84)+ln('M37 54 q-8 -2 -10 -10')+ln('M63 56 q6 2 8 8')+`<path d="M20 26 v18 h6" stroke="#CBD5E1" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="20" cy="24" r="3" fill="#FDE68A"/><path d="M72 64 q8 -10 2 -24" stroke="#E0F2FE" stroke-width="3" fill="none" stroke-linecap="round"/>`,1.95,222)+finish});
+addS({id:'S13',r:4,dia:'☆☆',nm:'ถั่วดำ CPR',en:'30 : 2',t:'ภาพเต็มใบ · ทั้งทีมสู้',q:'"ROSC แล้ว มือยังสั่น"',foil:1,ch:'black',svg:
+ radial('x13','#0F766E','#073B3A','#021716')+`<rect x="180" y="40" width="100" height="66" rx="8" fill="#020617" stroke="#475569" stroke-width="2"/><path d="M188 76 h12 l4 -16 l5 30 l5 -22 l4 8 h14 l4 -16 l5 30 l5 -22 l4 8 h20" stroke="#22C55E" stroke-width="2" fill="none"/><text x="190" y="98" font-family="Prompt" font-weight="700" font-size="12" fill="#86EFAC">ROSC ✓</text>`+
+ `<text x="30" y="80" font-family="Prompt" font-weight="700" font-size="30" fill="#5EEAD4" opacity=".85">28·29·30!</text>`+
+ `<rect x="40" y="292" width="218" height="26" rx="8" fill="#E2E8F0"/><path d="M80 292 q69 -22 138 0Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/><rect x="40" y="318" width="12" height="40" fill="#94A3B8"/><rect x="246" y="318" width="12" height="40" fill="#94A3B8"/>`+
+ `<circle cx="149" cy="200" r="70" fill="#2DD4BF" opacity=".3" filter="url(#bl)"/>`+
+ char(B.black(ln('M38 70 L44 96 M62 70 L56 96',2.6).replace(/#2E211B/g,'#C7D2FE')+`<ellipse cx="50" cy="97" rx="10" ry="4" fill="#C7D2FE"/>`+FACE.grit(52,44,'#fff')+sweat(80,24)+sweat(22,30)+sweat(84,44)),1.75,196)+`<path d="M110 286 l-8 6 M188 286 l8 6 M149 280 v-8" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>`+finish});
+addS({id:'S14',r:4,dia:'☆☆',nm:'ถั่วแดง Massive transfusion',en:'MTP',t:'ภาพเต็มใบ · blood bank',q:'"PRC 10 unit แล้วยังไม่พอ"',foil:1,ch:'red',svg:
+ radial('x14','#B91C1C','#5B0A0A','#1F0303')+speed('#FCA5A5',.55)+`<rect x="22" y="40" width="112" height="30" rx="15" fill="#fff"/><text x="78" y="61" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="13" fill="#B91C1C">Blood bank →</text>`+shadow(330)+
+ char(B.red(ln('M44 79 l-9 9 M58 79 l9 5')+`<ellipse cx="34" cy="89" rx="4" ry="2.2" fill="${L}"/><ellipse cx="68" cy="85" rx="4" ry="2.2" fill="${L}"/>`+ln('M27 50 q-6 -10 2 -18')+ln('M76 48 q6 -10 -2 -18')+[0,1,2,3].map(i=>`<g transform="translate(${30+i*9} ${-6-i*7}) rotate(${i*4-6})"><rect width="22" height="16" rx="4" fill="#DC2626" stroke="#fff" stroke-width="1.4"/><text x="11" y="11.5" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="6.5" fill="#fff">${['PRC','FFP','PLT','PRC'][i]}</text></g>`).join('')+FACE.grit(52,48)+sweat(30,40)+sweat(78,56)),1.85,236)+finish});
+/* ---------- 👑 มงกุฎ (2) ---------- */
+addS({id:'C01',r:5,dia:'👑',nm:'อัลมอนด์ "เงียบจัง"',en:'คำต้องห้าม',t:'มงกุฎ · ใบตำนานของรุ่น',q:'"ไลน์เด้งรวด 30 ครั้ง"',sheen:1,ch:'almond',svg:
+ radial('x15','#FFF1C2','#E9B44C','#8A5A00')+rays('#FFF8E1',.3)+
+ [[46,110,'9',-15],[252,96,'3',12],[244,270,'12',-10],[52,262,'5',14],[262,180,'7',8],[34,190,'2',-8]].map(b=>`<g transform="rotate(${b[3]} ${b[0]} ${b[1]})">${chatIco(b[0],b[1],1.05,b[2])}</g>`).join('')+
+ `<g transform="translate(160 118)"><rect x="0" y="0" width="112" height="34" rx="17" fill="#fff" stroke="${L}" stroke-width="2"/><path d="M16 32 l-8 12 l18 -12Z" fill="#fff" stroke="${L}" stroke-width="2" stroke-linejoin="round"/><rect x="12" y="28" width="16" height="5" fill="#fff"/><text x="56" y="22" text-anchor="middle" font-family="Prompt" font-weight="600" font-size="13.5" fill="${L}">วันนี้เงียบจัง~</text></g>`+shadow(328)+
+ char(B.almond(legs(84)+ln('M33 56 q4 2 10 -2')+ln('M67 56 q-4 2 -10 -2')+`<ellipse cx="45" cy="57" rx="7" ry="5" fill="#C98B57" stroke="${L}" stroke-width="1.8"/><ellipse cx="55" cy="58" rx="7" ry="5" fill="#D29A66" stroke="${L}" stroke-width="1.8"/>`+FACE.shockO(50,44)+sweat(66,28)+sweat(32,34)),1.95,224)+finish});
+addS({id:'C02',r:5,dia:'👑',nm:'แมคคาเดเมีย ท่าน้ำยามเช้า',en:'06:20',t:'มงกุฎ · ท่าน้ำศิริราช',q:'"รอดมาอีกคืน"',sheen:1,ch:'maca',svg:
+ `<defs><linearGradient id="x16" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F59E0B"/><stop offset=".45" stop-color="#FCD34D"/><stop offset=".62" stop-color="#FFF1C2"/></linearGradient><linearGradient id="x16w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C56B"/><stop offset="1" stop-color="#9A6A1A"/></linearGradient></defs><rect width="298" height="422" fill="url(#x16)"/>`+
+ `<circle cx="149" cy="236" r="62" fill="#FFF7D6"/><circle cx="149" cy="236" r="90" fill="#FFF7D6" opacity=".35" filter="url(#bl)"/>`+`<path d="M0 214 l30 -6 l20 4 l40 -10 l30 6 V236 H0Z M190 236 V206 l30 -8 l28 6 l50 -4 V236Z" fill="#B7791F" opacity=".55"/>`+
+ `<rect y="236" width="298" height="186" fill="url(#x16w)"/>`+[0,1,2,3,4,5].map(i=>`<path d="M${90-i*10} ${250+i*14} h${120+i*20}" stroke="#FFF7D6" stroke-width="2.4" stroke-linecap="round" opacity="${.7-i*.1}"/>`).join('')+
+ `<rect x="0" y="318" width="298" height="22" fill="#6B4410"/><rect x="40" y="340" width="10" height="82" fill="#4A2E0A"/><rect x="248" y="340" width="10" height="82" fill="#4A2E0A"/>`+
+ char(B.maca(ln('M32 58 q6 6 14 4')+ln('M68 58 q-4 6 -8 8')+`<path d="M58 60 h12 v8 a6 6 0 0 1 -12 0Z" fill="#fff" stroke="${L}" stroke-width="1.6"/>`+ln('M62 56 q-2 -4 1 -6 M66 56 q-2 -4 1 -6',1.1)+FACE.happyW(50,44,L)+blush(50,44,.4)),1.55,262)+finish});
+/* ---------- การ์ดลับ (3) ---------- */
+const SEC=[];
+SEC.push({id:'X01',r:8,dia:'? ลับ',nm:'ถั่ววิเศษ',en:'Magic bean',t:'การ์ดลับ · เวร ≤ 3 เคส',q:'"มีจริงแค่ในนิทาน"',foil:1,hint:'เวรในฝัน',svg:
+ radial('x17','#5B3FB8','#2A1B6B','#0E0828')+stars(22)+`<circle cx="149" cy="210" r="90" fill="#5EEAD4" opacity=".35" filter="url(#bl)"/>`+
+ `<g fill="#fff" opacity=".95"><ellipse cx="149" cy="318" rx="100" ry="24"/><circle cx="90" cy="306" r="26"/><circle cx="140" cy="294" r="34"/><circle cx="196" cy="300" r="28"/></g>`+
+ char(ln('M50 22 C46 10 58 4 56 -8 M56 -8 c-8 -6 -14 -2 -14 2 c6 2 10 1 14 -2Z M54 2 c8 -6 14 -3 15 0 c-6 3 -11 3 -15 0Z',2).replace(/fill="none"/,'fill="none"')+`<path d="M56 -8 c-8 -6 -14 -2 -14 2 c6 2 10 1 14 -2Z M54 2 c8 -6 14 -3 15 0 c-6 3 -11 3 -15 0Z" fill="#4ADE80" stroke="${L}" stroke-width="1.6"/>`+body(P.red,'#5EEAD4','#14B8A6')+FACE.sleep(52,46)+blush(52,46,.45)+sp(88,20,5,'#FDE68A')+sp(14,40,4,'#FDE68A'),1.8,236)+finish});
+SEC.push({id:'X02',r:8,dia:'? ลับ',nm:'ถั่วดาวอินคา',en:'Sacha inchi',t:'การ์ดลับ · ลงเคสดึก ≥ 3 เคส',q:'"ดาวยังไม่ยอมนอน"',foil:1,hint:'ดึกมากๆ',svg:
+ sky('x18','#0F1A45','#5B4BA8','#F7A9A8')+stars(16)+`<path d="M0 340 C80 320 200 330 298 310 V422 H0Z" fill="#2B2350"/>`+`<circle cx="230" cy="70" r="16" fill="#FFF4CC"/>`+shadow(330)+
+ char(`<path d="M50 14 C54 14 56 30 60 34 C64 38 82 36 83 40 C84 44 70 52 68 58 C66 64 74 80 71 83 C68 86 54 76 50 76 C46 76 32 86 29 83 C26 80 34 64 32 58 C30 52 16 44 17 40 C18 36 36 38 40 34 C44 30 46 14 50 14Z" fill="#9DBB5C" stroke="${L}" stroke-width="${W}" stroke-linejoin="round"/><ellipse cx="40" cy="34" rx="6" ry="3" fill="#fff" opacity=".5" transform="rotate(-30 40 34)"/>`+legs(80,42,58)+FACE.sleep(50,50)+blush(50,50,.45)+`<path d="M60 62 h10 v7 a5 5 0 0 1 -10 0Z" fill="#fff" stroke="${L}" stroke-width="1.5"/>`,1.95,236)+finish});
+SEC.push({id:'X03',r:8,dia:'? ลับ',nm:'โกโก้คู่',en:'9 = 9',t:'การ์ดลับ · สองเวร 9 เคสเท่ากัน',q:'"เก้าเท่ากัน ฟ้าลิขิต"',foil:1,hint:'เลขมงคลคู่',svg:
+ radial('x19','#FCD34D','#D97706','#7C2D12')+rays('#FFF7D6',.25,200)+`<text x="149" y="112" text-anchor="middle" font-family="Prompt" font-weight="800" font-size="56" fill="#fff" opacity=".95">9 = 9</text>`+shadow(330).replace('rx="52"','rx="90"')+
+ [[100,-8],[198,8]].map((p,i)=>char(`<path d="M50 12 C68 20 74 48 70 70 C66 86 58 90 50 90 C42 90 34 86 30 70 C26 48 32 20 50 12Z" fill="#9A4A1E" stroke="${L}" stroke-width="${W}"/><path d="M50 14 V88 M40 18 C34 40 34 68 40 86 M60 18 C66 40 66 68 60 86" stroke="#6B2E10" stroke-width="1.2" fill="none"/><ellipse cx="40" cy="28" rx="5" ry="9" fill="#fff" opacity=".35"/>`+legs(89)+(i?ln('M32 50 q-10 -8 -12 -20'):ln('M68 50 q10 -8 12 -20'))+FACE.yum(50,50)+blush(50,50,.5),1.35,250).replace('translate(149',`translate(${p[0]}`).replace('scale(1.35)',`rotate(${p[1]}) scale(1.35)`)).join('')+sp(149,170,9,'#fff')+finish});
+
+/* ===== หมวกซานต้า (ชุดคริสต์มาส) ===== */
+const HAT={lisong:[149,150,1],almond:[149,138,1],soy:[149,174,1],pista:[149,150,.95],red:[155,170,1],cashew:[178,170,.9],black:[155,170,1],pili:[149,140,.85],maca:[149,150,1]};
+const hat=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 4 C-24 -36 20 -44 40 -22 C48 -14 54 -8 62 -8 C50 -12 34 -14 22 -8 Z" fill="#DC2626" stroke="${L}" stroke-width="2" stroke-linejoin="round"/><path d="M-34 6 C-12 -8 18 -10 36 0" stroke="#fff" stroke-width="13" stroke-linecap="round" fill="none"/><path d="M-34 6 C-12 -8 18 -10 36 0" stroke="${L}" stroke-width="1" fill="none" opacity=".25"/><circle cx="63" cy="-8" r="8" fill="#fff" stroke="${L}" stroke-width="1.6"/></g>`;
+const snow=Array.from({length:30},(_,i)=>`<circle cx="${(i*53+11)%298}" cy="${(i*97+7)%400}" r="${1.4+(i%3)*.8}" fill="#fff" opacity=".9"/>`).join('');
+
+/* ===== การ์ดอารมณ์ (◇ ถึง ◇◇◇) ใช้ตัวเดิม เปลี่ยนหน้า ของ และสีฉาก ===== */
+FACE.cry=(x,y)=>ln(`M${x-11} ${y} q3.5 3 7 0 M${x+4} ${y} q3.5 3 7 0`,1.9)+`<path d="M${x-8} ${y+3} q-2 6 0 9 q2 -3 0 -9Z M${x+8} ${y+3} q-2 6 0 9 q2 -3 0 -9Z" fill="#7DD3FC" stroke="${L}" stroke-width=".8"/>`+ln(`M${x-3} ${y+10} q3 -3 6 0`,1.6);
+FACE.squint=(x,y,k='#fff')=>`<path d="M${x-12} ${y} l6 2 l-6 2 M${x+12} ${y} l-6 2 l6 2" stroke="${k}" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x-3} ${y+9} q3 -2 6 0" stroke="${k}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+const POS={lisong:[50,44,[84]],almond:[50,48,[84]],soy:[50,50,[84]],pista:[50,48,[88]],red:[52,44,[79,42,58]],black:[52,44,[79,42,58]],cashew:[62,56,null]};
+const confetti=(cols)=>[[60,90],[236,80],[80,170],[220,190],[150,60],[40,240],[258,250]].map((p,i)=>`<rect x="${p[0]}" y="${p[1]}" width="9" height="5" rx="1.5" fill="${cols[i%cols.length]}" transform="rotate(${i*37} ${p[0]} ${p[1]})"/>`).join('');
+const MO=[];
+function mood(o){
+  const p=POS[o.ch],f=FACE[o.face](p[0],p[1])+(o.face==='owl'||o.face==='squint'?'':blush(p[0],p[1],.45));
+  const lg=p[2]?legs.apply(null,p[2]):'';
+  const inner=B[o.ch](lg+(o.arms||'')+f+(o.add||''));
+  const gr=o.ch==='cashew'?`<g fill="#fff" opacity=".95"><ellipse cx="149" cy="300" rx="110" ry="30"/><circle cx="80" cy="288" r="32"/><circle cx="130" cy="272" r="40"/><circle cx="190" cy="278" r="36"/><circle cx="236" cy="292" r="26"/></g>`:ground(o.bg[3]||'#ffffff55')+shadow(o.ch==='red'||o.ch==='black'?320:322);
+  MO.push({id:o.id,ch:o.ch,r:o.r,dia:o.dia,nm:o.nm,en:o.en||'',t:o.t,q:o.q,dk:o.dk,mood:1,svg:sky('m'+o.id,o.bg[0],o.bg[1],o.bg[2])+(o.deco||'')+gr+char(inner,o.ch==='cashew'?1.9:1.95,o.ch==='cashew'?236:224)+finish});
+}
+const ARM=(a,b)=>ln(a)+ln(b);
+mood({id:'M01',ch:'lisong',r:1,dia:'◇',nm:'ลิสง หลับคาแฟ้ม',t:'อารมณ์ · ลิสง',q:'"หลับตาแป๊บเดียว…"',dk:1,face:'sleep',bg:['#BFD8F2','#DCEBFA','#F3F8FD','#E3EEF9'],arms:ARM('M37 54 q-9 2 -12 9','M63 54 q8 2 10 10'),add:`<g transform="rotate(-8 50 70)"><rect x="34" y="60" width="32" height="24" rx="3" fill="#fff" stroke="${L}" stroke-width="2"/><path d="M39 69 h22 M39 75 h16" stroke="#CBD5E1" stroke-width="2"/></g>`,deco:bokeh([[60,70,20],[240,90,26]],'#fff')+`<text x="196" y="150" font-family="Prompt" font-weight="700" font-size="26" fill="#fff">z z</text>`});
+mood({id:'M02',ch:'lisong',r:1,dia:'◇',nm:'ลิสง รอดแล้ว!',t:'อารมณ์ · ลิสง',q:'"เวรแรกจบแล้วววว"',dk:1,face:'smile',bg:['#FDE68A','#FEF3C7','#FFFBEB','#FEF0C0'],arms:ARM('M37 50 q-8 -8 -8 -18','M63 50 q8 -8 8 -18'),deco:confetti(['#F472B6','#60A5FA','#34D399','#F59E0B'])});
+mood({id:'M03',ch:'almond',r:1,dia:'◇',nm:'อัลมอนด์ ตกใจ',t:'อารมณ์ · อัลมอนด์',q:'"เดี๋ยวนะ… 3 เตียงพร้อมกัน?"',dk:1,face:'shockO',bg:['#FCA5A5','#FED7D7','#FFF1F1','#FCE0E0'],arms:ARM('M33 56 q-8 -4 -10 -12','M67 56 q8 -4 10 -12'),add:sweat(66,26),deco:bokeh([[60,80,20],[240,70,22]],'#fff')});
+mood({id:'M04',ch:'almond',r:1,dia:'◇',nm:'อัลมอนด์ ยิ้มนิดนึง',t:'อารมณ์ · อัลมอนด์',q:'"เวรนี้… ก็โอเคนะ"',dk:1,face:'smug',bg:['#BBF7D0','#DCFCE7','#F0FDF4','#D7F5E0'],arms:ARM('M33 56 q-6 6 -2 12','M67 56 q6 6 2 12'),deco:bokeh([[50,70,22],[250,90,18],[230,230,14]],'#fff')});
+mood({id:'M05',ch:'soy',r:1,dia:'◇',nm:'ถั่วเหลือง หมดแรง',t:'อารมณ์ · ถั่วเหลือง',q:'"กาแฟหมด… พลังหมด"',dk:1,face:'sleep',bg:['#D6CFC7','#E8E3DD','#F6F3F0','#E5DFD8'],arms:ARM('M23 58 q-4 10 0 16','M77 58 q4 10 0 16'),add:`<path d="M72 74 h14 l-2 14 h-10Z" fill="#fff" stroke="${L}" stroke-width="1.8" transform="rotate(70 79 81)"/>`,deco:bokeh([[60,80,20,.3],[240,70,24,.3]],'#fff')});
+mood({id:'M06',ch:'soy',r:1,dia:'◇',nm:'ถั่วเหลือง แก้วที่ 5',t:'อารมณ์ · ถั่วเหลือง',q:'"ตาสว่างจนเห็นอนาคต"',dk:1,face:'wired',bg:['#C08457','#E6C29A','#F8EBDD','#EBD5BC'],arms:ARM('M23 56 q-8 4 -8 14','M77 56 q8 4 8 14'),add:`<path d="M2 60 h18 l-3 24 h-12Z" fill="#fff" stroke="${L}" stroke-width="1.8"/><path d="M80 60 h18 l-3 24 h-12Z" fill="#fff" stroke="${L}" stroke-width="1.8"/><text x="11" y="76" text-anchor="middle" font-family="Prompt" font-weight="700" font-size="8" fill="#7C4A2B">×5</text>`,deco:bokeh([[60,80,20,.3],[240,70,24,.3]],'#fff')});
+mood({id:'M07',ch:'pista',r:2,dia:'◇◇',nm:'พิสตาชิโอ แอบร้องไห้',t:'อารมณ์ · พิสตาชิโอ',q:'"ยิ้มไม่ไหวแล้ว แป๊บนึง"',dk:1,face:'cry',bg:['#A5C8F0','#CFE3F8','#F0F7FD','#DCEBF9'],deco:bokeh([[60,80,20],[240,70,22]],'#fff')+`<g opacity=".7" stroke="#fff" stroke-width="2" stroke-linecap="round">${[40,90,200,250].map((x,i)=>`<path d="M${x} ${40+i*20} l-6 14"/>`).join('')}</g>`});
+mood({id:'M08',ch:'pista',r:2,dia:'◇◇',nm:'พิสตาชิโอ ปาร์ตี้',t:'อารมณ์ · พิสตาชิโอ',q:'"รับครบแล้ว! เฮ!"',dk:1,face:'yum',bg:['#F9A8D4','#FBCFE8','#FDF2F8','#FADDEB'],add:ln('M33 56 q-8 -6 -10 -16')+ln('M67 56 q8 -6 10 -16')+`<path d="M44 14 l6 -14 l6 14Z" fill="#FDE047" stroke="${L}" stroke-width="1.6" stroke-linejoin="round"/>`,deco:confetti(['#FDE047','#60A5FA','#34D399','#F472B6'])});
+mood({id:'M09',ch:'red',r:2,dia:'◇◇',nm:'ถั่วแดง ใจดี',t:'อารมณ์ · ถั่วแดง',q:'"เหนื่อยไหม เอาขนมไหม"',face:'happyW',dk:1,bg:['#FBCFE8','#FCE7F3','#FFF5FA','#FBE3EE'],arms:ARM('M27 58 q-8 2 -10 10','M76 54 q8 -2 10 -10'),add:`<circle cx="88" cy="40" r="6" fill="#FDE68A" stroke="${L}" stroke-width="1.6"/><circle cx="88" cy="40" r="2.4" fill="#F97316"/>`,deco:bokeh([[60,80,20],[240,70,22]],'#fff')});
+mood({id:'M10',ch:'red',r:2,dia:'◇◇',nm:'ถั่วแดง เดือด',t:'อารมณ์ · ถั่วแดง',q:'"ไลน์ที่ 47 ของคืนนี้"',face:'grump',bg:['#EF4444','#F87171','#FCA5A5','#FBC4C4'],arms:ARM('M27 58 q-8 -2 -8 -12','M76 52 q8 -2 8 -12'),add:`<path d="M44 8 q-4 -8 2 -12 M54 6 q-4 -8 2 -12 M64 10 q-4 -8 2 -12" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,deco:speed('#FECACA',.6)});
+mood({id:'M11',ch:'cashew',r:2,dia:'◇◇',nm:'หิมพานต์ ตื่นแล้ว',t:'อารมณ์ · หิมพานต์',q:'"ใครปลุก… อ๋อ ไลน์"',face:'shockO',bg:['#FCD34D','#FDE68A','#FFF7D6'],add:sweat(80,36),deco:`<circle cx="230" cy="80" r="30" fill="#FFF7D6"/>`+chatIco(70,90,1.1,'8')});
+mood({id:'M12',ch:'cashew',r:2,dia:'◇◇',nm:'หิมพานต์ ละเมอ',t:'อารมณ์ · หิมพานต์',q:'"อีกห้านาทีนะแม่…"',face:'yum',bg:['#7C83E8','#A5ABF2','#DCDFFB'],deco:stars(10)+`<path d="M232 64 A26 26 0 1 0 248 108 A21 21 0 1 1 232 64Z" fill="#FFF4CC"/>`});
+mood({id:'M13',ch:'black',r:3,dia:'◇◇◇',nm:'ถั่วดำ เจอแดด',t:'อารมณ์ · ถั่วดำ',q:'"แสงอะไร แสบตา"',face:'squint',bg:['#FDBA74','#FED7AA','#FFF4E6','#FBE0C4'],arms:ln('M27 50 q-4 -12 6 -18').replace(L,'#C7D2FE')+ln('M76 54 q8 2 8 12').replace(L,'#C7D2FE'),deco:`<circle cx="226" cy="84" r="34" fill="#FDE68A"/>`+rays('#FFF7D6',.35,84)});
+mood({id:'M14',ch:'black',r:3,dia:'◇◇◇',nm:'ถั่วดำ กาแฟดำ',t:'อารมณ์ · ถั่วดำ',q:'"ดำเหมือนกัน เข้ากันดี"',face:'owl',bg:['#1E293B','#334155','#475569','#2B3648'],arms:ln('M27 58 q-8 2 -8 12').replace(L,'#C7D2FE')+ln('M76 54 q6 6 2 12').replace(L,'#C7D2FE'),add:`<path d="M68 66 h16 v10 a8 8 0 0 1 -16 0Z" fill="#E2E8F0" stroke="#C7D2FE" stroke-width="1.6"/><ellipse cx="76" cy="66" rx="8" ry="2" fill="#1C1917"/>`,deco:stars(8,.5)});
+
+
+/* ---- รวมการ์ดทั้งชุด (id ต้องตรงกับ CARDS ใน Code.gs) ---- */
+const CHK=['lisong','almond','soy','pista','red','cashew','black','pili','maca'];
+const CRK=['c1','c1','c1','c2','c2','c2','c3','s1','s2'];
+const CHAR=C.map((c,i)=>Object.assign({},c,{id:'P0'+(i+1),ch:CHK[i],rk:CRK[i],dk:[0,1,2,3,4,7].indexOf(i)>=0?1:0}));
+CHAR[8].r=4;CHAR[7].r=6;
+MO.forEach(m=>{m.rk='c'+m.r});
+SC.forEach(s=>{s.rk=s.r===6?'s1':s.r===4?'s2':'k'});
+SEC.forEach(s=>{s.rk='x'});
+const ALL=[...CHAR,...MO,...SC,...SEC];
+const RK={c1:{s:'◇',n:'ธรรมดา'},c2:{s:'◇◇',n:'ไม่ธรรมดา'},c3:{s:'◇◇◇',n:'หายาก'},s1:{s:'☆',n:'ฉากเวร'},s2:{s:'☆☆',n:'ภาพเต็มใบ'},k:{s:'👑',n:'มงกุฎ'},x:{s:'?',n:'การ์ดลับ'}};
+return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow:snow};
+})();
+</script>
 <script>
 (function(){
   'use strict';
@@ -632,7 +1003,7 @@ body.demo .hn{color:#9A3412}
   var IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var IC_GRIP='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="10.5" cy="13" r="1.5"/></svg>';
 
-  var UI_BUILD='3.2.3';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
+  var UI_BUILD='4.1.0';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
   var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0, outbox:[], drafts:{} };
   var DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
   var DAY_FULL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
@@ -671,8 +1042,37 @@ body.demo .hn{color:#9A3412}
     return Promise.race([req,to]);
   }
 
+  /* ===== v4.1 บันทึกการใช้งานในเครื่อง: สิ่งที่ server มองไม่เห็น (แท็บที่เปิด สนามซ้อม แชร์การ์ด คัดลอก ฯลฯ)
+     เก็บในเครื่องแล้วส่งเป็นชุด (ทุก 2 นาที / ตอนสลับออกจากแอป) · ไม่มีข้อมูลคนไข้ · server เก่าไม่รู้จัก = ทิ้งเงียบๆ ===== */
+  var TK=[], tkBusy=false, tkFails=0;
+  try{ TK=JSON.parse(LS.get('tc_tk')||'[]')||[]; }catch(e){ TK=[]; }
+  function tk(a, d, team){
+    try{
+      TK.push({ a:a, t:new Date().toISOString(), d:d==null?'':String(d).slice(0,80), m:String(team||S.team||'') });
+      if (TK.length>80) TK=TK.slice(-80);
+      LS.set('tc_tk', JSON.stringify(TK));
+      if (TK.length>=30) tkFlush();
+    }catch(e){}
+  }
+  function tkSaved(n){ TK=TK.slice(n); LS.set('tc_tk', JSON.stringify(TK)); }
+  function tkFlush(leaving){
+    if (!TK.length || tkBusy || !isTok(S.pin)) return;
+    var batch=TK.slice(0,60), url=String(window.MEDTOUR_EXEC||'');
+    if (leaving && window.MT_PAGES && navigator.sendBeacon && /\/exec$/.test(url)){   // ปิด/สลับแอป: ส่งแบบไม่ต้องรอคำตอบ
+      try{ if (navigator.sendBeacon(url, new Blob([JSON.stringify({ fn:'api_track', args:[S.pin, batch, UI_BUILD] })], { type:'text/plain;charset=utf-8' }))) tkSaved(batch.length); }catch(e){}
+      return;
+    }
+    tkBusy=true;
+    call('api_track', S.pin, batch, UI_BUILD).then(function(r){
+      tkBusy=false; if (r && r.wait) return;
+      tkSaved(batch.length); tkFails=0;
+    }).catch(function(){ tkBusy=false; if (++tkFails>=3){ TK=[]; LS.del('tc_tk'); tkFails=0; } });
+  }
+  setInterval(function(){ tkFlush(); }, 120000);
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) tkFlush(true); });
+
   /* ===== จำเครื่อง: ใส่ PIN ครั้งเดียว → ได้รหัสเครื่อง (d_…) เก็บในเครื่อง + ในลิงก์ (?d=) ของไอคอนหน้าจอโฮม
-     iOS ล้างที่เก็บข้อมูลเมื่อไหร่ ไอคอนก็ยังพาเข้าแอปได้ และเวร/ถั่วที่สะสมสำรองไว้ที่ server ===== */
+     iOS ล้างที่เก็บข้อมูลเมื่อไหร่ ไอคอนก็ยังพาเข้าแอปได้ และเวร/การ์ดที่สะสมสำรองไว้ที่ server ===== */
   function isTok(x){ return /^d_[0-9a-f]{32}$/.test(String(x||'')); }
   var URL_TOK=(location.search.match(/[?&]d=(d_[0-9a-f]{32})/)||[])[1]||'';
   function standalone(){ try{ return !!(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)); }catch(e){ return false; } }
@@ -697,22 +1097,18 @@ body.demo .hn{color:#9A3412}
       }
     }).catch(function(){ LS.set('tc_pin', pin); });   // server เก่า (ยังไม่ได้อัปเดต Code.gs) → ใช้ PIN แบบเดิม
   }
-  // v3: สมุดถั่วมาจาก server (ได้ตอนจบเวรเท่านั้น) · ชื่อเล่นจำไว้ในเครื่อง
+  // v4: สมุดการ์ดมาจาก server เท่านั้น (สำเนาในเครื่องไว้เปิดเร็ว) · ชื่อเล่นจำไว้ในเครื่อง
   function applyDevice(dv){
     if (!dv) return;
     if (S.d) S.d.device=dv;
-    LS.set('tc_beans3', JSON.stringify(dv.beans||{}));
+    LS.set('tc_dev', JSON.stringify(dv)); LS.del('tc_beans3');
     if (dv.name && !LS.get('tc_name')) LS.set('tc_name', dv.name);
   }
-  var syncT=0;
-  function syncDevice(){
-    if (!isTok(S.pin)) return;
-    clearTimeout(syncT); syncT=setTimeout(function(){ enqueue('api_saveDevice', [S.pin, { me:S.me, beans:beanOwned() }]); }, 600);
-  }
   function openInstall(){
+    tk('install');
     var ua=navigator.userAgent||'', ios=/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints>1);
     openModal('<div style="text-align:center"><div class="logo" style="width:72px;height:72px;margin:0 auto 8px;border-radius:18px;box-shadow:0 0 0 1px var(--line)">'+LOGO+'</div></div>'+
-      '<h2>เพิ่ม MedTour ลงหน้าจอโฮม</h2><p class="mhint">เปิดจากไอคอนครั้งหน้า ไม่ต้องใส่ PIN · ถั่วที่สะสมอยู่ครบ</p>'+
+      '<h2>เพิ่ม MedTour ลงหน้าจอโฮม</h2><p class="mhint">เปิดจากไอคอนครั้งหน้า ไม่ต้องใส่ PIN · การ์ดที่สะสมอยู่ครบ</p>'+
       '<ol class="steps">'+(ios
         ? '<li>กดปุ่ม <b>แชร์</b> <span class="kbd">⬆︎</span> ด้านล่างของ Safari</li><li>เลื่อนลงแล้วเลือก <b>เพิ่มไปยังหน้าจอโฮม</b></li><li>กด <b>เพิ่ม</b> — ได้ไอคอนเม็ดถั่ว 🫘</li>'
         : '<li>กดเมนู <span class="kbd">⋮</span> มุมขวาบนของ Chrome</li><li>เลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b></li><li>กด <b>ติดตั้ง</b> — ได้ไอคอนเม็ดถั่ว 🫘</li>')+
@@ -734,7 +1130,7 @@ body.demo .hn{color:#9A3412}
     var m = (err && err.message) || String(err);
     if (m.indexOf('PIN_INVALID')>=0){
       var wasTok=isTok(S.pin); LS.del('tc_pin'); S.pin='';
-      showLock(wasTok?'PIN ทีมเปลี่ยนแล้ว — ใส่ PIN ใหม่ 1 ครั้ง (ถั่วที่สะสมยังอยู่ครบ)':'PIN ไม่ถูกต้อง'); return; }
+      showLock(wasTok?'PIN ทีมเปลี่ยนแล้ว — ใส่ PIN ใหม่ 1 ครั้ง (การ์ดที่สะสมยังอยู่ครบ)':'PIN ไม่ถูกต้อง'); return; }
     if ($('app').classList.contains('hidden')){ showLock('เชื่อมต่อไม่ได้: '+m); return; }
     toast('ผิดพลาด: '+m, 3500);
   }
@@ -802,20 +1198,21 @@ body.demo .hn{color:#9A3412}
     boot().then(function(){ $('pinBtn').disabled=false; });
   }
   function boot(){
-    return call('api_bootstrap', S.pin, null).then(function(d){
+    return call('api_bootstrap', S.pin, null, { ui:UI_BUILD, dev:deviceLabel() }).then(function(d){
       d.ready = d.ready || {};
       S.d=d; S.dd=d.dutyDate; S.cache={}; S.result=null; S.bump=null; S.cache[S.dd]={ cases:d.cases, overrides:d.overrides, ready:d.ready };
       keepLoad();   // v3.2: ร่าง + รายการยังไม่ได้บันทึก ของวันนี้ (เก็บในเครื่อง)
       S.ready=true; S.lastSync=new Date(); shellSave(d);
       S.sig=sigOf(d);
       document.documentElement.style.setProperty('--slf', "'"+String(d.slideFont||'Arial').replace(/[^\w ]/g,'')+"'");   // ตัวอย่าง slide ใช้ฟอนต์เดียวกับของจริง
-      d.keys=d.keys||{}; d.closed=d.closed||{}; d.cheers=d.cheers||[]; d.cheerCount=d.cheerCount||{};
+      d.keys=d.keys||{}; d.closed=d.closed||{}; d.cheers=d.cheers||[]; d.cheerCount=d.cheerCount||{}; d.pst=d.pst||{ owners:{}, first:{}, feed:[] }; d.myCheers=d.myCheers||{};
       if (d.device){ applyDevice(d.device); }
       if (!S.booted){ S.booted=true; S.team = driving() || ''; }   // คนขับเปิดแอป → เข้ากระดานตัวเองเลย
       else if (S.team && !K(S.team) && !driving()) S.team='';
       S.demo=null;
       showApp(); render();
       if (!isTok(S.pin)) registerDevice(S.pin);   // ใส่ PIN สำเร็จ (หรือเครื่องเก่าที่จำ PIN ไว้) → ออกรหัสเครื่อง
+      setTimeout(function(){ tkFlush(); }, 8000);   // ส่งบันทึกที่ค้างจากรอบก่อน
       return true;
     }).catch(function(e){ fail(e); return false; });
   }
@@ -823,13 +1220,14 @@ body.demo .hn{color:#9A3412}
     var shell=null; try{ shell=JSON.parse(LS.get('tc_shell')||'null'); }catch(e){}
     if (shell && shell.teams){
       var g=guessDuty();
-      S.d=Object.assign(shell,{ today:g, dutyDate:g, cases:[], overrides:{}, ready:{}, keys:{}, closed:{}, cheers:[], cheerCount:{} }); S.dd=g; S.ready=false;
+      var dvc=null; try{ dvc=JSON.parse(LS.get('tc_dev')||'null'); }catch(e){}
+      S.d=Object.assign(shell,{ today:g, dutyDate:g, cases:[], overrides:{}, ready:{}, keys:{}, closed:{}, cheers:[], cheerCount:{}, pst:{ owners:{}, first:{}, feed:[] }, myCheers:{}, device:dvc }); S.dd=g; S.ready=false;
       showApp(); render();
     }
     boot();
   }
   // cb = { ok(res), err(e) } — มี cb = ไม่ลองซ้ำ (คำสั่งกุญแจ/เชียร์/จบเวร: ถ้า server ปฏิเสธให้ย้อนจอกลับ)
-  function enqueue(fn, args, cb){ if (S.demo) return; S.wseq=(S.wseq||0)+1; Q.push({ fn:fn, args:args, cb:cb }); syncUI(); pump(); }   // ลองขับ = ไม่ส่งอะไรไป server
+  function enqueue(fn, args, cb){ if (S.demo){ S.demo.n=(S.demo.n||0)+1; return; } S.wseq=(S.wseq||0)+1; Q.push({ fn:fn, args:args, cb:cb }); syncUI(); pump(); }   // ลองขับ = ไม่ส่งอะไรไป server
   function pump(){
     if (qBusy || !Q.length) return;
     qBusy=true; var op=Q[0];
@@ -856,11 +1254,13 @@ body.demo .hn{color:#9A3412}
       if (m.indexOf('NOT_DRIVER')>=0){   // v3.2: ไม่ได้เป็นคนขับแล้ว → เก็บงานที่ยังไม่ถึง server ไว้ในกล่อง "ยังไม่ได้บันทึก" ไม่ทิ้ง
         var rest=Q; Q=[]; qFails=0;
         rest.forEach(function(o){ if (o.cb){ try{ o.cb.err && o.cb.err(e); }catch(x){} } else if (OB_FN[o.fn]) S.outbox.push({ fn:o.fn, args:o.args }); });
+        if (S.outbox.length) tk('outbox', S.outbox.length+' รายการ', S.me);
         keepSave(); syncUI(); render(); refresh(true); return;
       }
       qFails++;
       if (qFails>=3){
         Q.shift(); qFails=0; toast('บันทึกไม่สำเร็จ ('+m+') — โหลดข้อมูลล่าสุดแทน', 3500);
+        tk('save_fail', String(op.fn).replace('api_','')+' · '+String(m).slice(0,40));
         syncUI(); if (Q.length) pump(); else refresh(true);
         return;
       }
@@ -875,20 +1275,20 @@ body.demo .hn{color:#9A3412}
     $('refreshBtn').title = !idle() ? 'กำลังบันทึก ('+(Q.length||1)+')' : (S.ready ? 'ซิงก์ล่าสุด '+(S.lastSync? hhmm(S.lastSync) : '--:--') : 'กำลังโหลด…');
   }
   function sigOf(x){
-    return JSON.stringify([ (x.cases||[]).map(function(c){ return [c.id,c.team,c.ward,c.hn,c.from,c.sex,c.age,c.ud,c.cc,c.dx,c.mr,c.received,c.pending,c.sort]; }), x.overrides||{}, x.ready||{}, x.keys||{}, x.closed||{}, (x.cheers||[]).length ]);
+    return JSON.stringify([ (x.cases||[]).map(function(c){ return [c.id,c.team,c.ward,c.hn,c.from,c.sex,c.age,c.ud,c.cc,c.dx,c.mr,c.received,c.pending,c.sort]; }), x.overrides||{}, x.ready||{}, x.keys||{}, x.closed||{}, (x.cheers||[]).length, (x.pst||{}).feed||[], (x.pst||{}).owners||{}, x.myCheers||{} ]);
   }
   function applyServer(res, force){
     if (!res) return;
     res.ready = res.ready || {};
     if (S.demo){   // ระหว่างลองขับ: เก็บข้อมูลจริงไว้ก่อน ไม่แตะหน้าจอ
-      if (res.dutyDate===S.dd) ['cases','overrides','ready','keys','closed','cheers','cheerCount'].forEach(function(k){ S.demo.saved[k]=res[k]; });
+      if (res.dutyDate===S.dd) ['cases','overrides','ready','keys','closed','cheers','cheerCount','pst','myCheers'].forEach(function(k){ S.demo.saved[k]=res[k]; });
       return;
     }
     S.cache[res.dutyDate]={ cases:res.cases, overrides:res.overrides, ready:res.ready };
     if ((!idle() && !force) || res.dutyDate!==S.dd) return;
     var sig=sigOf(res), was=S.loadingDay, before=driving();
     S.d.cases=res.cases; S.d.overrides=res.overrides; S.d.ready=res.ready;
-    S.d.keys=res.keys||{}; S.d.closed=res.closed||{}; S.d.cheers=res.cheers||[]; S.d.cheerCount=res.cheerCount||{};
+    S.d.keys=res.keys||{}; S.d.closed=res.closed||{}; S.d.cheers=res.cheers||[]; S.d.cheerCount=res.cheerCount||{}; S.d.pst=res.pst||S.d.pst; S.d.myCheers=res.myCheers||{};
     S.lastSync=new Date(); S.loadingDay=false;
     syncUI();
     var now=driving();
@@ -1017,193 +1417,317 @@ body.demo .hn{color:#9A3412}
   }
   function copyArchive(){
     var n=real(teamCases(S.me)).length; if (!n){ toast('ยังไม่มีเคสให้คัดลอก'); return; }
+    tk('copy_all', n+' เคส', S.me);
     copyText(archiveText(), 'คัดลอก '+n+' เคสแล้ว — ไปวางใน Notes / LINE Keep ได้เลย');
   }
 
-  /* ================= ถั่วประจำเวร: การ์ดสะสม 9 สายพันธุ์ ================= */
-  // ระดับความหายาก: สีกรอบฟอยล์ของการ์ด
-  var RAR=[null,
-    { n:'ธรรมดา',    c:['#E2E8F0','#94A3B8'] },
-    { n:'ไม่ธรรมดา', c:['#BBF7D0','#16A34A'] },
-    { n:'หายาก',     c:['#BFDBFE','#2563EB'] },
-    { n:'หายากมาก',  c:['#E9D5FF','#7C3AED'] },
-    { n:'ตำนาน',     c:['#FDE68A','#D97706'] }];
-  // สายพันธุ์ถั่ว — 6 ตัวตามจำนวนเคส + 3 ตัวลับ (เงื่อนไขพิเศษ)
-  var BEANS=[
-    { id:'sprout', no:1, name:'ถั่วงอก',      tag:'ยังสดใส ยังยิ้มออก',          hint:'เวร 1–3 เคส',   rar:1, body:'#F6EDC8', dark:'#D8C68A', sky:['#FFFBEB','#FDE68A'], face:'happy',   acc:'sprout' },
-    { id:'pea',    no:2, name:'ถั่วลันเตา',    tag:'กลมกล่อม กำลังดี',            hint:'เวร 4–6 เคส',   rar:1, body:'#8CC63F', dark:'#5E9A22', sky:['#F0FDF4','#BBF7D0'], face:'smile',   acc:'' },
-    { id:'red',    no:3, name:'ถั่วแดง',       tag:'เริ่มร้อน หน้าเริ่มแดง',        hint:'เวร 7–9 เคส',   rar:2, body:'#D2554A', dark:'#9F2F27', sky:['#FFF1F2','#FECDD3'], face:'flushed', acc:'steam' },
-    { id:'fried',  no:4, name:'ถั่วทอดกรอบ',   tag:'กรอบนอก เปราะใน',            hint:'เวร 10–14 เคส', rar:3, body:'#DDA74A', dark:'#A8741F', sky:['#FFFBEB','#FCD34D'], face:'tired',   acc:'crumbs' },
-    { id:'wasabi', no:5, name:'ถั่ววาซาบิ',    tag:'แสบจนน้ำตาไหล',              hint:'เวร 15–19 เคส', rar:4, body:'#A9CF3C', dark:'#6F9419', sky:['#F7FEE7','#BEF264'], face:'cry',     acc:'heat' },
-    { id:'burnt',  no:6, name:'ถั่วคั่วไหม้',   tag:'สุกเกินเบอร์ ควันออกหู',       hint:'เวร 20 เคสขึ้นไป', rar:5, body:'#4A3B33', dark:'#231A15', sky:['#57534E','#1C1917'], face:'dizzy', acc:'smoke', ink:'#F8FAFC' },
-    { id:'moon',   no:7, name:'ถั่วพระจันทร์', tag:'ตีสี่ยังมีเคส จันทร์ยังเขิน',    hint:'คำใบ้: ดึกมากๆ', rar:4, secret:true, body:'#EFE2A8', dark:'#C9B76A', sky:['#1E3A8A','#0F172A'], face:'sleepy', acc:'moon' },
-    { id:'gold',   no:8, name:'ถั่วทอง',       tag:'เก้าเคสเป๊ะ ก้าวหน้าแน่นอน',  hint:'คำใบ้: เลขมงคล', rar:4, secret:true, body:'#EDBE2E', dark:'#B7861A', sky:['#FEF9C3','#F59E0B'], face:'star', acc:'crown' },
-    { id:'sleep',  no:9, name:'ถั่วหลับ',      tag:'เวรนี้ได้นอน ของหายากที่สุด',   hint:'คำใบ้: เวรในฝัน', rar:5, secret:true, body:'#CDBDF0', dark:'#9681CF', sky:['#312E81','#1E1B4B'], face:'asleep', acc:'zzz' }];
-  function beanById(id){ for (var i=0;i<BEANS.length;i++) if (BEANS[i].id===id) return BEANS[i]; return BEANS[0]; }
-  function pickBean(team){
-    var cs=real(teamCases(team)), n=cs.length;
-    var late=cs.filter(function(c){ var h=new Date(c.createdAt).getHours(); return h>=3 && h<8; }).length;
-    if (!n) return beanById('sleep');
-    if (n>=20) return beanById('burnt');
-    if (n===9) return beanById('gold');   // เลขมงคล: 9 เคสพอดี
-    if (late>=2) return beanById('moon');
-    return beanById(n<=3?'sprout': n<=6?'pea': n<=9?'red': n<=14?'fried':'wasabi');
-  }
-  // สมุดสะสม: เก็บแค่ "สายพันธุ์ไหน ได้ครั้งแรกคืนไหน" ในเครื่อง — ไม่มีข้อมูลคนไข้
-  function beanOwned(){ try{ return JSON.parse(LS.get('tc_beans3')||'{}')||{}; }catch(e){ return {}; } }
-  function beanRecord(id, dd){ var o=beanOwned(); if (o[id]) return false; o[id]=dd||S.dd; LS.set('tc_beans3', JSON.stringify(o)); return true; }
+  var BEAN_D='M55 22 C67 20 74 30 72.5 42 C71 53 63 60 53 59 C43 58 37.5 51 40 44 C41.6 39.5 44.6 37.5 43.8 32.5 C43 26.5 47.5 22.6 55 22 Z';   // เม็ดถั่วในกระทะคั่ว
   function hexA(h,a){ h=h.replace('#',''); return 'rgba('+parseInt(h.substr(0,2),16)+','+parseInt(h.substr(2,2),16)+','+parseInt(h.substr(4,2),16)+','+a+')'; }
+  /* ================= การ์ดถั่ว ชุด 1: 1 เวร = ซอง 3 ใบ ================= */
+  // ภาพการ์ดมาจาก window.MTC (สคริปต์แยก) · การสุ่มทำที่ server เท่านั้น · การ์ดมีแค่จำนวนเคส/วันที่ ไม่มี HN/Dx
+  var MC = window.MTC || { ALL:[], RK:{}, DEF:'', HAT:{}, hat:function(){ return ''; }, snow:'' };
+  var CARD = {}; MC.ALL.forEach(function(c){ CARD[c.id]=c; });
+  var CARD_TOTAL = MC.ALL.length;
+  var SET_CH = ['lisong','almond','soy','pista','red','cashew','black'];
+  var SET_NAME = { lisong:'ลิสง', almond:'อัลมอนด์', soy:'ถั่วเหลือง', pista:'พิสตาชิโอ', red:'ถั่วแดง', cashew:'หิมพานต์', black:'ถั่วดำ' };
+  var SHELL_COST = { c1:30, c2:60, c3:120, s1:300 };
+  var HIT = { s1:1, s2:1, k:1, x:1 };
+  var GLOW = { c1:'#FFF3D6', c2:'#4ADE80', c3:'#60A5FA', s1:'#FB7185', s2:'#FF6AD5', k:'#FFC83D', x:'#A78BFA' };
+  function setIds(ch){ return MC.ALL.filter(function(c){ return c.ch===ch && /^[PM]/.test(c.id); }).map(function(c){ return c.id; }); }
+  function setsDone(cards){ return SET_CH.filter(function(ch){ return setIds(ch).every(function(id){ return cards && cards[id]; }); }); }
+  function dev(){ return (S.d && S.d.device) || { cards:{}, unopened:[], shells:0, pity:0, pulls:0, show:[], cheerDay:'' }; }
+  function pst(){ return (S.d && S.d.pst) || { owners:{}, first:{}, feed:[] }; }
+  function rkOf(id){ return (CARD[id]||{}).rk || 'c1'; }
+  function rkName(id){ var r=MC.RK[rkOf(id)]||{}; return (r.s||'')+' '+(r.n||''); }
 
-  // ตัวถั่ว (SVG เดียวใช้ทั้งในแอปและวาดลงการ์ด) — รูปทรงเดียวกับเม็ดถั่วในโลโก้
-  var BEAN_D='M55 22 C67 20 74 30 72.5 42 C71 53 63 60 53 59 C43 58 37.5 51 40 44 C41.6 39.5 44.6 37.5 43.8 32.5 C43 26.5 47.5 22.6 55 22 Z';
-  function beanSVG(b, sil){
-    var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><ellipse cx="60" cy="112" rx="26" ry="4.5" fill="#000" opacity=".16"/><g transform="translate(60 70) scale(2.1) translate(-56 -40.5)">';
-    if (sil) return s+'<path d="'+BEAN_D+'" fill="#CBD5E1"/><path d="'+BEAN_D+'" fill="#94A3B8" opacity=".35" transform="translate(1.2 1.4)"/><text x="56.5" y="46" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="15" fill="#fff">?</text></g></svg>';
-    var k=b.ink||'#0F172A', st=' stroke="'+k+'" fill="none" stroke-linecap="round" stroke-linejoin="round"';
-    var ch='<ellipse cx="49.3" cy="45.2" rx="2.7" ry="1.6" fill="#F9A8B8" opacity=".95"/><ellipse cx="66.7" cy="45.2" rx="2.7" ry="1.6" fill="#F9A8B8" opacity=".95"/>';
-    var dots='<circle cx="53" cy="40" r="2.4" fill="'+k+'"/><circle cx="63" cy="40" r="2.4" fill="'+k+'"/><circle cx="53.8" cy="39.1" r=".75" fill="#fff"/><circle cx="63.8" cy="39.1" r=".75" fill="#fff"/>';
-    var shut='<path d="M50.8 39.8 Q53 42.2 55.2 39.8"'+st+' stroke-width="1.7"/><path d="M60.8 39.8 Q63 42.2 65.2 39.8"'+st+' stroke-width="1.7"/>';
-    function spark(x,y,r,f){ return '<path d="M'+x+' '+(y-r)+' L'+(x+r*.3)+' '+(y-r*.3)+' L'+(x+r)+' '+y+' L'+(x+r*.3)+' '+(y+r*.3)+' L'+x+' '+(y+r)+' L'+(x-r*.3)+' '+(y+r*.3)+' L'+(x-r)+' '+y+' L'+(x-r*.3)+' '+(y-r*.3)+'Z" fill="'+f+'"/>'; }
-    var F={
-      smile: dots+'<path d="M55.4 45 Q58 47.6 60.6 45"'+st+' stroke-width="1.8"/>'+ch,
-      happy: '<path d="M50.8 41 Q53 37.8 55.2 41"'+st+' stroke-width="1.8"/><path d="M60.8 41 Q63 37.8 65.2 41"'+st+' stroke-width="1.8"/><path d="M55 44.6 Q58 49.6 61 44.6 Z" fill="'+k+'"/>'+ch,
-      flushed: dots+'<path d="M55.5 46.4 q.8 -1 1.6 0 q.8 1 1.6 0 q.8 -1 1.6 0"'+st+' stroke-width="1.5"/><ellipse cx="48.8" cy="45.4" rx="3.6" ry="2" fill="#FFD3CC"/><ellipse cx="67.2" cy="45.4" rx="3.6" ry="2" fill="#FFD3CC"/><path d="M70 31.5 q2.2 3.2 0 4.8 q-2.2 -1.6 0 -4.8z" fill="#93C5FD"/>',
-      tired: '<path d="M50.6 40.2 a2.4 2.4 0 0 0 4.8 0 z" fill="'+k+'"/><path d="M60.6 40.2 a2.4 2.4 0 0 0 4.8 0 z" fill="'+k+'"/><path d="M50 39.6 h6.2 M60 39.6 h6.2"'+st+' stroke-width="1.4"/><path d="M55.6 46.2 h4.8"'+st+' stroke-width="1.6"/>'+ch+'<path d="M69.5 33 q2 3 0 4.4 q-2 -1.4 0 -4.4z" fill="#93C5FD"/>',
-      cry: '<path d="M51 38.2 l3.6 2 l-3.6 2"'+st+' stroke-width="1.8"/><path d="M65 38.2 l-3.6 2 l3.6 2"'+st+' stroke-width="1.8"/><ellipse cx="58" cy="46.6" rx="2.2" ry="1.8" fill="'+k+'"/><path d="M51.6 43 q-1.4 5.5 -.3 11 M64.4 43 q1.4 5.5 .3 11" stroke="#60A5FA" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".95"/>'+ch,
-      dizzy: '<path d="M51 38 l4 4 M55 38 l-4 4 M61 38 l4 4 M65 38 l-4 4"'+st+' stroke-width="1.7"/><path d="M55 46.4 q1 -1.2 2 0 q1 1.2 2 0 q1 -1.2 2 0"'+st+' stroke-width="1.5"/>',
-      sleepy: shut+'<ellipse cx="58" cy="46.2" rx="1.2" ry="1.4" fill="'+k+'"/>'+ch,
-      star: spark(53,40,3.2,k)+spark(63,40,3.2,k)+'<path d="M55 44.6 Q58 49.6 61 44.6 Z" fill="'+k+'"/>'+ch,
-      asleep: shut+'<path d="M56.8 46.2 q1.2 .9 2.4 0"'+st+' stroke-width="1.4"/><circle cx="62.4" cy="48.2" r="2.2" fill="#EEF2FF" stroke="#A5B4FC" stroke-width=".6"/>'+ch
-    };
-    var A={
-      sprout: '<path d="M55.5 23 Q55 17 56.5 12"'+' stroke="#3F9D2E" stroke-width="1.7" fill="none" stroke-linecap="round"/><ellipse cx="52.3" cy="13.2" rx="4.2" ry="2.1" fill="#4ADE80" transform="rotate(25 52.3 13.2)"/><ellipse cx="60.6" cy="11.6" rx="4.2" ry="2.1" fill="#22C55E" transform="rotate(-25 60.6 11.6)"/>',
-      steam: '<path d="M47 19 q-1.6 -2.6 0 -5 q1.6 -2.4 0 -5 M56 16 q-1.6 -2.6 0 -5 q1.6 -2.4 0 -5 M65 19 q-1.6 -2.6 0 -5 q1.6 -2.4 0 -5" stroke="#FB7185" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".9"/>',
-      crumbs: '<g fill="#9A661B"><circle cx="49" cy="33" r=".9"/><circle cx="61" cy="53" r=".9"/><circle cx="67" cy="37" r=".8"/><circle cx="46.5" cy="49" r=".8"/><circle cx="58.5" cy="29" r=".7"/></g><g fill="#DDA74A"><rect x="36" y="59" width="2.2" height="1.6" rx=".4"/><rect x="72" y="60" width="2" height="1.5" rx=".4" transform="rotate(20 73 60)"/><rect x="31" y="55" width="1.6" height="1.3" rx=".4"/></g>',
-      heat: '<path d="M47.5 18.5 l1.6 -4.5 M56 15.5 v-5 M64.5 18.5 l-1.6 -4.5" stroke="#EA7A1A" stroke-width="1.8" fill="none" stroke-linecap="round"/>'+spark(36,28,2.4,'#BEF264')+spark(78,46,2,'#BEF264'),
-      smoke: '<g fill="#A8A29E" opacity=".8"><circle cx="50.5" cy="19" r="3.8"/><circle cx="57" cy="15" r="4.6"/><circle cx="63.5" cy="18.5" r="3.6"/><circle cx="61.5" cy="11.5" r="2.8"/></g><g fill="#FB923C"><circle cx="48" cy="51" r=".9"/><circle cx="64" cy="54" r="1"/><circle cx="68" cy="35" r=".8"/></g>',
-      moon: '<path d="M43.6 31 Q45 18.5 57 17 Q70 15.6 79 24 Q84.5 29.5 86.5 38 Q80 31.5 71.5 29.8 Q58 26 43.6 31 Z" fill="#2B4AA8"/><path d="M43.4 31.2 Q57 24.6 71.6 29.6 L72.4 32.8 Q57.4 27.8 44.2 34.6 Z" fill="#E0E7FF"/><circle cx="86.6" cy="38.6" r="2.9" fill="#E0E7FF"/><circle cx="55" cy="21.5" r=".8" fill="#FDE68A"/><circle cx="66" cy="22" r=".7" fill="#FDE68A"/><path d="M30 8 a7 7 0 1 0 7.6 10.4 a5.6 5.6 0 1 1 -7.6 -10.4z" fill="#FDE68A"/>'+spark(80,30,1.6,'#FDE68A'),
-      crown: '<path d="M47.6 25 L49.4 16.6 L53.6 21.4 L57 14 L60.4 21.4 L64.6 16.6 L66.2 25 Z" fill="#FBBF24" stroke="#B45309" stroke-width=".7" stroke-linejoin="round"/><circle cx="57" cy="21.6" r="1.1" fill="#EF4444"/>'+spark(36,30,2.6,'#FFF7AD')+spark(79,38,2.2,'#FFF7AD')+spark(75,58,1.6,'#FFF7AD'),
-      zzz: '<g font-family="sans-serif" font-weight="700" fill="#E0E7FF"><text x="69" y="28" font-size="6">z</text><text x="74" y="22" font-size="8">z</text><text x="80" y="15.5" font-size="10">Z</text></g>'
-    };
-    return s+'<path d="'+BEAN_D+'" fill="'+b.dark+'" transform="translate(1.3 1.5)"/><path d="'+BEAN_D+'" fill="'+b.body+'"/>'+
-      '<ellipse cx="62.5" cy="28.6" rx="4.2" ry="2.4" fill="#fff" opacity="'+(b.ink?'.18':'.5')+'" transform="rotate(-25 62.5 28.6)"/>'+
-      (F[b.face]||F.smile)+(A[b.acc]||'')+'</g></svg>';
+  // svg id ไม่ชนกันเมื่อมีการ์ดใบเดียวกันหลายใบบนจอ
+  var uq=0;
+  function uniq(svg){
+    var k='_'+(uq++), ids={};
+    svg.replace(/id="([^"]+)"/g, function(m,i){ ids[i]=1; return m; });
+    Object.keys(ids).forEach(function(i){
+      var e=i.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      svg=svg.replace(new RegExp('id="'+e+'"','g'),'id="'+i+k+'"').replace(new RegExp('url\\(#'+e+'\\)','g'),'url(#'+i+k+')');
+    });
+    return svg;
   }
-  function loadImg(svg){ return new Promise(function(res,rej){ var im=new Image(); im.onload=function(){ res(im); }; im.onerror=rej; im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); }); }
-  function starPath(ctx,cx,cy,r){ ctx.beginPath(); for (var i=0;i<10;i++){ var a=-Math.PI/2+i*Math.PI/5, q=i%2?r*.45:r; ctx.lineTo(cx+Math.cos(a)*q, cy+Math.sin(a)*q); } ctx.closePath(); }
+  function cardArt(c, xm){
+    var art=c.svg;
+    if (xm){ art+=MC.snow; var h=MC.HAT[c.ch]; if (/^[PM]/.test(c.id) && h && c.ch!=='cashew') art+=MC.hat(h[0],h[1],h[2]); }
+    return art;
+  }
+  // o = { xm:ปีคริสต์มาส, gold:กรอบทอง(ครบเซ็ต) }
+  function cardHTML(c, o){
+    o=o||{}; if (!c) return '';
+    var xm=o.xm||0, nm=c.nm, q=c.q;
+    return '<div class="mcd '+(xm?'mr7':'mr'+c.r)+(o.gold?' mgold':'')+'"><div class="mci'+(c.dk&&!xm?' mdk':'')+'"><svg viewBox="0 0 298 422">'+uniq(MC.DEF+cardArt(c,xm))+'</svg>'+
+      '<div class="mcn"><b style="font-size:'+(nm.length>16?16:nm.length>10?19:24)+'px">'+esc(nm)+'</b>'+(nm.length>10?'':'<i>'+esc(c.en||'')+'</i>')+'<s>'+(xm?'❄ ':'')+esc(c.dia)+'</s></div>'+
+      (xm?'<div class="mcst">XMAS '+xm+'</div>':'')+
+      '<div class="mcb"><div class="t">'+esc(c.t)+'</div><div class="q" style="font-size:'+(q.length>22?14.5:16)+'px">'+esc(q)+'</div><div class="f"><span>No.'+c.id+' · ชุด 1</span><span>MedTour</span></div></div>'+
+      (c.foil||xm?'<div class="mcf"></div>':'')+(c.sheen?'<div class="mcs"></div>':'')+'<div class="mcg"></div></div></div>';
+  }
+  function sized(html, w){ return '<div class="msz" style="zoom:'+(w/310).toFixed(3)+'">'+html+'</div>'; }
+  function backHTML(c){
+    var r=MC.RK[c.rk]||{}, f=pst().first[c.id], hh;
+    if (c.rk==='x') hh = f ? 'ค้นพบครั้งแรกโดย <em>'+esc(f.n)+'</em>' : 'คำใบ้: <em>'+esc(c.hint||'')+'</em>';
+    else if (/^[PM]/.test(c.id)) hh = (c.mood?'อารมณ์ ':'ตัวละคร ')+(r.s||'');
+    else hh = 'ลุ้นได้จากใบลุ้น '+(r.s||'');
+    return '<div class="mbk"><div class="mci"><div class="q1">?</div><div class="rr">'+(r.s||'')+' '+(r.n||'')+'</div><div class="hh">'+hh+'</div></div></div>';
+  }
+  var FACEDOWN='<div class="mbk"><div class="mci"><div class="q1 sm">MedTour</div><div class="hh">แตะเพื่อเปิด</div></div></div>';
 
-  // การ์ดแบบ trading card 1080×1920 (story) — มีแค่จำนวนเคส ไม่มี HN/Dx
-  function makeBeanCard(b, n, isNew, ctx){
-    var DD=(ctx&&ctx.dd)||S.dd, TM=(ctx&&ctx.team)||S.me;
-    var owned=beanOwned(), rar=RAR[b.rar];
-    return Promise.all([loadImg(beanSVG(b))].concat(BEANS.map(function(x){ return loadImg(beanSVG(x, !owned[x.id])); }))).then(function(im){
+  // เอียงการ์ด: ลากนิ้ว · ปล่อยไว้ = ส่ายช้าๆ เอง
+  var tiltEl=null, tiltAt=0, tiltLoop=false, rmq=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tiltSet(el,x,y){ el.style.setProperty('--rx',((.5-y)*16).toFixed(1)+'deg'); el.style.setProperty('--ry',((x-.5)*20).toFixed(1)+'deg'); el.style.setProperty('--px',(x*100).toFixed(0)+'%'); el.style.setProperty('--py',(y*100).toFixed(0)+'%'); }
+  function tilt(el){
+    if (!el) return; tiltEl=el;
+    var mv=function(e){ var r=el.getBoundingClientRect(); tiltAt=Date.now(); tiltSet(el, Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)), Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))); };
+    el.addEventListener('pointermove', mv); el.addEventListener('pointerdown', mv);
+    if (!tiltLoop && !rmq){ tiltLoop=true; (function loop(){ if (!tiltEl || !tiltEl.isConnected){ tiltLoop=false; tiltEl=null; return; } if (Date.now()-tiltAt>1600){ var a=Date.now()/1500; tiltSet(tiltEl,.5+.3*Math.sin(a),.5+.2*Math.cos(a*1.3)); } requestAnimationFrame(loop); })(); }
+  }
+
+  /* ---- แผ่นเต็มจอสำหรับเปิดซอง / ดูการ์ด ---- */
+  function mto(html){ var o=$('mto'); o.innerHTML=html; o.classList.remove('hidden'); return o; }
+  function mtoClose(){ var o=$('mto'); o.classList.add('hidden'); o.innerHTML=''; tiltEl=null; }
+  function cardW(){ return Math.min(innerWidth*.78, 300, (innerHeight-250)*310/434); }
+  function flash(rk){
+    if (!HIT[rk]) return;
+    var f=$('mtflash'); f.style.background = rk==='k' ? '#FFE08A' : rk==='s1' ? '#FFE4E6' : 'conic-gradient(#ff4fd8,#22d3ee,#a3e635,#ff4fd8)';
+    f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+  }
+  var SHELL='<div class="mshell" id="mshell"><div class="glow" id="mglow"></div><svg viewBox="0 0 200 230"><defs><radialGradient id="msg" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#C48A55"/><stop offset=".6" stop-color="#8A5530"/><stop offset="1" stop-color="#5A3418"/></radialGradient><clipPath id="mcl"><rect x="0" y="0" width="101" height="230"/></clipPath><clipPath id="mcr"><rect x="99" y="0" width="101" height="230"/></clipPath><g id="mshp"><path d="M100 14 C150 18 182 66 180 120 C178 176 142 214 100 214 C58 214 22 176 20 120 C18 66 50 18 100 14Z" fill="url(#msg)" stroke="#3E2210" stroke-width="3"/><path d="M70 40 C60 80 62 150 78 196 M130 40 C140 80 138 150 122 196 M100 18 C96 70 104 150 100 212" stroke="#5A3418" stroke-width="2.4" fill="none" opacity=".55"/><ellipse cx="72" cy="62" rx="22" ry="12" fill="#fff" opacity=".18" transform="rotate(-25 72 62)"/></g></defs><g class="hl"><use href="#mshp" clip-path="url(#mcl)"/></g><g class="hr"><use href="#mshp" clip-path="url(#mcr)"/></g><path class="ck c1" id="mc1" d="M100 30 L92 62 L106 88 L96 116"/><path class="ck c2" id="mc2" d="M96 116 L110 146 L94 172 L104 204 M106 88 L132 98 M92 62 L68 70 M110 146 L140 160"/></svg></div>';
+
+  // เปิดซอง: ใบ 1–2 แตะพลิก · ใบลุ้น (ใบที่ 3 / ซองทอง / การ์ดลับ) กะเทาะเปลือก 3 ครั้ง · จบด้วยหน้าสรุป
+  // P = { items:[{id,isNew,n,s,gain}], gold, xm, demo, team, count, dd }
+  function openPack(P){
+    var idx=0;
+    function dots(){ return '<div class="mdots">'+P.items.map(function(_,i){ return '<i class="'+(i<idx?'d':i===idx?'c':'')+'"></i>'; }).join('')+'</div>'; }
+    function step(){
+      if (idx>=P.items.length) return summary();
+      var it=P.items[idx], c=CARD[it.id]; if (!c){ idx++; return step(); }
+      var hit = P.gold || idx>=2 || c.rk==='x';
+      if (!hit){
+        mto(dots()+'<div class="mflip" id="mfp">'+sized(FACEDOWN, cardW())+'</div><div class="mmsg">แตะการ์ดเพื่อเปิด</div>');
+        $('mfp').onclick=function(){ show(it); }; return;
+      }
+      var label = P.gold ? 'ซองทอง · ใบที่ '+(idx+1) : (idx>2 ? 'โบนัส! การ์ดลับ' : 'ใบลุ้น');
+      mto(dots()+'<div class="mtag'+(P.gold?' gold':'')+'">'+label+'</div>'+SHELL+'<div class="mmsg" id="mmsg">แตะเปลือก 3 ครั้ง</div>');
+      var sh=$('mshell'), gl=$('mglow'), k=0, col=GLOW[c.rk]||'#FFF3D6'; gl.style.background='#FFF3D6';
+      sh.onclick=function(){
+        k++; sh.classList.remove('shake'); void sh.offsetWidth; sh.classList.add('shake');
+        try{ navigator.vibrate && navigator.vibrate(k<3?25:[30,40,60]); }catch(e){}
+        if (k===1){ sh.classList.add('k1'); $('mc1').style.stroke='#FFF3D6'; }
+        if (k===2){ sh.classList.add('k2'); gl.style.background=col; $('mc1').style.stroke=col; $('mc2').style.stroke=col;
+          if (c.rk==='s2'||c.rk==='x') sh.classList.add('rb'); if (c.rk==='s2'||c.rk==='k'||c.rk==='x') gl.style.inset='-60px';
+          $('mmsg').textContent = c.rk==='k' ? 'แสงทอง…!?' : HIT[c.rk] ? 'แสงนี้… ไม่ธรรมดา' : 'อีกครั้ง'; }
+        if (k===3){ sh.classList.add('open'); sh.onclick=null; setTimeout(function(){ show(it); }, 420); }
+      };
+    }
+    function show(it){
+      var c=CARD[it.id]; flash(c.rk);
+      var tag = P.demo ? 'ลองสุ่ม · '+rkName(it.id)+(dev().cards[it.id]?'':' · ยังไม่มีในสมุด') : (it.isNew ? 'ใหม่! '+rkName(it.id) : 'ได้ซ้ำ ×'+it.n+(it.gain?' · +'+it.gain+' เปลือก 🥜':''));
+      var last=idx>=P.items.length-1;
+      if (P.direct) last=true;
+      mto(dots()+'<div class="mtag'+(it.isNew&&!P.demo?' new':'')+'">'+esc(tag)+'</div><div class="mrv">'+sized(cardHTML(c,{ xm:P.xm }), cardW())+'</div>'+
+        '<div class="mbtns"><button id="mnx">'+(last?'ดูสรุปซอง ›':(idx===1&&!P.gold?'ไปใบลุ้น ›':'ใบต่อไป ›'))+'</button></div>');
+      tilt($('mto').querySelector('.mcd'));
+      $('mnx').onclick=function(){ idx++; step(); };
+    }
+    function summary(){
+      var gain=P.items.reduce(function(a,b){ return a+(b.gain||0); },0), hit=P.items[2]||P.items[P.items.length-1];
+      var head = P.demo ? (P.gold?'ซองทอง! ':'')+'ซองลองสุ่ม · ไม่นับในสมุด' : P._cheer ? 'ลุ้นจากเวร '+P.team : P._buy ? 'แลกด้วยเปลือกถั่ว' : P.gold ? 'ซองทอง!' : 'ซองเวร '+(P.team||'')+(P.count!=null?' · '+P.count+' เคส':'');
+      mto('<div class="mtag'+(P.gold?' gold':'')+'">'+esc(head)+(gain?' · +'+gain+' เปลือก 🥜':'')+'</div>'+
+        '<div class="msum">'+P.items.map(function(it){ var c=CARD[it.id]; return c ? '<div class="mslot" data-mcard="'+it.id+'">'+sized(cardHTML(c,{ xm:P.xm }), Math.min(innerWidth/3.7,150))+(it.isNew&&!P.demo?'<span class="mnew">ใหม่</span>':'')+'</div>' : ''; }).join('')+'</div>'+
+        '<div class="mbtns">'+(P.demo?'<button class="alt" id="magain">สุ่มอีกซอง</button>':'<button class="alt" id="mshare">แชร์ใบลุ้น</button>')+'<button id="mok">'+(P.demo?'ปิด':'เก็บเข้าสมุด')+'</button></div>');
+      if ($('magain')) $('magain').onclick=function(){ tk('try_pack', 'สุ่มอีกซอง'); tryPack(P.count!=null?P.count:9, P.team); };
+      $('mok').onclick=function(){ mtoClose(); render(); };
+      if ($('mshare')) $('mshare').onclick=function(){ mtoClose(); shareCard(hit.id, { team:P.team, count:P.count, dd:P.dd, xm:P.xm, s:hit.s }); };
+      Array.prototype.forEach.call(document.querySelectorAll('#mto [data-mcard]'), function(el){ el.onclick=function(){ cardModal(el.getAttribute('data-mcard'), { xm:P.xm, back:function(){ summary(); } }); }; });
+    }
+    if (P._sum) summary();
+    else if (P.direct) show(P.items[0]);
+    else if (P.gold){ mto('<div class="mtag gold">✨ ซองนี้เรืองแสง…!?</div><div class="pan">'+panSVG()+'</div>'); setTimeout(step, 1300); }
+    else step();
+  }
+
+  // ดูการ์ดใบเดียว (จากสมุด / ฟีด / ตู้โชว์)
+  function cardModal(id, o){
+    o=o||{}; var c=CARD[id]; if (!c) return;
+    tk('card_view', id+(o.who?' · '+o.who:''));
+    var mine=dev().cards[id], own=pst().owners[id]||0, f=pst().first[id];
+    var xm = o.xm!=null ? o.xm : 0;
+    var meta = mine ? 'ได้ครั้งแรก '+esc(shortDate(mine.f))+(mine.s?' · #'+('00'+mine.s).slice(-3):'')+' · มี ×'+mine.n : (o.who ? esc(o.who) : 'ยังไม่มีใบนี้');
+    mto('<div id="mcwrap">'+sized(cardHTML(c,{ xm:xm }), cardW())+'</div>'+
+      '<div class="mmeta">'+meta+' · มีในรุ่น '+own+' คน'+(c.rk==='x'&&f?' · ค้นพบครั้งแรกโดย '+esc(f.n):'')+'</div>'+
+      '<div class="mbtns">'+(mine&&mine.x&&!xm?'<button class="alt" id="mxm">ดูแบบ XMAS '+mine.x+'</button>':'')+(mine?'<button class="alt" id="mshr">แชร์</button>':'')+'<button id="mcl">'+(o.back?'‹ กลับ':'ปิด')+'</button></div>');
+    tilt($('mto').querySelector('.mcd'));
+    $('mcl').onclick=function(){ if (o.back) o.back(); else mtoClose(); };
+    if ($('mxm')) $('mxm').onclick=function(){ cardModal(id, Object.assign({}, o, { xm:mine.x })); };
+    if ($('mshr')) $('mshr').onclick=function(){ mtoClose(); shareCard(id, { xm:xm, s:mine.s, dd:mine.f }); };
+  }
+  function shortDate(dd){ if (!dd) return ''; var p=String(dd).split('-'); return (+p[2])+' '+MON_TH[+p[1]-1]+' '+(+p[0]+543); }
+
+  // หลังจบเวร → ซองของเวรนี้ (ดูซ้ำได้ ไม่สุ่มใหม่)
+  function viewPack(t){
+    var cl=(S.d.closed||{})[t]; if (!cl || !cl.pack) return;
+    var cards=dev().cards;
+    openPackSummary({ items:cl.pack.map(function(id){ return { id:id, isNew:false, n:(cards[id]||{}).n||1, s:(cards[id]||{}).s||0, gain:0 }; }), gold:cl.gold, xm:cl.xm, team:t, count:cl.count, dd:S.dd, demo:!!cl.demo });
+  }
+  function openPackSummary(P){ openPack(Object.assign({}, P, { _sum:1 })); }
+
+  // ซองลองสุ่ม: อัตราเดียวกับของจริงใน Code.gs (makePack_) ทุกตัวเลข · ไม่มีการันตี ☆ และการ์ดลับ
+  // (การ์ดลับได้จากเงื่อนไขของเวรจริงเท่านั้น) · ไม่ส่งอะไรไป server ไม่นับในสมุด
+  var PACK_T2=[['c1',60],['c2',32],['c3',8]],
+      PACK_T3={ base:[['c2',64],['c3',25],['s1',8],['s2',2.5],['k',.5]], boost:[['c2',55],['c3',27],['s1',12],['s2',5],['k',1]] },
+      PACK_GOLD=[['s1',80],['s2',17],['k',3]], GOLD_P=2, BOOST_AT=13;
+  function demoPack(n){
+    function pick(rk){ var p=MC.ALL.filter(function(c){ return c.rk===rk; }); return p[Math.floor(Math.random()*p.length)].id; }
+    function roll(t){ var r=Math.random()*100; for (var i=0;i<t.length;i++){ r-=t[i][1]; if (r<0) return t[i][0]; } return t[t.length-1][0]; }
+    if (Math.random()*100<GOLD_P) return { ids:[pick(roll(PACK_GOLD)), pick(roll(PACK_GOLD)), pick(roll(PACK_GOLD))], gold:true };
+    return { ids:[pick('c1'), pick(roll(PACK_T2)), pick(roll(n>=BOOST_AT?PACK_T3.boost:PACK_T3.base))], gold:false };
+  }
+  function tryPack(n, team){
+    var pk=demoPack(n);
+    openPack({ items:pk.ids.map(function(id){ return { id:id, isNew:false, n:1, gain:0 }; }), demo:true, gold:pk.gold, team:team, count:n });
+  }
+
+  /* ---- ซองรอเปิด / ลุ้นจากเวรเพื่อน / แลก / ตู้โชว์ ---- */
+  function openUnopened(i){
+    var u=(dev().unopened||[])[i]; if (!u) return;
+    sheetPan('กำลังคั่วซอง…');
+    keyCall('api_openPack', [S.pin, i]).then(function(r){
+      kClose(); applyDevice(r.device); render();
+      openPack({ items:r.items, gold:!!r.item.gold, xm:r.item.xm||0, team:r.item.team, count:r.item.count, dd:r.item.dd });
+    }).catch(function(e){ kClose(); toast(friendly(e), 3000); });
+  }
+  function canPick(t){
+    var cl=(S.d.closed||{})[t];
+    return !!(isTok(S.pin) && !S.demo && cl && cl.pack && (S.d.myCheers||{})[t] && !isDriver(t) && dev().cheerDay!==S.dd);
+  }
+  function cheerPick(t){
+    var pickHTML='<div class="mtag">ลุ้นจากเวร '+esc(t)+' · เลือก 1 ใบ</div><div class="msum">'+[0,1,2].map(function(i){ return '<div class="mslot mpick" data-i="'+i+'">'+sized(FACEDOWN, Math.min(innerWidth/3.7,150))+'</div>'; }).join('')+'</div><div class="mmsg">ขอบคุณที่ส่งกำลังใจ · ได้ ◇ หรือ ◇◇</div><div class="mbtns"><button class="alt" id="mcl">ไว้ทีหลัง</button></div>';
+    mto(pickHTML);
+    $('mcl').onclick=mtoClose;
+    Array.prototype.forEach.call(document.querySelectorAll('#mto .mpick'), function(el){ el.onclick=function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#mto .mpick'), function(x){ x.onclick=null; x.classList.toggle('dim', x!==el); });
+      el.classList.add('chosen');
+      keyCall('api_cheerPick', [S.pin, S.dd, t]).then(function(r){ applyDevice(r.device); render(); openPack({ items:r.items, xm:0, team:t, _cheer:1, gold:false, direct:1 }); })
+        .catch(function(e){ mtoClose(); toast(friendly(e), 3000); });
+    }; });
+  }
+  function buyCard(id){
+    var c=CARD[id], cost=SHELL_COST[c.rk]; if (!cost) return;
+    if (dev().shells<cost){ toast('เปลือกถั่วไม่พอ (มี '+dev().shells+' · ต้องใช้ '+cost+')'); return; }
+    sheetPan('กำลังแลก…');
+    keyCall('api_buyCard', [S.pin, id]).then(function(r){ kClose(); applyDevice(r.device); render(); openPack({ items:r.items, xm:0, gold:false, _buy:1, direct:1 }); })
+      .catch(function(e){ kClose(); toast(friendly(e), 3000); });
+  }
+  function saveShowcase(ids){
+    var d=dev(), bak=d.show; d.show=ids; render();
+    enqueue('api_setShowcase', [S.pin, ids], { ok:function(r){ if (r && r.device) applyDevice(r.device); }, err:function(e){ d.show=bak; render(); toast(friendly(e), 3000); } });
+  }
+
+  /* ---- ภาพแชร์ 1080×1920 (story) — มีแค่จำนวนเคส/วันที่ ไม่มี HN/Dx ---- */
+  var FRAME={ 1:['#F8FAFC','#94A3B8'], 2:['#ECFDF5','#4ADE80'], 3:['#EFF6FF','#60A5FA'], 4:['#F0ABFC','#67E8F9'], 5:['#FFF3C4','#C9962B'], 6:['#FFE4E6','#E77B7B'], 7:['#FCA5A5','#16A34A'], 8:['#7C3AED','#22D3EE'] };
+  function loadImg(src){ return new Promise(function(res,rej){ var im=new Image(); im.onload=function(){ res(im); }; im.onerror=rej; im.src=src; }); }
+  function fontsReady(){ return document.fonts ? Promise.all(['700 80px Prompt','600 40px Prompt','500 34px Sarabun'].map(function(f){ return document.fonts.load(f); })).catch(function(){}) : Promise.resolve(); }
+  function makeShare(id, m){
+    var c=CARD[id], xm=m.xm||0, fr=FRAME[xm?7:c.r]||FRAME[1];
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 298 422" width="728" height="1030">'+MC.DEF+cardArt(c,xm)+'</svg>';
+    return fontsReady().then(function(){ return loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)); }).then(function(im){
       var W=1080, H=1920, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var ctx=cv.getContext('2d');
       function T(txt,x,y,font,color,align){ ctx.font=font; ctx.fillStyle=color; ctx.textAlign=align||'left'; ctx.fillText(txt,x,y); }
-      ctx.textBaseline='alphabetic';
-      // พื้นหลัง: navy + แสงสีตามความหายาก + ประกายดาว (สุ่มแบบคงที่ต่อคืน)
-      ctx.fillStyle='#0B1120'; ctx.fillRect(0,0,W,H);
-      var g=ctx.createRadialGradient(540,880,60,540,880,1000); g.addColorStop(0,hexA(rar.c[1],.55)); g.addColorStop(1,'rgba(11,17,32,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-      var seed=0; (DD+TM).split('').forEach(function(ch){ seed=(seed*31+ch.charCodeAt(0))%2147483647; });
-      function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
-      for (var i=0;i<26+b.rar*10;i++){ var sx=rnd()*W, sy=rnd()*H, sr=1.5+rnd()*3.5; ctx.fillStyle='rgba(255,255,255,'+(.15+rnd()*.5)+')'; starPath(ctx,sx,sy,sr*1.6); ctx.fill(); }
-      // หัว
-      drawLogo(ctx,80,74,100);
-      T('MedTour',202,128,'700 50px Prompt','#fff'); T('ถั่วประจำเวร',202,174,'500 32px Sarabun','#94A3B8');
-      ctx.font='700 36px Prompt'; var lab='เวร '+TM, lw=ctx.measureText(lab).width+60;
-      ctx.fillStyle=tc(TM); rr(ctx,1000-lw,90,lw,70,35); ctx.fill(); T(lab,1000-lw/2,137,'700 36px Prompt','#fff','center');
-      // กรอบฟอยล์ + เงา
-      var cx0=110, cy0=250, cw=860, ch=1310;
-      var fg=ctx.createLinearGradient(cx0,cy0,cx0+cw,cy0+ch);
-      fg.addColorStop(0,rar.c[0]); fg.addColorStop(.28,rar.c[1]); fg.addColorStop(.5,'#FFFFFF'); fg.addColorStop(.72,rar.c[1]); fg.addColorStop(1,rar.c[0]);
-      ctx.save(); ctx.shadowColor='rgba(0,0,0,.55)'; ctx.shadowBlur=70; ctx.shadowOffsetY=28; ctx.fillStyle=fg; rr(ctx,cx0,cy0,cw,ch,58); ctx.fill(); ctx.restore();
-      ctx.fillStyle='#FFFFFF'; rr(ctx,cx0+16,cy0+16,cw-32,ch-32,44); ctx.fill();
-      // แถวบน: เลขการ์ด + ความหายาก
-      T('No.'+('0'+b.no).slice(-2)+' / 09',170,342,'700 32px "JetBrains Mono"','#94A3B8');
-      ctx.font='700 30px Prompt'; var tw=ctx.measureText(rar.n).width, sw=b.rar*34, pw=tw+sw+64, px=910-pw;
-      ctx.fillStyle=hexA(rar.c[1],.12); rr(ctx,px,298,pw,60,30); ctx.fill();
-      for (var s=0;s<b.rar;s++){ ctx.fillStyle=rar.c[1]; starPath(ctx,px+34+s*34,328,14); ctx.fill(); }
-      T(rar.n,px+34+sw,339,'700 30px Prompt',rar.c[1]);
-      // หน้าต่างภาพ: ท้องฟ้าของสายพันธุ์ + รัศมี + ตัวถั่ว
-      var ax=170, ay=384, aw=740, ah=720;
-      ctx.save(); rr(ctx,ax,ay,aw,ah,36); ctx.clip();
-      var sk=ctx.createLinearGradient(0,ay,0,ay+ah); sk.addColorStop(0,b.sky[0]); sk.addColorStop(1,b.sky[1]); ctx.fillStyle=sk; ctx.fillRect(ax,ay,aw,ah);
-      ctx.translate(540,ay+ah/2+20);
-      for (var r=0;r<20;r++){ ctx.rotate(Math.PI/10); ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(-60,-900); ctx.lineTo(60,-900); ctx.closePath(); ctx.fillStyle='rgba(255,255,255,'+(b.rar>=3?.13:.07)+')'; ctx.fill(); }
-      ctx.setTransform(1,0,0,1,0,0);
-      var halo=ctx.createRadialGradient(540,ay+ah/2+20,20,540,ay+ah/2+20,330); halo.addColorStop(0,'rgba(255,255,255,.55)'); halo.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=halo; ctx.fillRect(ax,ay,aw,ah);
-      ctx.drawImage(im[0],540-310,ay+ah/2-300,620,620);
-      ctx.restore();
-      ctx.strokeStyle='rgba(15,23,42,.08)'; ctx.lineWidth=2; rr(ctx,ax,ay,aw,ah,36); ctx.stroke();
-      function pill(txt,x,y,bg,fgc,right){ ctx.font='700 30px Prompt'; var w=ctx.measureText(txt).width+48; var X=right?x-w:x; ctx.fillStyle=bg; rr(ctx,X,y,w,58,29); ctx.fill(); T(txt,X+w/2,y+40,'700 30px Prompt',fgc,'center'); }
-      if (isNew) pill('ใหม่! ปลดล็อกแล้ว',ax+26,ay+26,'#EA7A1A','#fff');
-      if (b.secret) pill('ถั่วลับ',ax+aw-26,ay+26,'rgba(15,23,42,.82)','#FDE68A',true);
-      // ชื่อ + คำโปรย
-      T(b.name,540,1212,'700 100px Prompt','#0F172A','center');
-      T(b.tag,540,1274,'500 40px Sarabun','#64748B','center');
-      ctx.setLineDash([12,12]); ctx.strokeStyle='#E2E8F0'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(170,1318); ctx.lineTo(910,1318); ctx.stroke(); ctx.setLineDash([]);
-      // สถิติเดียว: จำนวนเคส
-      ctx.font='700 150px Prompt'; var nw=ctx.measureText(String(n)).width;
-      T(String(n),166,1484,'700 150px Prompt','#EA7A1A');
-      T('เคสใหม่',166+nw+22,1424,'700 44px Prompt','#0F172A'); T('ในเวรเดียว',166+nw+22,1474,'500 34px Sarabun','#64748B');
-      T(dateLong(DD),910,1424,'600 32px Sarabun','#334155','right');
-      T('#'+DD.replace(/-/g,'')+'-'+TM,910,1472,'600 28px "JetBrains Mono"','#94A3B8','right');
-      // สมุดสะสม
-      var got=BEANS.filter(function(x){ return owned[x.id]; }).length;
-      T('สมุดสะสมถั่ว',110,1660,'700 40px Prompt','#fff'); T(got+' / 9',970,1660,'700 40px "JetBrains Mono"','#FCD34D','right');
-      BEANS.forEach(function(x,i){
-        var X=110+i*97, Y=1690;
-        ctx.fillStyle= x.id===b.id ? hexA(rar.c[1],.35) : 'rgba(255,255,255,.07)'; rr(ctx,X,Y,84,84,22); ctx.fill();
-        if (x.id===b.id){ ctx.strokeStyle=rar.c[0]; ctx.lineWidth=3; rr(ctx,X,Y,84,84,22); ctx.stroke(); }
-        if (!owned[x.id]) ctx.globalAlpha=.35;
-        ctx.drawImage(im[i+1],X+4,Y+4,76,76); ctx.globalAlpha=1;
-      });
-      T('© 2026 MediMao by ChiepzzGolf',540,1868,'500 28px Sarabun','#64748B','center');
+      var bg=ctx.createRadialGradient(540,900,80,540,900,1100); bg.addColorStop(0,'#1E2A48'); bg.addColorStop(1,'#070B16'); ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+      drawLogo(ctx,80,80,96); T('MedTour',196,132,'700 48px Prompt','#fff'); T('การ์ดถั่ว · ชุด 1',196,176,'500 30px Sarabun','#94A3B8');
+      if (m.team){ ctx.font='700 34px Prompt'; var lab='เวร '+m.team, lw=ctx.measureText(lab).width+56; ctx.fillStyle=tc(m.team); rr(ctx,1000-lw,98,lw,64,32); ctx.fill(); T(lab,1000-lw/2,142,'700 34px Prompt','#fff','center'); }
+      var x=160, y=270, w=760, h=1064;
+      var g=ctx.createLinearGradient(x,y,x+w,y+h); g.addColorStop(0,fr[0]); g.addColorStop(.45,fr[1]); g.addColorStop(.6,fr[0]); g.addColorStop(1,fr[1]);
+      ctx.save(); ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=60; ctx.shadowOffsetY=24; ctx.fillStyle=g; rr(ctx,x,y,w,h,46); ctx.fill(); ctx.restore();
+      ctx.save(); rr(ctx,x+16,y+16,w-32,h-32,34); ctx.clip(); ctx.drawImage(im,x+16,y+16,w-32,h-32);
+      ctx.fillStyle='rgba(255,255,255,.93)'; rr(ctx,x+40,y+h-250,w-80,210,26); ctx.fill(); ctx.restore();
+      var dk=c.dk&&!xm, nmc=dk?'#2E211B':'#fff';
+      ctx.save(); if (!dk){ ctx.shadowColor='rgba(0,0,0,.35)'; ctx.shadowBlur=8; }
+      T(c.nm, x+52, y+92, '700 '+(c.nm.length>16?40:c.nm.length>10?48:60)+'px Prompt', nmc); T((xm?'❄ ':'')+c.dia, x+w-52, y+88, '600 34px Prompt', nmc, 'right'); ctx.restore();
+      if (xm){ ctx.fillStyle='#B3122E'; rr(ctx,x+w-250,y+118,200,52,12); ctx.fill(); T('XMAS '+xm,x+w-150,y+154,'700 28px Prompt','#fff','center'); }
+      T(c.t, x+70, y+h-190, '600 32px Prompt', '#7C5A3A'); T(c.q, x+70, y+h-130, '600 '+(c.q.length>22?40:44)+'px Prompt', '#2E211B');
+      T('No.'+c.id+' · ชุด 1', x+70, y+h-76, '400 26px Prompt', '#8B7B6B');
+      var line=[m.count!=null?m.count+' เคส':'', m.dd?shortDate(m.dd):''].filter(Boolean).join(' · ');
+      if (line) T(line, 540, 1470, '700 52px Prompt', '#fff', 'center');
+      var own=pst().owners[id]||0;
+      T((m.s?'#'+('00'+m.s).slice(-3)+' · ':'')+'มีในรุ่น '+own+' คน · '+rkName(id), 540, 1540, '500 36px Sarabun', '#CBD5E1', 'center');
+      T('ได้จากการอยู่เวรจริง · ไม่มีข้อมูลคนไข้', 540, 1790, '500 28px Sarabun', '#64748B', 'center');
+      T('© 2026 MediMao by ChiepzzGolf', 540, 1840, '500 26px Sarabun', '#475569', 'center');
       return cv.toDataURL('image/png');
     });
   }
-  function fontsReady(){ return document.fonts ? Promise.all(['700 100px Prompt','500 40px Sarabun','600 32px Sarabun','700 32px "JetBrains Mono"'].map(function(f){ return document.fonts.load(f); })).catch(function(){}) : Promise.resolve(); }
-  // เปิดการ์ดถั่ว (ผนึกแล้วเท่านั้น) · demo = ถั่วลองขับ ไม่นับในสมุด
-  function showBean(b, n, isNew, opt){
-    opt=opt||{};
-    toast('กำลังเปิดการ์ด…', 1200);
-    fontsReady().then(function(){ return makeBeanCard(b, n, isNew, opt); }).then(function(url){
-      openModal('<h2>'+(opt.demo?'ถั่วลองขับของคุณ':isNew?'ได้ถั่วตัวใหม่! 🎉':'ถั่วประจำเวรของคุณ')+'</h2><img class="shareimg flipin" id="shareImg" src="'+url+'" alt="การ์ดถั่วประจำเวร">'+
-        '<p class="mhint" style="margin-top:10px">'+(opt.demo?'ถั่วลองขับ ไม่นับในสมุดสะสม':'มีแค่จำนวนเคส ไม่มีข้อมูลคนไข้ · แตะค้างที่รูปเพื่อบันทึก')+'</p>'+
-        '<div class="btns"><button class="btn" data-modal="close">ปิด</button>'+(opt.demo?'':'<button class="btn pri" data-modal="shareImg" style="background:var(--orange);border-color:var(--orange)">แชร์ / บันทึก</button>')+'</div>');
-      render();
-    }).catch(function(e){ toast('วาดการ์ดไม่สำเร็จ: '+((e && e.message)||e), 3500); });
-  }
-  function openShare(){
-    var t=S.me, cl=(S.d.closed||{})[t];
-    if (cl && (S.demo || isDriver(t))) showBean(beanById(cl.bean), cl.count, false, { demo:!!S.demo });
-    else if (isDriver(t)) sheetClose(t);
-  }
-  function beanCardHTML(){
-    var owned=beanOwned(), got=BEANS.filter(function(x){ return owned[x.id]; }).length, t=S.me, dr=isDriver(t), cl=(S.d.closed||{})[t];
-    var h='<div class="card"><h3>ถั่วประจำเวร</h3>';
-    if (dr && cl){
-      var b=beanById(cl.bean), rar=RAR[b.rar], stars=''; for (var i=0;i<b.rar;i++) stars+='★';
-      h+='<div class="btoday" data-tool="share"><div class="bart" style="background:linear-gradient(180deg,'+b.sky[0]+','+b.sky[1]+')">'+beanSVG(b)+'</div><div class="binfo"><b>'+esc(b.name)+'</b><small>'+esc(b.tag)+'</small><span class="rpill" style="color:'+rar.c[1]+';background:'+hexA(rar.c[1],.12)+'">'+stars+' '+rar.n+'</span></div></div>'+
-        '<button class="big orange" data-tool="share">แชร์การ์ดถั่ว</button>';
-    } else if (dr){
-      h+='<div class="btoday"><div class="bart" style="background:linear-gradient(180deg,#FEF3C7,#FDBA74)">'+beanSVG(beanById('pea'),true)+'</div><div class="binfo"><b>ถั่วกำลังคั่ว…</b><small>'+real(teamCases(t)).length+' เคส · เปิดได้ตอนจบเวร</small></div></div>'+
-        '<button class="big orange" data-tool="close">จบเวร · เปิดถั่ว</button>';
-    } else h+='<p class="muted" style="margin-top:-4px">ถั่วได้เฉพาะคนขับ ตอนจบเวร</p>';
-    h+='<div class="dexh"><b>สมุดสะสมถั่ว</b><span>'+got+' / 9</span></div><div class="dex">'+
-      BEANS.map(function(x){ var o=!!owned[x.id]; return '<button class="dxi'+(o?'':' no')+'" data-bean="'+x.id+'">'+beanSVG(x,!o)+'<span>'+(o?esc(x.name):(x.secret?'ถั่วลับ':'???'))+'</span></button>'; }).join('')+
-      '</div><div class="hint">แตะถั่วเพื่อดูคำใบ้ · การ์ดมีแค่จำนวนเคส ไม่มี HN หรือ Dx</div></div>';
-    return h;
+  function shareCard(id, m){
+    tk('share', id);
+    toast('กำลังทำภาพ…', 1500);
+    makeShare(id, m||{}).then(function(url){
+      openModal('<h2>แชร์การ์ด</h2><img class="shareimg flipin" id="shareImg" data-name="MedTour-'+id+'.png" src="'+url+'" alt="การ์ดถั่ว">'+
+        '<p class="mhint" style="margin-top:10px">มีแค่จำนวนเคสและวันที่ ไม่มีข้อมูลคนไข้ · แตะค้างที่รูปเพื่อบันทึก</p>'+
+        '<div class="btns"><button class="btn" data-modal="close">ปิด</button><button class="btn pri" data-modal="shareImg" style="background:var(--orange);border-color:var(--orange)">แชร์ / บันทึก</button></div>');
+    }).catch(function(e){ toast('ทำภาพไม่สำเร็จ: '+((e && e.message)||e), 3500); });
   }
   function shareImg(){
-    var url=$('shareImg').src, name='MedTour-bean-'+S.me+'-'+S.dd+'.png';
+    var im=$('shareImg'), url=im.src, name=im.getAttribute('data-name')||'MedTour-card.png';
     fetch(url).then(function(r){ return r.blob(); }).then(function(b){
       var f=new File([b],name,{type:'image/png'});
-      if (navigator.canShare && navigator.canShare({files:[f]})) return navigator.share({ files:[f], title:'ถั่วประจำเวร '+S.me });
+      if (navigator.canShare && navigator.canShare({files:[f]})) return navigator.share({ files:[f], title:'การ์ดถั่ว MedTour' });
       throw new Error('noshare');
     }).catch(function(){
       var a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
       toast('ถ้าไม่ดาวน์โหลด ให้แตะค้างที่รูปแล้วเลือก "บันทึกรูปภาพ"', 3500);
     });
+  }
+
+  /* ---- หน้า "สมุด" ---- */
+  function slotHTML(c, d, edit){
+    var e=d.cards[c.id], own=pst().owners[c.id]||0, cost=SHELL_COST[c.rk], sel=edit && (S.showSel||[]).indexOf(c.id)>=0;
+    if (e) return '<div class="mbslot'+(sel?' sel':'')+'" data-'+(edit?'shot':'mcard')+'="'+c.id+'">'+sized(cardHTML(c), 104)+(e.n>1?'<span class="mn">×'+e.n+'</span>':'')+(e.x?'<span class="mx">❄ XMAS</span>':'')+(sel?'<span class="mchk">'+((S.showSel.indexOf(c.id))+1)+'</span>':'')+'<span class="mown">มีในรุ่น '+own+'</span></div>';
+    return '<div class="mbslot no">'+sized(backHTML(c), 104)+(cost&&!edit?'<button class="mbuy" data-buy="'+c.id+'"'+(d.shells<cost?' disabled':'')+'>แลก 🥜 '+cost+'</button>':'')+'<span class="mown">มีในรุ่น '+own+'</span></div>';
+  }
+  function packsHTML(){
+    var un=dev().unopened||[], h='';
+    un.forEach(function(u,i){
+      h+='<div class="unop"><div class="art mpackic">🃏</div><div style="min-width:0"><b>'+(u.bonus?'โบนัส! ซองการ์ดลับ':'ซองรอเปิด')+'</b><small>เวร '+esc(u.team)+' · '+esc(shortDate(u.dd))+(u.bonus?'':' · '+u.count+' เคส')+'</small></div><button data-tool="packopen" data-i="'+i+'">เปิด</button></div>';
+    });
+    S.d.teams.forEach(function(t){ if (canPick(t)) h+='<div class="unop mcheer"><div class="art mpackic">🎁</div><div style="min-width:0"><b>ลุ้นการ์ดจากเวร '+esc(t)+'</b><small>คุณส่งกำลังใจไว้ · เลือก 1 ใน 3</small></div><button data-tool="cpick" data-team="'+esc(t)+'">ลุ้น</button></div>'; });
+    return h;
+  }
+  function renderBook(){
+    var d=dev(), have=MC.ALL.filter(function(c){ return d.cards[c.id]; }).length, edit=!!S.showEdit, done=setsDone(d.cards);
+    var h='<div class="inner">'+packsHTML()+'<h2 class="ttl" style="font:700 28px/1.1 var(--head);margin:6px 2px 12px">สมุดการ์ด</h2>';
+    if (!isTok(S.pin)) h+='<div class="warnbox" style="margin-bottom:12px">เครื่องนี้ยังไม่ได้จำ (ใช้ PIN แบบเดิม) — เปิดแอปใหม่เพื่อเริ่มสะสมการ์ด</div>';
+    h+='<button class="mtry" data-tool="trypack"><b>🎲 ลองสุ่มซอง</b><span>อัตราเดียวกับของจริง · ไม่นับในสมุด</span></button>';
+    h+='<div class="mprog"><div><b>'+have+'/'+CARD_TOTAL+'</b><span>การ์ดที่มี</span></div><div><b>🥜 '+d.shells+'</b><span>เปลือกถั่ว</span></div><div><b>'+(d.pulls?Math.max(0,6-d.pity):'☆')+'</b><span>'+(d.pulls?'ซองถึงการันตี ☆':'ซองแรกได้ ☆')+'</span></div></div>';
+    // ตู้โชว์
+    var show=(d.show||[]).filter(function(id){ return d.cards[id]; });
+    h+='<div class="mhd">ตู้โชว์ <span>'+(edit?'แตะการ์ดที่มี เลือกได้ 3 ใบ':'เพื่อนเห็นในหน้าคืนนี้ตอนคุณขับ')+'</span>'+(edit?'<button class="mlink" data-tool="showsave">บันทึก</button>':'<button class="mlink" data-tool="showedit">'+(show.length?'แก้':'ตั้งตู้โชว์')+'</button>')+'</div>';
+    h+='<div class="mshow">'+(edit?S.showSel:show).map(function(id){ var c=CARD[id]; return c?'<div data-mcard="'+id+'">'+sized(cardHTML(c,{ gold:done.indexOf(c.ch)>=0 && /^[PM]/.test(id) }), 92)+'</div>':''; }).join('')+([0,1,2].slice((edit?S.showSel:show).length).map(function(){ return '<div class="mempty">ว่าง</div>'; }).join(''))+'</div>';
+    // เซ็ต
+    h+='<div class="mhd">เซ็ตตัวละคร <span>ครบเซ็ต = กรอบทองในตู้โชว์</span></div><div class="msets">'+SET_CH.map(function(ch){ var ids=setIds(ch), n=ids.filter(function(id){ return d.cards[id]; }).length; return '<span class="'+(n===ids.length?'full':'')+'">'+SET_NAME[ch]+' '+n+'/'+ids.length+(n===ids.length?' ✓':'')+'</span>'; }).join('')+'</div>';
+    var sec=function(t,sub,list){ return '<div class="mhd">'+t+' <span>'+sub+'</span></div><div class="mgrid">'+list.map(function(c){ return slotHTML(c,d,edit); }).join('')+'</div>'; };
+    var chars=[]; SET_CH.concat(['pili','maca']).forEach(function(ch){ MC.ALL.forEach(function(c){ if (/^[PM]/.test(c.id) && c.ch===ch) chars.push(c); }); });
+    h+=sec('ตัวละคร + อารมณ์', chars.length+' ใบ · ได้จากใบที่ 1–2', chars)+sec('ฉากเวร', '☆ 10 · ☆☆ 4 · 👑 2 · จากใบลุ้น', MC.SC)+sec('การ์ดลับ', 'เห็นแค่คำใบ้ จนกว่าจะมีคนในรุ่นค้นพบ', MC.SEC);
+    h+='<p class="footnote">1 เวร = ซอง 3 ใบ · ใบลุ้น ☆ 8% (เวร 13 เคสขึ้นไป 12%) · ☆☆ 2.5% · 👑 0.5% · ซองทอง 2%<br>ได้ซ้ำ = เปลือกถั่ว ◇ 5 · ◇◇ 10 · ◇◇◇ 20 · ☆ 40 · แลกได้ถึง ☆ · การ์ดมีแค่จำนวนเคส ไม่มีข้อมูลคนไข้</p></div>';
+    $('main').innerHTML=h;
+  }
+  // ฟีดในหน้าคืนนี้: ใครเพิ่งได้ ☆☆ / 👑 / การ์ดลับ / ซองทอง
+  function feedHTML(){
+    var f=(pst().feed||[]).slice(0,5); if (!f.length) return '';
+    return '<div class="zh light" style="margin-top:6px">🃏 เพิ่งเปิดได้<span>ทั้งรุ่น</span></div><div class="mfeed">'+f.map(function(x){
+      var c=x.id && CARD[x.id];
+      return '<button class="mfi"'+(c?' data-mcard="'+x.id+'" data-who="'+esc(x.n)+'"':'')+'><b>'+esc(x.n)+'</b> '+(x.gold?'เปิดได้ <em class="gold">ซองทอง ✨</em>':'ได้ <em>'+esc(rkName(x.id))+'</em> '+esc(c?c.nm:''))+'<small>'+esc(shortDate(x.d))+'</small></button>';
+    }).join('')+'</div>';
+  }
+  // แถวซองในกระดานคนขับ
+  function packRowHTML(t){
+    var cl=(S.d.closed||{})[t], n=real(teamCases(t)).length;
+    if (cl && cl.pack){ var hc=CARD[cl.pack[2]]||CARD[cl.pack[0]]; return '<div class="beanrow"><div class="art mthumb">'+sized(cardHTML(hc,{ xm:cl.xm }),46)+'</div><div style="min-width:0"><b>'+esc(hc.nm)+'</b><small>เปิดซองแล้ว · '+cl.count+' เคส'+(cl.gold?' · ซองทอง':'')+'</small></div><button class="ghost" data-tool="share">ดูซอง</button></div>'; }
+    if (cl) return '<div class="beanrow"><div class="art">🏁</div><div style="min-width:0"><b>จบเวรแล้ว</b><small>'+cl.count+' เคส</small></div></div>';
+    var d=dev(), left=d.pulls?Math.max(0,6-d.pity):0;
+    return '<div class="beanrow"><div class="art roast mpackic">🃏</div><div style="min-width:0"><b>ซองคืนนี้กำลังคั่ว…</b><small>'+n+' เคส · '+(n>=13?'ซองดี ★':'อีก '+(13-n)+' เคส ซองดีขึ้น')+(S.demo?'':' · '+(d.pulls?(left?'อีก '+left+' ซองการันตี ☆':'ซองนี้การันตี ☆'):'ซองแรกได้ ☆'))+'</small></div><button data-tool="close">จบเวร</button></div>';
   }
 
   /* ================= my shift ================= */
@@ -1233,7 +1757,7 @@ body.demo .hn{color:#9A3412}
     var min=Math.max(0, Math.round((Date.now()-m)/60000));
     return min<1 ? 'ใช้งานเมื่อครู่' : min<60 ? 'ใช้งาน '+min+' นาทีก่อน' : 'ใช้งาน '+Math.floor(min/60)+' ชม.ก่อน';
   }
-  function openBoard(t){ S.team=t; S.me=t; S.view='tour'; LS.set('tc_view','tour'); render(); $('main').scrollTop=0; }
+  function openBoard(t){ tk('board', S.demo?'สนามซ้อม':(K(t)&&K(t).you?'ขับ':'นั่งดู'), t); S.team=t; S.me=t; S.view='tour'; LS.set('tc_view','tour'); render(); $('main').scrollTop=0; }
   function goHome(){ S.team=''; S.view='tour'; render(); $('main').scrollTop=0; }
   function friendly(e){
     var m=(e && e.message) || String(e);
@@ -1241,7 +1765,7 @@ body.demo .hn{color:#9A3412}
     if (m.indexOf('NOT_DRIVER')>=0) return 'คุณไม่ได้ถือกุญแจเวรนี้แล้ว';
     return m;
   }
-  // คำสั่งที่ต้องรอคำตอบก่อนเปลี่ยนจอ (กุญแจสำรอง, เปิดถั่วรอเปิด) — รอคิวว่างแล้วยิงตรง
+  // คำสั่งที่ต้องรอคำตอบก่อนเปลี่ยนจอ (กุญแจสำรอง, เปิดซอง, ลุ้น, แลก) — รอคิวว่างแล้วยิงตรง
   function keyCall(fn, args){
     return whenIdle().then(function(){ return call.apply(null,[fn].concat(args)); }).then(function(res){
       var L=res && res.list ? res.list : res;
@@ -1294,7 +1818,7 @@ body.demo .hn{color:#9A3412}
   // แตะได้ทั้งรถและปุ่ม (เป้าใหญ่ · คนชอบแตะรูป) — ปุ่มยังอยู่เพื่อบอกว่าแตะแล้วได้อะไร
   function bay(t){
     var k=K(t), cl=(S.d.closed||{})[t], led, tool, label, cls, o={};
-    if (cl){ led='จบเวร 🏁'; o={ driver:!!k, sleep:true }; tool='kopen'; cls='done'; label = k && k.you ? '🫘 ถั่วของคุณ' : 'จบเวรแล้ว'; }
+    if (cl){ led='จบเวร 🏁'; o={ driver:!!k, sleep:true }; tool='kopen'; cls='done'; label = k && k.you ? '🃏 ซองของคุณ' : 'จบเวรแล้ว'; }
     else if (!k){ led='ว่าง · รอคนขับ'; tool='ktake'; cls='org'; label='🔑 ฉันอยู่เวรนี้'; }
     else if (k.you){ led='คุณขับ'; o={ driver:true, lights:true }; tool='kopen'; cls=''; label='เข้ากระดาน ›'; }
     else { led=k.name+' ขับ'; o={ driver:true, lights:true }; tool='kother'; cls='ghost'; label='ฉันอยู่เวรนี้'; }
@@ -1307,20 +1831,20 @@ body.demo .hn{color:#9A3412}
     var who = k ? (k.you ? 'คุณ' : esc(k.name)) : 'ไม่มีคนขับ';
     var cheer=((S.d.cheerCount||{})[t])||0;
     var right = (cl ? 'จบเวรแล้ว' : st.done+'/'+st.total)+(cheer?' · 💬 '+cheer:'');
-    var body = cl ? '<div class="bdone"><div>'+beanSVG(beanById(cl.bean))+'</div><div><b>'+esc(beanById(cl.bean).name)+'</b> <span style="color:var(--mute2);font-size:13px">'+cl.count+' เคส</span></div></div>' : broad(st, 'h'+t);
-    return '<button class="bc" data-tool="kopen" data-team="'+esc(t)+'"><div class="r">'+pl+'<span class="nm">'+who+'</span><span class="st">'+right+'</span></div>'+body+
+    var hc = cl && cl.pack ? (CARD[cl.pack[2]]||CARD[cl.pack[0]]) : null;
+    var body = cl ? '<div class="bdone">'+(hc?sized(cardHTML(hc,{ xm:cl.xm }),40):'<div>🏁</div>')+'<div style="min-width:0"><b>'+(hc?esc(hc.nm):'จบเวรแล้ว')+'</b> <span style="color:var(--mute2);font-size:13px">'+cl.count+' เคส'+(cl.gold?' · ซองทอง ✨':'')+'</span></div></div>' : broad(st, 'h'+t);
+    var show=(k && k.show)||[], sets=(k && k.sets)||[];
+    var shw = show.length ? '<div class="bshow">'+show.map(function(id){ var c=CARD[id]; return c?sized(cardHTML(c,{ gold:sets.indexOf(c.ch)>=0 && /^[PM]/.test(id) }),34):''; }).join('')+'</div>' : '';
+    return '<button class="bc" data-tool="kopen" data-team="'+esc(t)+'"><div class="r">'+pl+'<span class="nm">'+who+'</span><span class="st">'+right+'</span></div>'+body+shw+
       (k && k.log ? '<div class="log">'+esc(k.log)+'</div>' : '')+'</button>';
   }
   function renderHome(){
     var d=S.d, h='<div class="inner home">';
-    var un=(d.device && d.device.unopened)||[];
-    un.forEach(function(u,i){
-      h+='<div class="unop"><div class="art">'+beanSVG(beanById(u.bean),true)+'</div><div><b>🫘 ถั่วรอเปิด</b><small>เวร '+esc(u.team)+' · '+esc(dateLong(u.dd).replace('คืนวัน',''))+'</small></div><button data-tool="unopen" data-i="'+i+'">เปิด</button></div>';
-    });
+    h+=packsHTML();   // ซองรอเปิด + ลุ้นการ์ดจากเวรที่เชียร์
     h+='<h2 class="ttl">คืนนี้</h2>';
     if (!S.ready) h+='<div class="loading">กำลังโหลด…</div>';
     h+='<div class="garage"><div class="zh">🔑 คนอยู่เวร<span>ลานจอดรถ · กุญแจเวรละดอก</span></div><div class="gg">'+d.teams.map(bay).join('')+'</div></div>';
-    h+='<div class="zh light">👀 ทุกคน<span>นั่งดู · เชียร์ · ลองขับ</span></div>'+d.teams.map(busCard).join('');
+    h+='<div class="zh light">👀 ทุกคน<span>นั่งดู · เชียร์ · ลองขับ</span></div>'+d.teams.map(busCard).join('')+feedHTML();
     h+='<button class="bc demo" data-tool="demo"><div class="r"><span style="width:40px;height:40px;flex:none;display:block">'+TOYBUS+'</span><div style="min-width:0"><b class="nm" style="display:block;color:var(--ink)">ลองขับในสนามซ้อม</b><span style="font-size:13px;color:var(--mute)">รถของเล่น ข้อมูลปลอม กดได้ทุกอย่าง</span></div><span class="cta">เริ่ม ›</span></div></button>';
     $('main').innerHTML=h+'</div>';
   }
@@ -1379,7 +1903,7 @@ body.demo .hn{color:#9A3412}
   function sheetClose(t){
     S.kx={ t:t };
     var n=real(teamCases(t)).length;
-    kOpen('<h3>จบเวร '+esc(t)+'?</h3><p class="kp">'+n+' เคส → ถั่ว 1 เม็ด · เปิดได้ครั้งเดียว</p><p class="kp">บอกอีกเวรว่าพร้อมทำ slide · แก้เคสต่อได้</p>'+
+    kOpen('<h3>จบเวร '+esc(t)+'?</h3><p class="kp">'+n+' เคส → ซองการ์ด 3 ใบ · เปิดได้ครั้งเดียว</p><p class="kp">บอกอีกเวรว่าพร้อมทำ slide · แก้เคสต่อได้</p>'+
       holdBtn('close','กดค้างเพื่อจบเวร','org',800)+'<button class="klink" data-k="x">ยังก่อน</button>');
   }
   function sheetName(after){
@@ -1391,7 +1915,7 @@ body.demo .hn{color:#9A3412}
     kOpen('<h3 class="mono">'+esc(c.hn||'ยังไม่มี HN')+'</h3><div class="kview">'+esc(caseText(c))+'</div>'+
       (c.hn?'<button class="kbig pri" data-k="copyhn" data-hn="'+esc(c.hn)+'">คัดลอก HN</button>':'')+'<button class="klink" data-k="x">ปิด</button>');
   }
-  // กระทะคั่วถั่ว: โชว์ทันทีตอนกดจบเวร ระหว่างรอ server เลือกสายพันธุ์
+  // กระทะคั่วถั่ว: โชว์ทันทีตอนกดจบเวร ระหว่างรอ server สุ่มซอง
   function panSVG(){
     return '<svg viewBox="0 0 190 120"><path d="M91 72 q-3 -8 2 -14" stroke="#CBD5E1" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>'+
       '<g class="jump" style="transform-origin:95px 70px"><g transform="translate(63 18) scale(.75)"><path d="'+BEAN_D+'" fill="#DDA74A"/><path d="M50 40 q3 -3 6 0 M60 40 q3 -3 6 0" stroke="#0F172A" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="58" cy="47" rx="2.2" ry="1.8" fill="#0F172A"/></g></g>'+
@@ -1421,8 +1945,8 @@ body.demo .hn{color:#9A3412}
       var v=(($('kName2')||{}).value||'').trim(); if (!v){ toast('ใส่ชื่อก่อน'); return; }
       LS.set('tc_name', v); renameOnKeys(v); var after=x.after; kClose(); if (after) after(); return;
     }
-    if (a==='copyhn'){ copyText(el.getAttribute('data-hn'), 'คัดลอก HN แล้ว'); return; }
-    if (a==='demo'){ kClose(); enterDemo(); return; }
+    if (a==='copyhn'){ tk('copy_hn', 'แผ่นดูเคส'); copyText(el.getAttribute('data-hn'), 'คัดลอก HN แล้ว'); return; }
+    if (a==='demo'){ kClose(); enterDemo('key'); return; }
     if (a==='close2'){ kClose(); return; }
   }
   // คืนกุญแจ: จอเปลี่ยนทันที แล้วค่อยบอก server (อยู่ในคิวต่อจากรับกุญแจ ลำดับถูกเสมอ)
@@ -1462,10 +1986,12 @@ body.demo .hn{color:#9A3412}
       return;
     }
     if (kind==='close'){
-      if (S.demo){
-        var n=real(teamCases(t)).length, b=pickBean(t);
+      if (S.demo){   // สนามซ้อม: ซองลองสุ่ม อัตราเดียวกับของจริง ไม่นับในสมุด
+        var n=real(teamCases(t)).length;
         sheetPan();
-        setTimeout(function(){ S.d.closed=S.d.closed||{}; S.d.closed[t]={ count:n, bean:b.id, at:new Date().toISOString() }; kClose(); render(); showBean(b, n, false, { demo:true }); }, 1200);
+        tk('demo_pack', n+' เคส');
+        setTimeout(function(){ var pk=demoPack(n); S.d.closed=S.d.closed||{}; S.d.closed[t]={ count:n, pack:pk.ids, gold:pk.gold, xm:0, demo:1, at:new Date().toISOString() }; kClose(); render();
+          openPack({ items:pk.ids.map(function(id){ return { id:id, isNew:false, n:1, gain:0 }; }), demo:true, gold:pk.gold, team:t, count:n }); }, 1200);
         return;
       }
       sheetPan();
@@ -1473,9 +1999,12 @@ body.demo .hn{color:#9A3412}
       enqueue('api_closeShift', [S.pin, S.dd, t], {
         ok:function(r){
           if (!r || !r.closed) return;
-          var cl=r.closed, b=beanById(cl.bean), isNew=beanRecord(cl.bean, S.dd) || r.isNew;
-          S.d.closed=S.d.closed||{}; S.d.closed[t]=cl;
-          setTimeout(function(){ kClose(); render(); showBean(b, cl.count, isNew, { team:t }); }, Math.max(0, 900-(Date.now()-t0)));   // ให้ถั่วได้เด้งในกระทะอย่างน้อยแป๊บนึง
+          var cl=r.closed;
+          S.d.closed=S.d.closed||{}; S.d.closed[t]=cl; if (r.device) applyDevice(r.device);
+          setTimeout(function(){ kClose(); render();   // ให้ถั่วได้เด้งในกระทะอย่างน้อยแป๊บนึง
+            if (r.pack) openPack({ items:r.pack.items, gold:r.pack.gold, xm:r.pack.xm, team:t, count:cl.count, dd:S.dd });
+            else if (cl.pack) viewPack(t); else toast('จบเวรแล้ว');
+          }, Math.max(0, 900-(Date.now()-t0)));
         },
         err:function(e){ kClose(); toast(friendly(e), 3500); }
       });
@@ -1534,6 +2063,7 @@ body.demo .hn{color:#9A3412}
   }
   function sheetCheers(){
     var ms=teamCheers(S.team); S.readCh[S.dd+S.team]=ms.length;
+    tk('cheers_open', ms.length+' ข้อความ');
     kOpen('<h3>💬 กำลังใจจากเพื่อน</h3><div class="klist">'+ms.slice().reverse().map(cheerItem).join('')+'</div><button class="kbig" data-k="x">ปิด</button>');
     render();
   }
@@ -1551,12 +2081,6 @@ body.demo .hn{color:#9A3412}
     clearTimeout(bubT); bubT=setTimeout(function(){ b.classList.remove('show'); }, 4200);
     return true;
   }
-  function beanRowHTML(t){
-    var cl=(S.d.closed||{})[t];
-    if (cl){ var b=beanById(cl.bean); return '<div class="beanrow"><div class="art" style="background:linear-gradient('+b.sky[0]+','+b.sky[1]+')">'+beanSVG(b)+'</div><div style="min-width:0"><b>'+esc(b.name)+'</b><small>จบเวรแล้ว · '+cl.count+' เคส</small></div><button class="ghost" data-tool="share">ดูการ์ด</button></div>'; }
-    return '<div class="beanrow"><div class="art roast">'+beanSVG(beanById('pea'),true)+'</div><div style="min-width:0"><b>ถั่วกำลังคั่ว…</b><small>'+real(teamCases(t)).length+' เคส · เปิดได้ตอนจบเวร</small></div><button data-tool="close">จบเวร</button></div>';
-  }
-
   // ---- 🧪 ลองขับ: ข้อมูลปลอมในเครื่อง · ไม่ส่งอะไรไป server เลย ----
   function demoCases(t){
     var ws=S.d.wards.filter(function(w){ return wardTeam(w)===t; }).map(function(w){ return w.name; }).sort(function(a,b){ return wardOrder(a)-wardOrder(b); });
@@ -1565,10 +2089,11 @@ body.demo .hn{color:#9A3412}
     var w0=ws[0]||'วอร์ด A', w1=ws[1]||w0, w2=ws[2]||w1;
     return [mk(1,w0,'90000001','Pneumonia',{received:true}), mk(2,w0,'90000002','DKA',{mr:true}), mk(3,w1,'90000003',''), mk(4,w2,'','',{pending:true})];
   }
-  function enterDemo(){
+  function enterDemo(src){
     if (S.demo) return;
     var t=driving() || S.team || S.d.teams[0], d=S.d;
-    S.demo={ saved:{ cases:d.cases, overrides:d.overrides, ready:d.ready, keys:d.keys, closed:d.closed, cheers:d.cheers, cheerCount:d.cheerCount, teamTheme:d.teamTheme }, team:S.team, view:S.view };
+    tk('demo_in', src==='key'?'จากปุ่มรับกุญแจ':'จากหน้าแรก');
+    S.demo={ t0:Date.now(), n:0, saved:{ cases:d.cases, overrides:d.overrides, ready:d.ready, keys:d.keys, closed:d.closed, cheers:d.cheers, cheerCount:d.cheerCount, teamTheme:d.teamTheme, pst:d.pst, myCheers:d.myCheers }, team:S.team, view:S.view };
     d.teamTheme=JSON.parse(JSON.stringify(d.teamTheme||{}));   // สนามซ้อม: เปลี่ยนสีเล่นได้ แต่เป็นสำเนา ออกแล้วกลับสีจริง
     d.cases=demoCases(t); d.overrides=JSON.parse(JSON.stringify(d.overrides||{})); d.ready={}; d.closed={}; d.cheers=[]; d.cheerCount={};
     d.keys={}; d.keys[t]={ name:myName()||'คุณ', you:true, n:1, at:'', log:'' };
@@ -1576,6 +2101,7 @@ body.demo .hn{color:#9A3412}
   }
   function exitDemo(){
     if (!S.demo) return;
+    tk('demo_out', Math.round((Date.now()-S.demo.t0)/1000)+' วิ · กด '+(S.demo.n||0)+' ครั้ง');
     var sv=S.demo.saved, d=S.d, back=S.demo;
     Object.keys(sv).forEach(function(k){ d[k]=sv[k]; });
     S.demo=null; S.team=back.team; S.me=back.team||driving()||S.me; S.sig=sigOf(d); S.view=back.view||'tour';
@@ -1620,6 +2146,7 @@ body.demo .hn{color:#9A3412}
   // เสียกุญแจ (มีคนรับต่อ): แผ่นเต็มจอ + ทางไปต่อ · ฟอร์มที่เปิดค้างเก็บเป็นร่างให้อัตโนมัติ
   function lostSheet(t){
     var k=K(t); if (!k || k.you || S.demo) return;
+    tk('key_lost', 'โดย '+k.name, t);
     if (S.formOpen) closeForm();
     S.kx={ t:t };
     kOpen('<div class="sbus">'+busFront(t,{ led:k.name+' ขับ', driver:true, lights:true })+'</div><h3 class="c">'+esc(k.name)+' รับกุญแจเวร '+esc(t)+' ต่อแล้ว</h3>'+
@@ -1695,6 +2222,7 @@ body.demo .hn{color:#9A3412}
     Array.prototype.forEach.call($('nav').children, function(b){ b.classList.toggle('on', b.getAttribute('data-view')===S.view); });
     var dt=driving(), dst=dt?stats(dt):null, left=dst?dst.real-dst.done:0;
     $('navCount').textContent=left; $('navCount').classList.toggle('hidden', !left);
+    var pk=(dev().unopened||[]).length + S.d.teams.filter(canPick).length; $('navPack').textContent=pk; $('navPack').classList.toggle('hidden', !pk);
     var st=stats(S.me);
     trackBump(st);
     $('prog').classList.toggle('hidden', !board);
@@ -1704,9 +2232,10 @@ body.demo .hn{color:#9A3412}
       var nf=$('prog').querySelector('.fill'), nb=$('prog').querySelector('.busi');
       if (oldW!=null && nf && nf.style.width!==oldW){ var nw=nf.style.width; nf.style.transition=nb.style.transition='none'; nf.style.width=nb.style.left=oldW; void nf.offsetWidth; nf.style.transition=nb.style.transition=''; nf.style.width=nb.style.left=nw; }
     }
+    if (S.view!=='book') S.showEdit=0;
     var main=$('main'), top=main.scrollTop, prevKey=S.viewKey, key=S.view+'|'+(board?S.team:'')+'|'+(S.demo?'d':'');
     var oldP={}; Array.prototype.forEach.call(main.querySelectorAll('[data-rk]'), function(el){ oldP[el.getAttribute('data-rk')]=el.getAttribute('data-p'); });
-    if (S.view==='tour') (board ? renderTour() : renderHome()); else if (S.view==='slides') renderEnd(); else renderSettings();
+    if (S.view==='tour') (board ? renderTour() : renderHome()); else if (S.view==='slides') renderEnd(); else if (S.view==='book') renderBook(); else renderSettings();
     if (key===prevKey) main.scrollTop=top;   // ไม่ให้จอเด้ง: หน้าเดิม = ตำแหน่งเดิม
     S.viewKey=key;
     Array.prototype.forEach.call(main.querySelectorAll('[data-rk]'), function(el){
@@ -1762,7 +2291,7 @@ body.demo .hn{color:#9A3412}
     });
     h+='</div>';
     h+=cheersHTML(S.me);
-    if (!ro) h+=beanRowHTML(S.me);
+    if (!ro) h+=packRowHTML(S.me);
     if (!ro) h+='<p class="footnote">แตะ "+ เตียง" → แตะเตียงว่างเพื่อใส่ข้อมูล · ลาก ⠿ เรียงเคส · ลบทุกวัน '+purgeHH()+' น.</p>';
     h+='</div>';
     $('main').innerHTML=h;
@@ -1821,7 +2350,6 @@ body.demo .hn{color:#9A3412}
     if (isDriver(S.me)) h+='<div class="card"><h3>เก็บเคสไว้ทบทวน</h3><p class="muted" style="margin-top:-4px">แอปล้างข้อมูลเคสทุกวัน <b>'+purgeHH()+' น.</b> ('+purgeLeft()+') — อยากเก็บไว้ทบทวน คัดลอกเป็นข้อความไปวางใน Notes / LINE Keep ของตัวเอง</p>'+
       '<button class="big" data-tool="archive"'+(myN?'':' disabled')+'>คัดลอกเคสทั้งหมด'+(myN?' ('+myN+')':'')+'</button>'+
       '<div class="hint">ข้อความล้วน ไม่มีชื่อแอป · มี HN — เก็บในที่ส่วนตัว · คัดลอกทีละเคสได้ในหน้าเคส</div></div>';
-    h+=beanCardHTML();
     h+='</div>';
     $('main').innerHTML=h;
     scaleSlides();
@@ -1837,7 +2365,7 @@ body.demo .hn{color:#9A3412}
 
   function installCard(){
     var tok=isTok(S.pin), lk=appLink(), h='<div class="card"><h3>เครื่องนี้ & หน้าจอโฮม</h3>';
-    if (tok) h+='<p class="muted">✓ จำเครื่องนี้แล้ว — ไม่ต้องใส่ PIN · เวรของฉันและถั่วที่สะสมสำรองไว้แล้ว <span class="mono" style="color:var(--mute2)">(…'+esc(S.pin.slice(-4))+')</span></p>';
+    if (tok) h+='<p class="muted">✓ จำเครื่องนี้แล้ว — ไม่ต้องใส่ PIN · เวรของฉันและการ์ดที่สะสมสำรองไว้แล้ว <span class="mono" style="color:var(--mute2)">(…'+esc(S.pin.slice(-4))+')</span></p>';
     else h+='<p class="muted">ยังใช้ PIN แบบเดิม — อัปเดต Code.gs แล้วเปิดแอปใหม่เพื่อจำเครื่อง</p>';
     if (window.MT_PAGES){
       if (standalone()) h+='<p class="muted" style="color:var(--green);font-weight:600">✓ เปิดจากไอคอนหน้าจอโฮมอยู่</p>';
@@ -1855,11 +2383,11 @@ body.demo .hn{color:#9A3412}
     var dk=S.d.deck;
     $('main').innerHTML='<div class="inner">'+
       '<div class="card"><h3>ชื่อของฉัน</h3><p class="muted">ชื่อที่เพื่อนเห็นบนกุญแจและข้อความกำลังใจ: <b>'+esc(myName()||'ยังไม่ได้ตั้ง')+'</b></p><button class="btn" data-tool="rename" style="width:100%">เปลี่ยนชื่อ</button></div>'+
-      (S.iosgap ? '<div class="card" style="border-color:var(--amber-bd);background:#FFFBEB"><h3>ไอคอนนี้ติดตั้งแบบเก่า — จอเลยไม่เต็ม</h3><ol class="steps" style="font-size:14px"><li>กด <b>คัดลอกลิงก์ติดตั้งใหม่</b> (มีรหัสเครื่องนี้ ไม่ต้องใส่ PIN ถั่วอยู่ครบ)</li><li>ลบไอคอน MedTour เดิมบนหน้าจอโฮม</li><li>วางลิงก์ใน Safari → แชร์ ⬆︎ → <b>เพิ่มไปยังหน้าจอโฮม</b></li></ol><button class="btn" id="reinstallBtn" style="width:100%;margin-top:8px">คัดลอกลิงก์ติดตั้งใหม่</button></div>' : '')+
+      (S.iosgap ? '<div class="card" style="border-color:var(--amber-bd);background:#FFFBEB"><h3>ไอคอนนี้ติดตั้งแบบเก่า — จอเลยไม่เต็ม</h3><ol class="steps" style="font-size:14px"><li>กด <b>คัดลอกลิงก์ติดตั้งใหม่</b> (มีรหัสเครื่องนี้ ไม่ต้องใส่ PIN การ์ดอยู่ครบ)</li><li>ลบไอคอน MedTour เดิมบนหน้าจอโฮม</li><li>วางลิงก์ใน Safari → แชร์ ⬆︎ → <b>เพิ่มไปยังหน้าจอโฮม</b></li></ol><button class="btn" id="reinstallBtn" style="width:100%;margin-top:8px">คัดลอกลิงก์ติดตั้งใหม่</button></div>' : '')+
       installCard()+
       '<div class="card"><h3>ลิงก์ Slide</h3><p class="muted">ลิงก์เดิมทุกคืน — bookmark ไว้บนคอมภาคได้</p>'+
         '<div class="linkbox">'+(dk?'<span style="flex:1">'+esc(dk.url)+'</span><button id="copyDeck">คัดลอก</button>':'ยังไม่เคยสร้าง slide')+'</div></div>'+
-      '<div class="card"><h3>ข้อมูลผู้ป่วย</h3><p class="muted">เก็บแค่ HN ไม่เก็บชื่อ · คนมี PIN เห็น HN ได้ แต่แก้ได้เฉพาะคนถือกุญแจ · ล้างข้อมูลเคสและข้อความกำลังใจทุกวัน '+purgeHH()+' น. — อยากเก็บไว้ทบทวน ใช้ "คัดลอกเคสทั้งหมด" ในแท็บจบเวร · slide และการ์ดถั่วไม่มี HN</p></div>'+
+      '<div class="card"><h3>ข้อมูลผู้ป่วย</h3><p class="muted">เก็บแค่ HN ไม่เก็บชื่อ · คนมี PIN เห็น HN ได้ แต่แก้ได้เฉพาะคนถือกุญแจ · ล้างข้อมูลเคสและข้อความกำลังใจทุกวัน '+purgeHH()+' น. — อยากเก็บไว้ทบทวน ใช้ "คัดลอกเคสทั้งหมด" ในแท็บจบเวร · slide และการ์ดไม่มี HN · ชีตการ์ดเก็บแค่ว่าใครได้การ์ดใบไหน (ไม่ลบรายวัน)</p></div>'+
       '<div class="card"><h3>เครื่องนี้</h3><button class="btn" id="logoutBtn" style="width:100%;color:var(--red)">ออกจากระบบ (ล้าง PIN)</button>'+
         '<details style="margin-top:10px"><summary class="muted" style="cursor:pointer">📱 ข้อมูลหน้าจอ (ไว้แจ้งปัญหา)</summary><pre class="linkbox" style="white-space:pre-wrap;margin-top:8px">'+esc(screenInfo())+'</pre></details>'+
         '<p class="muted" style="text-align:center;margin-top:10px">MedTour (เม็ดถั่ว) v'+esc(S.d.version)+' · UI '+UI_BUILD+'<br>© 2026 MediMao by ChiepzzGolf</p></div></div>';
@@ -1926,13 +2454,14 @@ body.demo .hn{color:#9A3412}
   function party(){
     var st=stats(S.me), colors=['#EA7A1A','#84B94A','#2563EB','#FBBF24','#F9A8B8','#fff'], cf='';
     for (var i=0;i<70;i++) cf+='<i class="cf" style="left:'+(Math.random()*100)+'%;background:'+colors[i%colors.length]+';animation-duration:'+(1.8+Math.random()*1.8)+'s;animation-delay:'+(Math.random()*.6)+'s"></i>';
-    $('party').innerHTML=cf+'<div class="pcard"><div class="logo">'+LOGO+'</div><h2>ถึงเส้นชัย! 🏁</h2><p>รับครบ '+st.real+' เคส · เวร '+esc(S.me)+'</p><p style="font-size:13px">คืนนี้คุณเป็นถั่วอะไร? 🫘</p>'+
-      '<div class="btns"><button class="btn" data-party="close">ไปกันต่อ</button><button class="btn pri" data-party="end">จบเวร · เปิดถั่ว ›</button></div></div>';
+    $('party').innerHTML=cf+'<div class="pcard"><div class="logo">'+LOGO+'</div><h2>ถึงเส้นชัย! 🏁</h2><p>รับครบ '+st.real+' เคส · เวร '+esc(S.me)+'</p><p style="font-size:13px">คืนนี้จะได้การ์ดอะไร? 🃏</p>'+
+      '<div class="btns"><button class="btn" data-party="close">ไปกันต่อ</button><button class="btn pri" data-party="end">จบเวร · เปิดซอง ›</button></div></div>';
     $('party').classList.remove('hidden');
   }
   /* ================= clicks ================= */
   document.addEventListener('click', function(e){
     var t=e.target;
+    var sl=t.closest && t.closest('.links a'); if (sl) tk('slide_link', sl.textContent.trim());   // ไม่ return: ให้ลิงก์เปิดตามปกติ
     var nav=t.closest('#nav [data-view]'); if (nav){ var nv=nav.getAttribute('data-view'); if (nv==='tour' && S.view==='tour' && S.team && !S.demo){ goHome(); return; } setView(nv); return; }
     if (t.closest('[data-tact]')){ var fn=toast._fn; $('toast').classList.add('hidden'); toast._fn=null; if (fn) fn(); return; }
     var kk=t.closest('[data-k]'); if (kk && kk.closest('#kover')){ kAct(kk.getAttribute('data-k'), kk); return; }
@@ -1946,20 +2475,30 @@ body.demo .hn{color:#9A3412}
     var tl=t.closest('[data-tool]');
     if (tl){ var k=tl.getAttribute('data-tool');
       var tm=tl.getAttribute('data-team');
-      if (k==='swap') openSwap(); else if (k==='archive') copyArchive(); else if (k==='share') openShare();
+      if (k==='swap') openSwap(); else if (k==='archive') copyArchive(); else if (k==='share') viewPack(S.me);
       else if (k==='ktake') sheetTake(tm); else if (k==='kother') sheetOther(tm); else if (k==='kopen') openBoard(tm);
-      else if (k==='close') sheetClose(S.me); else if (k==='demo') enterDemo(); else if (k==='demoexit') exitDemo();
+      else if (k==='close') sheetClose(S.me); else if (k==='demo') enterDemo('home'); else if (k==='demoexit') exitDemo();
       else if (k==='demoreset'){ S.d.cases=demoCases(S.me); S.d.closed={}; cacheLocal(); render(); toast('ล้างแล้ว'); }
       else if (k==='rename') sheetName(function(){ render(); toast('เปลี่ยนชื่อแล้ว'); });
-      else if (k==='unopen') openUnopened(+tl.getAttribute('data-i'));
+      else if (k==='packopen') openUnopened(+tl.getAttribute('data-i'));
+      else if (k==='trypack'){ tk('try_pack', 'สมุด'); tryPack(9); }
+      else if (k==='cpick') cheerPick(tm);
+      else if (k==='showedit'){ S.showEdit=1; S.showSel=(dev().show||[]).filter(function(id){ return dev().cards[id]; }); render(); }
+      else if (k==='showsave'){ S.showEdit=0; saveShowcase((S.showSel||[]).slice(0,3)); toast('บันทึกตู้โชว์แล้ว'); }
       else if (k==='cheers') sheetCheers();
       else if (k==='kask'){ e.preventDefault(); sheetAsk(tm); }
       else if (k==='takeback') takeBack(tm||S.me);
       else if (k==='obcopy') copyText(outboxText(), 'คัดลอก '+S.outbox.length+' รายการแล้ว');
       else if (k==='obdrop'){ if (confirm('ทิ้ง '+S.outbox.length+' รายการที่ยังไม่ได้บันทึก?')){ S.outbox=[]; keepSave(); render(); toast('ทิ้งแล้ว'); } }
       return; }
-    var bn=t.closest('[data-bean]');
-    if (bn){ var bb=beanById(bn.getAttribute('data-bean')), own=beanOwned()[bb.id]; toast(own ? bb.name+' · '+bb.tag : (bb.secret?'ถั่วลับ · ':'')+bb.hint, 2600); return; }
+    if (!t.closest('#mto')){
+      var by=t.closest('[data-buy]'); if (by){ buyCard(by.getAttribute('data-buy')); return; }
+      var sh=t.closest('[data-shot]');
+      if (sh){ var sid=sh.getAttribute('data-shot'), sl=S.showSel||(S.showSel=[]), ix=sl.indexOf(sid);
+        if (ix>=0) sl.splice(ix,1); else if (sl.length<3) sl.push(sid); else toast('ตู้โชว์ได้ 3 ใบ · แตะใบที่เลือกแล้วเพื่อเอาออก');
+        render(); return; }
+      var mc=t.closest('[data-mcard]'); if (mc){ cardModal(mc.getAttribute('data-mcard'), { who:mc.getAttribute('data-who') ? 'ของ '+mc.getAttribute('data-who') : '' }); return; }
+    }
     var nx=t.closest('[data-next]'); if (nx){ gotoLine(nx.getAttribute('data-next')); return; }
     var th=t.closest('.sw'); if (th){ setTheme(th.getAttribute('data-team'), th.getAttribute('data-theme')); return; }
     if (t.closest('#buildBtn')){ build(); return; }
@@ -1967,7 +2506,7 @@ body.demo .hn{color:#9A3412}
     if (t.id==='logoutBtn'){ LS.del('tc_pin'); LS.del('tc_tok'); LS.del('tc_shell'); URL_TOK=''; setUrlTok(''); S.pin=''; showLock(); return; }
     if (t.id==='installBtn'){ openInstall(); return; }
     if (t.id==='reinstallBtn'){ var lk2=appLink(); if (lk2 && isTok(S.pin)) copyText(lk2+'?d='+S.pin, 'คัดลอกแล้ว — ลิงก์นี้มีรหัสเครื่องคุณ อย่าส่งให้เพื่อน'); return; }
-    if (t.id==='inviteBtn'){ var lk=appLink(); if (lk) copyText(lk, 'คัดลอกลิงก์ชวนเพื่อนแล้ว (ไม่มีรหัสเครื่องของคุณ)'); return; }
+    if (t.id==='inviteBtn'){ tk('invite'); var lk=appLink(); if (lk) copyText(lk, 'คัดลอกลิงก์ชวนเพื่อนแล้ว (ไม่มีรหัสเครื่องของคุณ)'); return; }
     if (t.closest('#meChip')){ if (S.demo) return; if (RO()) sheetOther(S.me); else sheetMenu(S.me); return; }   // ของเรา = เมนูรถ · ของเพื่อน = ฉันคือใคร
     if (t.closest('#backBtn')){ goHome(); return; }
     if (t.closest('#refreshBtn')){ refresh().then(function(){ toast('ซิงก์แล้ว · '+hhmm(new Date())); }); return; }
@@ -2024,14 +2563,14 @@ body.demo .hn{color:#9A3412}
   document.addEventListener('pointerup', endDrag);
   document.addEventListener('pointercancel', endDrag);
 
-  function setView(v){ S.view=v; LS.set('tc_view',v); render(); $('main').scrollTop=0; }
+  function setView(v){ if (v!==S.view) tk('tab', v); S.view=v; LS.set('tc_view',v); render(); $('main').scrollTop=0; }
   function gotoLine(id){
     var el=document.querySelector('[data-line="'+(window.CSS&&CSS.escape?CSS.escape(id):id)+'"]');
     if (el){ el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
   }
   function act(el){
     var a=el.getAttribute('data-act'), id=el.getAttribute('data-id'), ward=el.getAttribute('data-ward');
-    if (a==='copyhn'){ var ch=caseBy(id); if (ch && ch.hn) copyText(ch.hn, 'คัดลอก HN '+ch.hn+' แล้ว'); return; }
+    if (a==='copyhn'){ var ch=caseBy(id); if (ch && ch.hn) tk('copy_hn', RO()?'เวรเพื่อน':'เวรตัวเอง'); if (ch && ch.hn) copyText(ch.hn, 'คัดลอก HN '+ch.hn+' แล้ว'); return; }
     if (a==='view'){ var cv=caseBy(id); if (cv) sheetView(cv); return; }
     if (RO()){ toast('ดูอย่างเดียว · แก้ได้เฉพาะคนขับเวรนี้'); return; }
     if (!S.ready && a!=='rcv'){ toast('รอโหลดข้อมูลสักครู่…'); return; }
@@ -2112,14 +2651,6 @@ body.demo .hn{color:#9A3412}
     if (desk.matches){ $('panel').innerHTML=''; $('panel').appendChild(form); $('sheet').classList.add('hidden'); if ($('modal').classList.contains('hidden')) $('scrim').classList.add('hidden'); }
     else { $('sheet').appendChild(form); $('sheet').classList.remove('hidden'); $('scrim').classList.remove('hidden'); }
   }
-  function openUnopened(i){
-    sheetPan('กำลังเปิดถั่ว…');
-    keyCall('api_openBean', [S.pin, i]).then(function(r){
-      kClose(); applyDevice(r.device); render();
-      var it=r.item, isNew=r.isNew; beanRecord(it.bean, it.dd);
-      showBean(beanById(it.bean), it.count, isNew, { dd:it.dd, team:it.team });
-    }).catch(function(e){ kClose(); toast(friendly(e)); });
-  }
   function drawWards(){
     var list=myWards(), cur=S.edit.ward;
     if (cur && list.indexOf(cur)<0) list.push(cur);
@@ -2171,7 +2702,7 @@ body.demo .hn{color:#9A3412}
   function closeForm(keep){
     if (!keep && S.formOpen && S.edit && S.edit.id && !S.demo){
       var d=draftOf();
-      if (draftChanged(d)){ S.drafts[S.edit.id]=d; keepSave(); toast('เก็บร่างไว้ให้แล้ว · แตะเตียงเดิมเพื่อทำต่อ', 2600); setTimeout(render, 0); }
+      if (draftChanged(d)){ S.drafts[S.edit.id]=d; keepSave(); tk('draft', '', S.me); toast('เก็บร่างไว้ให้แล้ว · แตะเตียงเดิมเพื่อทำต่อ', 2600); setTimeout(render, 0); }
     }
     S.formOpen=false; S.edit=null;
     $('sheet').classList.add('hidden'); if ($('modal').classList.contains('hidden')) $('scrim').classList.add('hidden');
@@ -2207,7 +2738,7 @@ body.demo .hn{color:#9A3412}
   $('fFrom').addEventListener('keydown', function(e){ if (e.key==='Enter'){ e.preventDefault(); this.blur(); } });
   $('fromChips').addEventListener('click', function(e){ var b=e.target.closest('[data-from]'); if(!b) return; var v=b.getAttribute('data-from'); $('fFrom').value = $('fFrom').value.trim()===v ? '' : v; paintFrom(); if ($('fFrom').value && !$('fHn').value) $('fHn').focus({preventScroll:true}); });
   $('fFrom').addEventListener('input', paintFrom);
-  $('fCopyHn').addEventListener('click', function(){ var v=$('fHn').value.trim(); if (!v){ toast('ยังไม่มี HN'); $('fHn').focus(); return; } copyText(v, 'คัดลอก HN '+v+' แล้ว'); });
+  $('fCopyHn').addEventListener('click', function(){ var v=$('fHn').value.trim(); if (!v){ toast('ยังไม่มี HN'); $('fHn').focus(); return; } tk('copy_hn', 'ฟอร์มเคส'); copyText(v, 'คัดลอก HN '+v+' แล้ว'); });
   $('fCopy').addEventListener('click', function(){ copyText(caseText(collect(false)), 'คัดลอกเคสนี้แล้ว'); });
   $('fMrSw').parentNode.addEventListener('click', function(e){ e.preventDefault(); setMr(!S.edit.mr); });
   $('fHn').addEventListener('input', function(){ var v=this.value.replace(/\D/g,'').slice(0,8); if (v!==this.value) this.value=v; hnCount(); });
@@ -2266,7 +2797,7 @@ body.demo .hn{color:#9A3412}
   var updAt=0, updNew='';
   function safeToReload(){
     var ci=$('cheerIn');
-    return idle() && !S.formOpen && !S.dragging && !S.building && !S.demo && $('kover').classList.contains('hidden') &&
+    return idle() && !S.formOpen && !S.dragging && !S.building && !S.demo && $('kover').classList.contains('hidden') && $('mto').classList.contains('hidden') &&
       $('modal').classList.contains('hidden') && !(ci && ci.value.trim()) && !(document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName));
   }
   function doReload(v){
@@ -2290,11 +2821,11 @@ body.demo .hn{color:#9A3412}
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) checkUpdate(); });
   setTimeout(function(){ checkUpdate(true); }, 4000);
   // หลังรีโหลดเพราะอัปเดต: บอกสั้นๆ ครั้งเดียว
-  (function(){ var u=LS.get('tc_upd'); if (u){ LS.del('tc_upd'); if (u===UI_BUILD) setTimeout(function(){ toast('อัปเดตเป็นเวอร์ชันใหม่แล้ว ✨ ('+u+')'); }, 1200); } })();
+  (function(){ var u=LS.get('tc_upd'); if (u){ LS.del('tc_upd'); if (u===UI_BUILD){ tk('updated', u); setTimeout(function(){ toast('อัปเดตเป็นเวอร์ชันใหม่แล้ว ✨ ('+u+')'); }, 1200); } } })();
 
   /* ================= start ================= */
   S.view = LS.get('tc_view') || 'tour';
-  if (['tour','slides','settings'].indexOf(S.view)<0) S.view='tour';
+  if (['tour','slides','book','settings'].indexOf(S.view)<0) S.view='tour';
   if (URL_TOK) LS.set('tc_tok', URL_TOK);
   S.pin = URL_TOK || LS.get('tc_tok') || LS.get('tc_pin') || '';
   if (isTok(S.pin)) setUrlTok(S.pin);
