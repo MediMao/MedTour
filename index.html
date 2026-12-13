@@ -571,6 +571,7 @@ body.demo .hn{color:#9A3412}
 .mdk .mcn{color:#2E211B;text-shadow:0 1px 0 rgba(255,255,255,.5)}
 .mcb{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(255,255,255,.92);color:#2E211B;border-radius:11px;padding:9px 12px 8px;text-align:left}
 .mcb .t{font:600 13px Prompt,sans-serif;color:#7C5A3A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcb .t .tk{font:600 10.5px Prompt,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#B4532A}
 .mcb .q{font:600 16px/1.35 Prompt,sans-serif;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mcb .f{display:flex;justify-content:space-between;font:400 11px Prompt,sans-serif;color:#8B7B6B;margin-top:5px}
 .mcf{position:absolute;inset:0;border-radius:13px;pointer-events:none;mix-blend-mode:soft-light;opacity:.65;background:linear-gradient(115deg,transparent 20%,#ff9ad5 35%,#9ff 47%,#ffe08a 58%,transparent 72%);background-size:250% 250%;background-position:var(--px) var(--py)}
@@ -985,7 +986,7 @@ addS({id:'C02',r:5,dia:'👑',nm:'แมคคาเดเมีย ท่าน
  `<rect y="236" width="298" height="186" fill="url(#x16w)"/>`+[0,1,2,3,4,5].map(i=>`<path d="M${90-i*10} ${250+i*14} h${120+i*20}" stroke="#FFF7D6" stroke-width="2.4" stroke-linecap="round" opacity="${.7-i*.1}"/>`).join('')+
  `<rect x="0" y="318" width="298" height="22" fill="#6B4410"/><rect x="40" y="340" width="10" height="82" fill="#4A2E0A"/><rect x="248" y="340" width="10" height="82" fill="#4A2E0A"/>`+
  char(B.maca(ln('M32 58 q6 6 14 4')+ln('M68 58 q-4 6 -8 8')+`<path d="M58 60 h12 v8 a6 6 0 0 1 -12 0Z" fill="#fff" stroke="${L}" stroke-width="1.6"/>`+ln('M62 56 q-2 -4 1 -6 M66 56 q-2 -4 1 -6',1.1)+FACE.happyW(50,44,L)+blush(50,44,.4)),1.55,262)+finish});
-/* ---------- การ์ดลับ (3) ---------- */
+/* ---------- การ์ดลับ (4) ---------- */
 const SEC=[];
 SEC.push({id:'X01',r:8,dia:'? ลับ',nm:'ถั่ววิเศษ',en:'Magic bean',t:'การ์ดลับ · เวร ≤ 3 เคส',q:'"มีจริงแค่ในนิทาน"',foil:1,hint:'เวรในฝัน',svg:
  radial('x17','#5B3FB8','#2A1B6B','#0E0828')+stars(22)+`<circle cx="149" cy="210" r="90" fill="#5EEAD4" opacity=".35" filter="url(#bl)"/>`+
@@ -997,6 +998,33 @@ SEC.push({id:'X02',r:8,dia:'? ลับ',nm:'ถั่วดาวอินค�
 SEC.push({id:'X03',r:8,dia:'? ลับ',nm:'โกโก้คู่',en:'9 = 9',t:'การ์ดลับ · สองเวร 9 เคสเท่ากัน',q:'"เก้าเท่ากัน ฟ้าลิขิต"',foil:1,hint:'เลขมงคลคู่',svg:
  radial('x19','#FCD34D','#D97706','#7C2D12')+rays('#FFF7D6',.25,200)+`<text x="149" y="112" text-anchor="middle" font-family="Prompt" font-weight="800" font-size="56" fill="#fff" opacity=".95">9 = 9</text>`+shadow(330).replace('rx="52"','rx="90"')+
  [[100,-8],[198,8]].map((p,i)=>char(`<path d="M50 12 C68 20 74 48 70 70 C66 86 58 90 50 90 C42 90 34 86 30 70 C26 48 32 20 50 12Z" fill="#9A4A1E" stroke="${L}" stroke-width="${W}"/><path d="M50 14 V88 M40 18 C34 40 34 68 40 86 M60 18 C66 40 66 68 60 86" stroke="#6B2E10" stroke-width="1.2" fill="none"/><ellipse cx="40" cy="28" rx="5" ry="9" fill="#fff" opacity=".35"/>`+legs(89)+(i?ln('M32 50 q-10 -8 -12 -20'):ln('M68 50 q10 -8 12 -20'))+FACE.yum(50,50)+blush(50,50,.5),1.35,250).replace('translate(149',`translate(${p[0]}`).replace('scale(1.35)',`rotate(${p[1]}) scale(1.35)`)).join('')+sp(149,170,9,'#fff')+finish});
+/* v4.7: การ์ดลับ ICU — หมอถั่วลันเตาหน้าประตู ICU (เวรที่มีเคส ICU ≥ 3) */
+SEC.push({id:'X04',r:8,dia:'? ลับ',nm:'ถั่วลันเตา ICU เต็มฝัก',en:'ICU ×3',t:'การ์ดลับ · ICU ≥ 3 เคส',q:'"ขอย้าย ICU รัวๆ"',foil:1,hint:'ICU เรียกหา',svg:
+ sky('x20','#041C2C','#0B3F52','#0E5E66')+stars(8,.45)+
+ `<rect x="70" y="44" width="158" height="70" rx="18" fill="#5EEAD4" opacity=".35" filter="url(#bl)"/>`+
+ `<rect x="98" y="58" width="102" height="40" rx="10" fill="#07141F" stroke="#5EEAD4" stroke-width="2.5"/><text x="149" y="87" text-anchor="middle" font-family="Prompt" font-weight="800" font-size="25" letter-spacing="6" fill="#99F6E4">ICU</text>`+
+ `<rect x="80" y="112" width="138" height="196" rx="6" fill="#0A2733" stroke="#1F5C6B" stroke-width="3"/>`+
+ `<rect x="88" y="120" width="59" height="188" fill="#BFF4F8" opacity=".85"/><rect x="151" y="120" width="59" height="188" fill="#BFF4F8" opacity=".85"/>`+
+ `<rect x="100" y="140" width="35" height="50" rx="5" fill="#fff"/><rect x="163" y="140" width="35" height="50" rx="5" fill="#fff"/><rect x="137" y="210" width="6" height="26" rx="3" fill="#0A2733"/><rect x="155" y="210" width="6" height="26" rx="3" fill="#0A2733"/>`+
+ `<circle cx="149" cy="210" r="96" fill="#A5F3FC" opacity=".22" filter="url(#bl)"/>`+
+ `<path d="M0 306 H298 V422 H0Z" fill="#06303A"/><path d="M88 306 H210 L290 422 H8Z" fill="#A5F3FC" opacity=".16"/>`+
+ bokeh([[30,150,10,.35],[262,130,14,.3],[250,300,8,.4],[40,290,7,.4]],'#5EEAD4')+
+ chip(12,124,'ขอ ICU','4')+chip(206,262,'ย้าย!','9')+
+ shadow(306).replace('rx="52"','rx="58"')+
+ char(
+  `<path d="M50 8 C26 16 14 54 24 82 C30 94 42 96 47 95 C34 76 33 40 50 8Z" fill="#4D7C0F" stroke="${L}" stroke-width="${W}" stroke-linejoin="round"/>`+
+  `<path d="M50 8 C74 16 86 54 76 82 C70 94 58 96 53 95 C66 76 67 40 50 8Z" fill="#4D7C0F" stroke="${L}" stroke-width="${W}" stroke-linejoin="round"/>`+
+  `<path d="M45 18 C32 34 30 64 40 88 M55 18 C68 34 70 64 60 88" stroke="#BEF264" stroke-width="2" fill="none" opacity=".7"/>`+
+  legs(76,42,58)+
+  body(P.maca,'#A3E05A','#5C9A1E')+
+  `<path d="M25 44 C24 18 76 18 75 44 C66 36 34 36 25 44Z" fill="#14B8A6" stroke="${L}" stroke-width="1.8" stroke-linejoin="round"/>`+
+  [[36,30],[46,26],[56,26],[66,30],[41,36],[51,32],[61,34]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.3" fill="#fff" opacity=".8"/>`).join('')+
+  `<path d="M75 42 q6 2 8 8" stroke="#14B8A6" stroke-width="2.4" fill="none" stroke-linecap="round"/>`+
+  FACE.shockO(50,52)+blush(50,52,.5)+sweat(72,42)+sweat(27,46)+
+  `<path d="M36 66 q14 14 28 0" stroke="#334155" stroke-width="1.8" fill="none"/><circle cx="50" cy="74" r="3" fill="#94A3B8" stroke="#334155" stroke-width="1.2"/>`+
+  ln('M74 58 q10 -4 10 -16')+phone(84,38,18,'9')+
+  ln('M26 60 q-10 4 -12 14')+`<g transform="rotate(-10 14 80)"><rect x="5" y="70" width="18" height="22" rx="2.5" fill="#fff" stroke="${L}" stroke-width="1.6"/><rect x="10" y="67" width="8" height="5" rx="1.5" fill="#94A3B8" stroke="${L}" stroke-width="1.2"/><path d="M14 76 v10 M9 81 h10" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round"/></g>`,
+ 1.62,222)+finish});
 
 /* ===== หมวกซานต้า (ชุดคริสต์มาส) ===== */
 const HAT={lisong:[149,150,1],almond:[149,138,1],soy:[149,174,1],pista:[149,150,.95],red:[155,170,1],cashew:[178,170,.9],black:[155,170,1],pili:[149,140,.85],maca:[149,150,1]};
@@ -1042,7 +1070,10 @@ MO.forEach(m=>{m.rk='c'+m.r});
 SC.forEach(s=>{s.rk=s.r===6?'s1':s.r===4?'s2':'k'});
 SEC.forEach(s=>{s.rk='x'});
 const ALL=[...CHAR,...MO,...SC,...SEC];
-const RK={c1:{s:'◇',n:'ธรรมดา'},c2:{s:'◇◇',n:'ไม่ธรรมดา'},c3:{s:'◇◇◇',n:'หายาก'},s1:{s:'☆',n:'ฉากเวร'},s2:{s:'☆☆',n:'ภาพเต็มใบ'},k:{s:'👑',n:'มงกุฎ'},x:{s:'?',n:'การ์ดลับ'}};
+// v4.7: คำบอกชนิดการ์ดเป็นภาษาอังกฤษ (tk) · ส่วนหลัง · ยังเป็นภาษาไทยเหมือนเดิม
+const TYPE_EN={'อารมณ์':'Mood','ฉากเวร':'Shift Scene','ภาพเต็มใบ':'Full Art','มงกุฎ':'Crown','การ์ดลับ':'Secret'};
+ALL.forEach(c=>{const p=String(c.t||'').split(' · ');if(p.length>1&&TYPE_EN[p[0]]){c.tk=TYPE_EN[p[0]];c.t=p.slice(1).join(' · ');}});
+const RK={c1:{s:'◇',n:'Common'},c2:{s:'◇◇',n:'Uncommon'},c3:{s:'◇◇◇',n:'Rare'},s1:{s:'☆',n:'Shift Scene'},s2:{s:'☆☆',n:'Full Art'},k:{s:'👑',n:'Crown'},x:{s:'?',n:'Secret'}};
 return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow:snow};
 })();
 </script>
@@ -1082,7 +1113,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   var IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var IC_GRIP='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="10.5" cy="13" r="1.5"/></svg>';
 
-  var UI_BUILD='4.6.0';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
+  var UI_BUILD='4.7.0';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
   var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0, outbox:[], drafts:{} };
   var DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
   var DAY_FULL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
@@ -1605,7 +1636,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     return '<div class="mcd '+(xm?'mr7':'mr'+c.r)+(o.gold?' mgold':'')+'"><div class="mci'+(c.dk&&!xm?' mdk':'')+'"><svg viewBox="0 0 298 422">'+uniq(MC.DEF+cardArt(c,xm))+'</svg>'+
       '<div class="mcn"><b style="font-size:'+(nm.length>16?16:nm.length>10?19:24)+'px">'+esc(nm)+'</b>'+(nm.length>10?'':'<i>'+esc(c.en||'')+'</i>')+'<s>'+(xm?'❄ ':'')+esc(c.dia)+'</s></div>'+
       (xm?'<div class="mcst">XMAS '+xm+'</div>':'')+
-      '<div class="mcb"><div class="t">'+esc(c.t)+'</div><div class="q" style="font-size:'+(q.length>22?14.5:16)+'px">'+esc(q)+'</div><div class="f"><span>No.'+c.id+' · ชุด 1</span><span>MedTour</span></div></div>'+
+      '<div class="mcb"><div class="t">'+(c.tk?'<em class="tk">'+esc(c.tk)+'</em> · ':'')+esc(c.t)+'</div><div class="q" style="font-size:'+(q.length>22?14.5:16)+'px">'+esc(q)+'</div><div class="f"><span>No.'+c.id+' · ชุด 1</span><span>MedTour</span></div></div>'+
       (c.foil||xm?'<div class="mcf"></div>':'')+(c.sheen?'<div class="mcs"></div>':'')+'<div class="mcg"></div></div></div>';
   }
   // ช่วงการ์ดคริสต์มาส: เวรวันที่ 20 ธ.ค.–1 ม.ค. (ตรงกับ xmasYear_ ใน Code.gs)
@@ -1646,7 +1677,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   function backHTML(c){
     var r=MC.RK[c.rk]||{}, f=pst().first[c.id], hh;
     if (c.rk==='x') hh = f ? 'ค้นพบครั้งแรกโดย <em>'+esc(f.n)+'</em>' : 'คำใบ้: <em>'+esc(c.hint||'')+'</em>';
-    else if (/^[PM]/.test(c.id)) hh = (c.mood?'อารมณ์ ':'ตัวละคร ')+(r.s||'');
+    else if (/^[PM]/.test(c.id)) hh = (c.mood?'Mood ':'Character ')+(r.s||'');
     else hh = 'ลุ้นได้จากใบลุ้น '+(r.s||'');
     return '<div class="mbk"><div class="mci"><div class="q1">?</div><div class="rr">'+(r.s||'')+' '+(r.n||'')+'</div><div class="hh">'+hh+'</div></div></div>';
   }
@@ -1715,7 +1746,6 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
       mto('<div class="mtag'+(P.gold?' gold':'')+'">'+esc(head)+'</div>'+
         '<div class="msum">'+P.items.map(function(it){ var c=CARD[it.id]; return c ? '<div class="mslot" data-mcard="'+it.id+'" style="--tw:'+Math.round(Math.min(innerWidth/3.6,150))+'px">'+thumbHTML(c, P.xm)+'<div class="mbn">'+esc(c.nm)+'</div>'+(it.isNew&&!P.demo?'<span class="mnew">ใหม่</span>':'')+'</div>' : ''; }).join('')+'</div>'+
         '<div class="mbtns">'+(P.demo?'<button class="alt" id="magain">สุ่มอีกซอง</button>':'<button class="alt" id="mshare">แชร์ใบลุ้น</button>')+'<button id="mok">'+(P.demo?'ปิด':'เก็บเข้าสมุด')+'</button></div>');
-      if ($('magain')) $('magain').onclick=function(){ tk('try_pack', 'สุ่มอีกซอง'); tryPack(P.count!=null?P.count:9, P.team); };
       $('mok').onclick=function(){ mtoClose(); render(); };
       if ($('mshare')) $('mshare').onclick=function(){ mtoClose(); shareCard(hit.id, { team:P.team, count:P.count, dd:P.dd, xm:P.xm, s:hit.s }); };
       Array.prototype.forEach.call(document.querySelectorAll('#mto [data-mcard]'), function(el){ el.onclick=function(){ cardModal(el.getAttribute('data-mcard'), { xm:P.xm, back:function(){ summary(); } }); }; });
@@ -1752,21 +1782,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   }
   function openPackSummary(P){ openPack(Object.assign({}, P, { _sum:1 })); }
 
-  // ซองลองสุ่ม: อัตราเดียวกับของจริงใน Code.gs (makePack_) ทุกตัวเลข · ไม่มีการันตี ☆ และการ์ดลับ
-  // (การ์ดลับได้จากเงื่อนไขของเวรจริงเท่านั้น) · ไม่ส่งอะไรไป server ไม่นับในสมุด
-  var PACK_T2=[['c1',60],['c2',32],['c3',8]],
-      PACK_T3={ base:[['c2',64],['c3',25],['s1',8],['s2',2.5],['k',.5]], boost:[['c2',55],['c3',27],['s1',12],['s2',5],['k',1]] },
-      PACK_GOLD=[['s1',80],['s2',17],['k',3]], GOLD_P=2, BOOST_AT=13;
-  function demoPack(n){
-    function pick(rk){ var p=MC.ALL.filter(function(c){ return c.rk===rk; }); return p[Math.floor(Math.random()*p.length)].id; }
-    function roll(t){ var r=Math.random()*100; for (var i=0;i<t.length;i++){ r-=t[i][1]; if (r<0) return t[i][0]; } return t[t.length-1][0]; }
-    if (Math.random()*100<GOLD_P) return { ids:[pick(roll(PACK_GOLD)), pick(roll(PACK_GOLD)), pick(roll(PACK_GOLD))], gold:true };
-    return { ids:[pick('c1'), pick(roll(PACK_T2)), pick(roll(n>=BOOST_AT?PACK_T3.boost:PACK_T3.base))], gold:false };
-  }
-  function tryPack(n, team){
-    var pk=demoPack(n);
-    openPack({ items:pk.ids.map(function(id){ return { id:id, isNew:false, n:1, gain:0 }; }), demo:true, gold:pk.gold, xm:xmasYear(S.dd), team:team, count:n });
-  }
+  // v4.7: ไม่มีซองลองสุ่มแล้ว (สปอยล์) · การ์ดได้จากเวรจริงเท่านั้น
 
   /* ---- ซองรอเปิด / ลุ้นจากเวรเพื่อน / แลก / ตู้โชว์ ---- */
   function openUnopened(i){
@@ -1804,52 +1820,82 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
       if (res) reveal(); else if (err) fail(); else $('mpmsg').textContent='กำลังเปิด…';
     }; });
   }
-  /* ---- ภาพแชร์ 1080×1920 (story) — มีแค่จำนวนเคส/วันที่ ไม่มี HN/Dx ---- */
+  /* ---- ภาพแชร์ 1080×1920 (story) — v4.7 แบบ "กล่องเกรดการ์ด": การ์ด + ป้ายเดียว (โลโก้ · เวร · วันที่ · จำนวนเคส) ไม่มี HN/Dx ---- */
   var FRAME={ 1:['#F8FAFC','#94A3B8'], 2:['#ECFDF5','#4ADE80'], 3:['#EFF6FF','#60A5FA'], 4:['#F0ABFC','#67E8F9'], 5:['#FFF3C4','#C9962B'], 6:['#FFE4E6','#E77B7B'], 7:['#FCA5A5','#16A34A'], 8:['#7C3AED','#22D3EE'] };
   function loadImg(src){ return new Promise(function(res,rej){ var im=new Image(); im.onload=function(){ res(im); }; im.onerror=rej; im.src=src; }); }
-  function fontsReady(){ return document.fonts ? Promise.all(['700 80px Prompt','600 40px Prompt','500 34px Sarabun'].map(function(f){ return document.fonts.load(f); })).catch(function(){}) : Promise.resolve(); }
+  function fontsReady(){ return document.fonts ? Promise.all(['700 80px Prompt','600 40px Prompt','500 30px Prompt','400 20px Prompt','500 26px Sarabun'].map(function(f){ return document.fonts.load(f); })).catch(function(){}) : Promise.resolve(); }
+  // สีพื้นหลังดึงจากภาพการ์ด (ย่อเหลือ 30×42 จุดแล้วเฉลี่ย ถ่วงสีสด) · ถ้าหม่นเกินใช้สีส้มแบรนด์
+  function cardTint(im){
+    try{
+      var k=document.createElement('canvas'); k.width=30; k.height=42; var x=k.getContext('2d'); x.drawImage(im,0,0,30,42);
+      var d=x.getImageData(0,0,30,42).data, s=[0,0,0], n=0, i, w;
+      for (i=0;i<d.length;i+=4){ w=(Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2]))/255+.05; s[0]+=d[i]*w; s[1]+=d[i+1]*w; s[2]+=d[i+2]*w; n+=w; }
+      s=s.map(function(v){ return Math.round(v/n); });
+      return Math.max.apply(null,s)-Math.min.apply(null,s)<28 ? null : s;
+    }catch(e){ return null; }
+  }
+  function mixc(a,b,t){ return 'rgb('+a.map(function(v,i){ return Math.round(v+(b[i]-v)*t); }).join(',')+')'; }
   function makeShare(id, m){
     var c=CARD[id], xm=m.xm||0, fr=FRAME[xm?7:c.r]||FRAME[1];
-    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 298 422" width="728" height="1030">'+MC.DEF+cardArt(c,xm)+'</svg>';
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 298 422" width="894" height="1266">'+MC.DEF+cardArt(c,xm)+'</svg>';
     return fontsReady().then(function(){ return loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)); }).then(function(im){
       var W=1080, H=1920, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var ctx=cv.getContext('2d');
-      function T(txt,x,y,font,color,align){ ctx.font=font; ctx.fillStyle=color; ctx.textAlign=align||'left'; ctx.fillText(txt,x,y); }
-      var bg=ctx.createRadialGradient(540,900,80,540,900,1100); bg.addColorStop(0,'#1E2A48'); bg.addColorStop(1,'#070B16'); ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-      drawLogo(ctx,80,80,96); T('MedTour',196,132,'700 48px Prompt','#fff'); T('การ์ดถั่ว · ชุด 1',196,176,'500 30px Sarabun','#94A3B8');
-      if (m.team){ ctx.font='700 34px Prompt'; var lab='เวร '+m.team, lw=ctx.measureText(lab).width+56; ctx.fillStyle=tc(m.team); rr(ctx,1000-lw,98,lw,64,32); ctx.fill(); T(lab,1000-lw/2,142,'700 34px Prompt','#fff','center'); }
-      var x=160, y=270, w=760, h=1064;
-      var g=ctx.createLinearGradient(x,y,x+w,y+h); g.addColorStop(0,fr[0]); g.addColorStop(.45,fr[1]); g.addColorStop(.6,fr[0]); g.addColorStop(1,fr[1]);
-      ctx.save(); ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=60; ctx.shadowOffsetY=24; ctx.fillStyle=g; rr(ctx,x,y,w,h,46); ctx.fill(); ctx.restore();
-      ctx.save(); rr(ctx,x+16,y+16,w-32,h-32,34); ctx.clip(); ctx.drawImage(im,x+16,y+16,w-32,h-32);
-      ctx.fillStyle='rgba(255,255,255,.93)'; rr(ctx,x+40,y+h-250,w-80,210,26); ctx.fill(); ctx.restore();
+      function T(txt,x,y,font,color,align,ls){ ctx.font=font; ctx.fillStyle=color; ctx.textAlign=align||'left'; if ('letterSpacing' in ctx) ctx.letterSpacing=(ls||0)+'px'; ctx.fillText(txt,x,y); if ('letterSpacing' in ctx) ctx.letterSpacing='0px'; }
+      var base=cardTint(im)||[234,122,26], WH=[255,255,255];
+      var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,mixc(base,WH,.72)); g.addColorStop(1,mixc(base,WH,.45)); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+      // กล่องอะคริลิก
+      var cw=640, ch=Math.round(cw*422/298), lh=230, sx=150, sw=780, sh=40+lh+50+ch+14+56, sy=Math.round((H-sh)/2)-40;
+      ctx.save(); ctx.shadowColor='rgba(15,23,42,.22)'; ctx.shadowBlur=50; ctx.shadowOffsetY=24; ctx.fillStyle='rgba(255,255,255,.55)'; rr(ctx,sx,sy,sw,sh,36); ctx.fill(); ctx.restore();
+      ctx.lineWidth=4; ctx.strokeStyle='rgba(255,255,255,.95)'; rr(ctx,sx,sy,sw,sh,36); ctx.stroke();
+      ctx.lineWidth=2; ctx.strokeStyle='rgba(15,23,42,.10)'; rr(ctx,sx+22,sy+22,sw-44,sh-44,22); ctx.stroke();
+      // ป้าย: โลโก้ · เวร · วันที่ | จำนวนเคส
+      var lx=sx+40, ly=sy+40, lw=sw-80, hasN=m.count!=null;
+      ctx.fillStyle='#fff'; rr(ctx,lx,ly,lw,lh,18); ctx.fill();
+      ctx.save(); rr(ctx,lx,ly,lw,lh,18); ctx.clip(); ctx.fillStyle='#EA7A1A'; ctx.fillRect(lx,ly,lw,12); ctx.fillStyle='#84B648'; ctx.fillRect(lx,ly+lh-12,lw,12); ctx.restore();
+      drawLogo(ctx,lx+30,ly+42,70); ctx.lineWidth=2; ctx.strokeStyle='#E2E8F0'; rr(ctx,lx+30,ly+42,70,70,16); ctx.stroke();
+      T('MedTour', lx+116, ly+92, '700 40px Prompt', '#0F172A');
+      var dx=lx+30;
+      if (m.team){ ctx.font='700 30px Prompt'; var tl='เวร '+m.team, tw=ctx.measureText(tl).width+44; ctx.fillStyle=tc(m.team); rr(ctx,dx,ly+136,tw,52,26); ctx.fill(); T(tl,dx+tw/2,ly+173,'700 30px Prompt','#fff','center'); dx+=tw+22; }
+      if (m.dd) T((m.team||hasN?'':'ได้การ์ดเมื่อ ')+shortDate(m.dd), dx, ly+174, '500 32px Prompt', '#475569');
+      if (hasN){
+        var gx=lx+lw-200, cn=String(m.count); ctx.fillStyle='#E2E8F0'; ctx.fillRect(gx,ly+36,2,lh-72);
+        T(cn, gx+100, ly+150, '700 '+(cn.length>1?110:128)+'px Prompt', '#0F172A', 'center');
+        T('เคส', gx+100, ly+196, '600 30px Prompt', '#EA7A1A', 'center', 2);
+      }
+      // การ์ด (หน้าเหมือนในสมุด)
+      var cx=(W-cw)/2, cy=ly+lh+50;
+      var fg=ctx.createLinearGradient(cx,cy,cx+cw,cy+ch); fg.addColorStop(0,fr[0]); fg.addColorStop(.45,fr[1]); fg.addColorStop(.6,fr[0]); fg.addColorStop(1,fr[1]);
+      ctx.fillStyle=fg; rr(ctx,cx-14,cy-14,cw+28,ch+28,40); ctx.fill();
+      ctx.save(); rr(ctx,cx,cy,cw,ch,28); ctx.clip(); ctx.drawImage(im,cx,cy,cw,ch);
+      ctx.fillStyle='rgba(255,255,255,.94)'; rr(ctx,cx+26,cy+ch-200,cw-52,174,22); ctx.fill(); ctx.restore();
       var dk=c.dk&&!xm, nmc=dk?'#2E211B':'#fff';
       ctx.save(); if (!dk){ ctx.shadowColor='rgba(0,0,0,.35)'; ctx.shadowBlur=8; }
-      T(c.nm, x+52, y+92, '700 '+(c.nm.length>16?40:c.nm.length>10?48:60)+'px Prompt', nmc); T((xm?'❄ ':'')+c.dia, x+w-52, y+88, '600 34px Prompt', nmc, 'right'); ctx.restore();
-      if (xm){ ctx.fillStyle='#B3122E'; rr(ctx,x+w-250,y+118,200,52,12); ctx.fill(); T('XMAS '+xm,x+w-150,y+154,'700 28px Prompt','#fff','center'); }
-      T(c.t, x+70, y+h-190, '600 32px Prompt', '#7C5A3A'); T(c.q, x+70, y+h-130, '600 '+(c.q.length>22?40:44)+'px Prompt', '#2E211B');
-      T('No.'+c.id+' · ชุด 1', x+70, y+h-76, '400 26px Prompt', '#8B7B6B');
-      var line=[m.count!=null?m.count+' เคส':'', m.dd?shortDate(m.dd):''].filter(Boolean).join(' · ');
-      if (line) T(line, 540, 1470, '700 52px Prompt', '#fff', 'center');
-      var own=pst().owners[id]||0;
-      T((m.s?'#'+('00'+m.s).slice(-3)+' · ':'')+'มีในรุ่น '+own+' คน · '+rkName(id), 540, 1540, '500 36px Sarabun', '#CBD5E1', 'center');
-      T('ได้จากการอยู่เวรจริง · ไม่มีข้อมูลคนไข้', 540, 1790, '500 28px Sarabun', '#64748B', 'center');
-      T('© 2026 MediMao by ChiepzzGolf', 540, 1840, '500 26px Sarabun', '#475569', 'center');
-      return cv.toDataURL('image/png');
+      T(c.nm, cx+40, cy+76, '700 '+(c.nm.length>16?34:c.nm.length>10?42:52)+'px Prompt', nmc); T((xm?'❄ ':'')+c.dia, cx+cw-40, cy+72, '600 30px Prompt', nmc, 'right'); ctx.restore();
+      if (xm){ ctx.fillStyle='#B3122E'; rr(ctx,cx+cw-210,cy+ch-262,170,46,12); ctx.fill(); T('XMAS '+xm,cx+cw-125,cy+ch-230,'700 24px Prompt','#fff','center'); }
+      var px=cx+52, py=cy+ch-148;
+      if (c.tk){ T(c.tk.toUpperCase(), px, py, '600 22px Prompt', '#B4532A', 'left', 4); ctx.font='600 22px Prompt'; if ('letterSpacing' in ctx) ctx.letterSpacing='4px'; var kw=ctx.measureText(c.tk.toUpperCase()).width; if ('letterSpacing' in ctx) ctx.letterSpacing='0px'; T('·  '+c.t, px+kw+10, py, '500 25px Prompt', '#7C5A3A'); }
+      else T(c.t, px, py, '500 25px Prompt', '#7C5A3A');
+      T(c.q, px, py+54, '600 '+(c.q.length>22?32:36)+'px Prompt', '#2E211B');
+      T('No.'+c.id+' · ชุด 1', px, py+98, '400 21px Prompt', '#8B7B6B');
+      // แสงสะท้อนบนอะคริลิก
+      ctx.save(); rr(ctx,sx,sy,sw,sh,36); ctx.clip(); ctx.globalAlpha=.10; ctx.fillStyle='#fff'; ctx.beginPath(); ctx.moveTo(sx+sw*.55,sy); ctx.lineTo(sx+sw*.75,sy); ctx.lineTo(sx+sw*.25,sy+sh); ctx.lineTo(sx+sw*.05,sy+sh); ctx.fill(); ctx.restore();
+      T('© 2026 MediMao by ChiepzzGolf', 540, 1820, '500 26px Sarabun', 'rgba(15,23,42,.45)', 'center');
+      return cv.toDataURL('image/jpeg', .92);   // JPEG เล็กกว่า PNG ~5 เท่า ส่ง LINE เร็วขึ้น
     });
   }
   function shareCard(id, m){
     tk('share', id);
     toast('กำลังทำภาพ…', 1500);
     makeShare(id, m||{}).then(function(url){
-      openModal('<h2>แชร์การ์ด</h2><img class="shareimg flipin" id="shareImg" data-name="MedTour-'+id+'.png" src="'+url+'" alt="การ์ดถั่ว">'+
-        '<p class="mhint" style="margin-top:10px">มีแค่จำนวนเคสและวันที่ ไม่มีข้อมูลคนไข้ · แตะค้างที่รูปเพื่อบันทึก</p>'+
+      openModal('<h2>แชร์การ์ด</h2><img class="shareimg flipin" id="shareImg" data-name="MedTour-'+id+'.jpg" src="'+url+'" alt="การ์ดถั่ว">'+
+        '<p class="mhint" style="margin-top:10px">ในภาพไม่มีข้อมูลคนไข้ · แตะค้างที่รูปเพื่อบันทึก</p>'+
         '<div class="btns"><button class="btn" data-modal="close">ปิด</button><button class="btn pri" data-modal="shareImg" style="background:var(--orange);border-color:var(--orange)">แชร์ / บันทึก</button></div>');
     }).catch(function(e){ toast('ทำภาพไม่สำเร็จ: '+((e && e.message)||e), 3500); });
   }
   function shareImg(){
-    var im=$('shareImg'), url=im.src, name=im.getAttribute('data-name')||'MedTour-card.png';
+    var im=$('shareImg'), url=im.src, name=im.getAttribute('data-name')||'MedTour-card.jpg';
     fetch(url).then(function(r){ return r.blob(); }).then(function(b){
-      var f=new File([b],name,{type:'image/png'});
+      var f=new File([b],name,{type:b.type||'image/jpeg'});
       if (navigator.canShare && navigator.canShare({files:[f]})) return navigator.share({ files:[f], title:'การ์ดถั่ว MedTour' });
       throw new Error('noshare');
     }).catch(function(){
@@ -1870,6 +1916,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     var cl=(S.d.closed||{})[t], st=stats(t);
     if (cl){
       if ((cl.mine || cl.demo) && cl.pack){ var fan=cl.pack.map(function(id){ return thumbHTML(CARD[id], cl.xm); }).join(''); return '<div class="unop ghostrow"><div class="mfan">'+fan+'</div><div style="min-width:0"><b>ซองเวร '+esc(t)+' · เปิดแล้ว</b><small>'+cl.count+' เคส'+(cl.gold?' · ซองทอง ✨':'')+'</small></div><button data-tool="share">ดูซอง</button></div>'; }
+      if (cl.demo && !cl.pack) return '<div class="unop ghostrow"><div class="art mpackic">🃏</div><div style="min-width:0"><b>จบเวรซ้อมแล้ว</b><small>ของจริงจะได้ซองการ์ดตรงนี้</small></div></div>';
       return '<div class="unop ghostrow"><div class="art mpackic">🃏</div><div style="min-width:0"><b>ซองเวร '+esc(t)+' เปิดไปแล้ว</b><small>'+(cl.by?'โดย '+esc(cl.by)+' · ':'')+'เวรละ 1 ซอง</small></div></div>';
     }
     var why = !st.real ? 'ยังไม่มีเคส' : st.slots ? 'ยังมีเตียงว่าง '+st.slots+' เตียง' : '';
@@ -1891,7 +1938,6 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     var d=dev(), have=MC.ALL.filter(function(c){ return d.cards[c.id]; }).length;
     var h='<div class="inner">'+packsHTML()+'<h2 class="ttl" style="font:700 28px/1.1 var(--head);margin:6px 2px 12px">สมุดการ์ด</h2>';
     if (!isTok(S.pin)) h+='<div class="warnbox" style="margin-bottom:12px">เครื่องนี้ยังไม่ได้จำ (ใช้ PIN แบบเดิม) — เปิดแอปใหม่เพื่อเริ่มสะสมการ์ด</div>';
-    h+='<button class="mtry" data-tool="trypack"><b>🎲 ลองสุ่มซอง</b><span>อัตราเดียวกับของจริง · ไม่นับในสมุด</span></button>';
     h+='<div class="mbhead"><div class="r1"><span class="mbig">'+have+' <small>/ '+CARD_TOTAL+'</small></span><span>ใบที่มี</span><span class="rt">เปิดแล้ว '+(d.pulls||0)+' ซอง</span></div><div class="mbar"><i style="width:'+Math.round(have*100/(CARD_TOTAL||1))+'%"></i></div></div>';
     var cnt=function(list){ return list.filter(function(c){ return d.cards[c.id]; }).length; };
     var grid=function(cells){ return '<div class="mg4">'+cells+'</div>'; };
@@ -1902,14 +1948,14 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     var byCh=function(ch){ return MC.ALL.filter(function(c){ return /^[PM]/.test(c.id) && c.ch===ch; }); };
     var chars=[]; SET_CH.forEach(function(ch){ chars=chars.concat(byCh(ch)); });
     var rare=byCh('pili').concat(byCh('maca'));
-    h+='<div class="mhd">ตัวละคร <span>'+cnt(chars.concat(rare))+'/'+(chars.length+rare.length)+'</span></div>';
+    h+='<div class="mhd">Characters <span>'+cnt(chars.concat(rare))+'/'+(chars.length+rare.length)+'</span></div>';
     h+=SET_CH.map(function(ch){ return grid(row(SET_NAME[ch], byCh(ch))); }).join('');
-    if (rare.length) h+=grid(row('ถั่วหายาก', rare));
-    [['s1','☆ ฉากเวร'],['s2','☆☆ ภาพเต็มใบ'],['k','👑 มงกุฎ']].forEach(function(g){
+    if (rare.length) h+=grid(row('Rare Beans', rare));
+    [['s1','☆ Shift Scene'],['s2','☆☆ Full Art'],['k','👑 Crown']].forEach(function(g){
       var list=MC.SC.filter(function(c){ return c.rk===g[0]; }); if (!list.length) return;
       h+='<div class="mhd">'+g[1]+' <span>'+cnt(list)+'/'+list.length+'</span></div>'+grid(list.map(function(c){ return slotHTML(c,d); }).join(''));
     });
-    h+='<div class="mhd">การ์ดลับ <span>'+cnt(MC.SEC)+'/'+MC.SEC.length+'</span></div>'+grid(MC.SEC.map(function(c){ return slotHTML(c,d); }).join(''));
+    h+='<div class="mhd">? Secret <span>'+cnt(MC.SEC)+'/'+MC.SEC.length+'</span></div>'+grid(MC.SEC.map(function(c){ return slotHTML(c,d); }).join(''));
     h+='</div>';
     $('main').innerHTML=h;
   }
@@ -2206,12 +2252,12 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     }
     if (kind==='clearall'){ clearCases(t, false); return; }
     if (kind==='close'){
-      if (S.demo){   // สนามซ้อม: ซองลองสุ่ม อัตราเดียวกับของจริง ไม่นับในสมุด
+      if (S.demo){   // สนามซ้อม: v4.7 ไม่มีซองลองสุ่ม (กันสปอยล์) แค่ปิดเวรให้ดู
         var n=real(teamCases(t)).length;
         sheetPan();
         tk('demo_pack', n+' เคส');
-        setTimeout(function(){ var pk=demoPack(n); S.d.closed=S.d.closed||{}; S.d.closed[t]={ count:n, pack:pk.ids, gold:pk.gold, xm:xmasYear(S.dd), demo:1, at:new Date().toISOString() }; kClose(); render();
-          openPack({ items:pk.ids.map(function(id){ return { id:id, isNew:false, n:1, gain:0 }; }), demo:true, gold:pk.gold, xm:xmasYear(S.dd), team:t, count:n }); }, 1200);
+        setTimeout(function(){ S.d.closed=S.d.closed||{}; S.d.closed[t]={ count:n, pack:null, demo:1, at:new Date().toISOString() }; kClose(); render();
+          toast('จบเวรซ้อมแล้ว · ของจริงจะได้ซองการ์ดตรงนี้', 3000); }, 900);
         return;
       }
       sheetPan();
@@ -2750,7 +2796,6 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
       else if (k==='demoreset'){ S.d.cases=demoCases(S.me); S.d.closed={}; cacheLocal(); render(); toast('ล้างแล้ว'); }
       else if (k==='rename') sheetName(function(){ render(); toast('เปลี่ยนชื่อแล้ว'); });
       else if (k==='packopen') openUnopened(+tl.getAttribute('data-i'));
-      else if (k==='trypack'){ tk('try_pack', 'สมุด'); tryPack(9); }
       else if (k==='cpick') cheerPick(tm);
       else if (k==='cheers') sheetCheers();
       else if (k==='vtap') verTap();
