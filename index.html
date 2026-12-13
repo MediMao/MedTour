@@ -1054,11 +1054,35 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   var BUS = LOGO.replace('<rect x="12" y="56" width="96" height="38" rx="10" fill="#0F172A"/>','<rect x="12" y="56" width="96" height="38" rx="10" fill="#EA7A1A"/>').replace('<rect x="12" y="80" width="96" height="4" fill="#EA7A1A"/>','<rect x="12" y="80" width="96" height="4" fill="#fff"/>').replace(/fill="#fff"\/><circle cx="(34|86)" cy="95" r="7.5"/g,'fill="#0F172A"/><circle cx="$1" cy="95" r="7.5"');
   // รถของเล่น (สนามซ้อม): ชมพูพาสเทล + กุญแจไขลานหลังรถ
   var TOYBUS = LOGO.replace('<rect x="12" y="56" width="96" height="38" rx="10" fill="#0F172A"/>','<rect x="12" y="56" width="96" height="38" rx="16" fill="#F9A8D4"/>').replace('<rect x="12" y="80" width="96" height="4" fill="#EA7A1A"/>','<rect x="12" y="80" width="96" height="4" fill="#fff"/>').replace('</svg>','<g class="wk2"><rect x="4" y="68" width="8" height="4" fill="#64748B"/><ellipse cx="2" cy="62" rx="3.5" ry="6" fill="#FACC15" stroke="#B45309"/><ellipse cx="2" cy="78" rx="3.5" ry="6" fill="#FACC15" stroke="#B45309"/></g></svg>');
+  // v4.6: ธีมคริสต์มาส 20 ธ.ค.–1 ม.ค. (ตามวันในเครื่อง) · ทดลองดูก่อนได้ด้วย ?xmas=1 · ปิดด้วย ?xmas=0
+  var XMAS_UI=(function(){
+    var q=(location.search.match(/[?&]xmas=([01])/)||[])[1]; if (q) return q==='1';
+    var d=new Date(), m=d.getMonth()+1, dt=d.getDate(); return (m===12 && dt>=20) || (m===1 && dt<=1);
+  })();
+  var HAT_SVG='', XMAS_ROOF='';
+  if (XMAS_UI){
+    // น้องถั่ว: เก็บธงลง ใส่หมวกซานต้า (ยังโบกมืออยู่)
+    HAT_SVG='<g><path d="M44.5 27.5 C46 15 58 7.5 70 10 C76 11.5 79.5 15.5 80.5 21.5 L76.5 22.5 C75 18 72 16.5 68.5 17.5 C69.5 21 69.8 24 69.5 27 Z" fill="#D62839"/><path d="M58 9.8 C64 8.5 70 9.5 74 12.5" fill="none" stroke="#fff" stroke-width="1.2" opacity=".35" stroke-linecap="round"/><rect x="42" y="24.5" width="30" height="6.5" rx="3.25" fill="#fff" transform="rotate(-6 57 27.75)"/><circle cx="79.2" cy="23" r="3.6" fill="#fff"/></g>';
+    var SNOW_SVG=(function(){ var h='<g>', cols=['#EF4444','#22C55E','#FBBF24','#38BDF8'];
+      for (var x=16,i=0;x<=104;x+=8,i++) h+='<circle cx="'+x+'" cy="56.5" r="4.6" fill="#fff"/>';
+      for (x=20,i=0;x<=100;x+=8,i++) h+='<circle cx="'+x+'" cy="53.6" r="1.7" fill="'+cols[i%4]+'"/>';
+      return h+'</g>'; })();
+    XMAS_ROOF=(function(){ var h='<g>', cols=['#EF4444','#22C55E','#FBBF24','#38BDF8'], x, i;
+      for (x=20;x<=140;x+=10) h+='<circle cx="'+x+'" cy="13" r="6.5" fill="#fff"/>';
+      for (x=25,i=0;x<=135;x+=10,i++) h+='<circle cx="'+x+'" cy="9" r="2.4" fill="'+cols[i%4]+'"/>';
+      return h+'</g>'; })();
+    LOGO=LOGO.replace('<path d="M78 46 L82 14" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>','')
+             .replace('<path d="M82 14 L98 19.5 L80.8 25 Z" fill="#EA7A1A"/>','')
+             .replace('<rect x="12" y="56"', HAT_SVG+'<rect x="12" y="56"')
+             .replace('<rect x="20" y="62"', SNOW_SVG+'<rect x="20" y="62"');
+  }
+  BUS = LOGO.replace('<rect x="12" y="56" width="96" height="38" rx="10" fill="#0F172A"/>','<rect x="12" y="56" width="96" height="38" rx="10" fill="'+(XMAS_UI?'#C8102E':'#EA7A1A')+'"/>').replace('<rect x="12" y="80" width="96" height="4" fill="#EA7A1A"/>','<rect x="12" y="80" width="96" height="4" fill="'+(XMAS_UI?'#FBBF24':'#fff')+'"/>').replace(/fill="#fff"\/><circle cx="(34|86)" cy="95" r="7.5"/g,'fill="#0F172A"/><circle cx="$1" cy="95" r="7.5"');
+  TOYBUS = LOGO.replace('<rect x="12" y="56" width="96" height="38" rx="10" fill="#0F172A"/>','<rect x="12" y="56" width="96" height="38" rx="16" fill="#F9A8D4"/>').replace('<rect x="12" y="80" width="96" height="4" fill="#EA7A1A"/>','<rect x="12" y="80" width="96" height="4" fill="#fff"/>').replace('</svg>','<g class="wk2"><rect x="4" y="68" width="8" height="4" fill="#64748B"/><ellipse cx="2" cy="62" rx="3.5" ry="6" fill="#FACC15" stroke="#B45309"/><ellipse cx="2" cy="78" rx="3.5" ry="6" fill="#FACC15" stroke="#B45309"/></g></svg>');
   Array.prototype.forEach.call(document.querySelectorAll('.logo'), function(el){ el.innerHTML=LOGO; });
   var IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
   var IC_GRIP='<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="5.5" cy="3" r="1.5"/><circle cx="10.5" cy="3" r="1.5"/><circle cx="5.5" cy="8" r="1.5"/><circle cx="10.5" cy="8" r="1.5"/><circle cx="5.5" cy="13" r="1.5"/><circle cx="10.5" cy="13" r="1.5"/></svg>';
 
-  var UI_BUILD='4.5.2';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
+  var UI_BUILD='4.6.0';   // เปลี่ยนทุกครั้งที่แก้ Index.html → ดูในตั้งค่าว่าเครื่องได้ไฟล์ใหม่แล้วหรือยัง
   var S = { pin:'', d:null, dd:'', me:'', view:'tour', edit:null, formOpen:false, building:false, lastSync:null, result:null, cache:{}, ready:false, loadingDay:false, sig:'', lastTotal:{}, bump:null, dragging:false, dirty:false, rolled:'', team:'', demo:null, kx:null, tickN:0, seenCheers:{}, wasDriving:'', readCh:{}, lastCheer:0, outbox:[], drafts:{} };
   var DAY_TH = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
   var DAY_FULL = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
@@ -1584,6 +1608,8 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
       '<div class="mcb"><div class="t">'+esc(c.t)+'</div><div class="q" style="font-size:'+(q.length>22?14.5:16)+'px">'+esc(q)+'</div><div class="f"><span>No.'+c.id+' · ชุด 1</span><span>MedTour</span></div></div>'+
       (c.foil||xm?'<div class="mcf"></div>':'')+(c.sheen?'<div class="mcs"></div>':'')+'<div class="mcg"></div></div></div>';
   }
+  // ช่วงการ์ดคริสต์มาส: เวรวันที่ 20 ธ.ค.–1 ม.ค. (ตรงกับ xmasYear_ ใน Code.gs)
+  function xmasYear(dd){ var md=String(dd||'').slice(5), y=+String(dd||'').slice(0,4); return md>='12-20' ? y : (md && md<='01-01') ? y-1 : 0; }
   // v4.5: การ์ดแบบภาพล้วน (ใช้ในสมุด / แถบซอง / สรุปซอง) — ไม่มีกล่องคำบรรยาย ไม่มีชื่อบนภาพ
   var TH_MEMO={};
   function thumbHTML(c, xm){
@@ -1591,7 +1617,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     if (TH_MEMO[k]) return TH_MEMO[k];
     var r=MC.RK[c.rk]||{};
     return (TH_MEMO[k]='<div class="mth '+(xm?'mr7':'mr'+c.r)+'"><div class="mti"><svg viewBox="0 0 298 422" preserveAspectRatio="xMidYMid slice">'+uniq(MC.DEF+cardArt(c,xm))+'</svg>'+
-      '<span class="mtr">'+(xm?'❄':esc(r.s||''))+'</span></div></div>');
+      '<span class="mtr">'+(xm?'❄ ':'')+esc(r.s||'')+'</span></div></div>');
   }
   // ตัดเอาเฉพาะกลุ่มตัวละครจากภาพ (char() ใน MTC) เพื่อทำเงา
   function charPart(svg){
@@ -1705,15 +1731,15 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     o=o||{}; var c=CARD[id]; if (!c) return;
     tk('card_view', id+(o.who?' · '+o.who:''));
     var mine=dev().cards[id], own=pst().owners[id]||0, f=pst().first[id];
-    var xm = o.xm!=null ? o.xm : 0;
+    var xm = o.xm!=null ? o.xm : (mine && mine.x) || 0;
     var l1 = mine ? 'ได้ครั้งแรก '+esc(shortDate(mine.f))+(mine.s?' · ใบที่ #'+('00'+mine.s).slice(-3)+' ของรุ่น':'')+(mine.n>1?' · มี ×'+mine.n:'') : (o.who ? esc(o.who) : 'ยังไม่มีใบนี้');
     var l2 = 'มีในรุ่น '+own+' คน'+(f&&f.n?' · ค้นพบคนแรกโดย '+esc(f.n):'');
     mto('<div id="mcwrap">'+sized(cardHTML(c,{ xm:xm }), cardW())+'</div>'+
       '<div class="mmeta"><div>'+l1+'</div><div>'+l2+'</div></div>'+
-      '<div class="mbtns">'+(mine&&mine.x&&!xm?'<button class="alt" id="mxm">ดูแบบ XMAS '+mine.x+'</button>':'')+(mine?'<button class="alt" id="mshr">แชร์</button>':'')+'<button id="mcl">'+(o.back?'‹ กลับ':'ปิด')+'</button></div>');
+      '<div class="mbtns">'+(mine&&mine.x?'<button class="alt" id="mxm">'+(xm?'ดูแบบปกติ':'ดูแบบ XMAS '+mine.x)+'</button>':'')+(mine?'<button class="alt" id="mshr">แชร์</button>':'')+'<button id="mcl">'+(o.back?'‹ กลับ':'ปิด')+'</button></div>');
     tilt($('mto').querySelector('.mcd'));
     $('mcl').onclick=function(){ if (o.back) o.back(); else mtoClose(); };
-    if ($('mxm')) $('mxm').onclick=function(){ cardModal(id, Object.assign({}, o, { xm:mine.x })); };
+    if ($('mxm')) $('mxm').onclick=function(){ cardModal(id, Object.assign({}, o, { xm:xm?0:mine.x })); };
     if ($('mshr')) $('mshr').onclick=function(){ mtoClose(); shareCard(id, { xm:xm, s:mine.s, dd:mine.f }); };
   }
   function shortDate(dd){ if (!dd) return ''; var p=String(dd).split('-'); return (+p[2])+' '+MON_TH[+p[1]-1]+' '+(+p[0]+543); }
@@ -1739,7 +1765,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   }
   function tryPack(n, team){
     var pk=demoPack(n);
-    openPack({ items:pk.ids.map(function(id){ return { id:id, isNew:false, n:1, gain:0 }; }), demo:true, gold:pk.gold, team:team, count:n });
+    openPack({ items:pk.ids.map(function(id){ return { id:id, isNew:false, n:1, gain:0 }; }), demo:true, gold:pk.gold, xm:xmasYear(S.dd), team:team, count:n });
   }
 
   /* ---- ซองรอเปิด / ลุ้นจากเวรเพื่อน / แลก / ตู้โชว์ ---- */
@@ -1766,7 +1792,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     }, function(e){ err=e; if (chosen) fail(); else if (gone) toast(friendly(e), 3000); });
     function reveal(){
       var wait=Math.max(0, 450-(Date.now()-t0));   // ให้ท่ายกการ์ดเล่นจบก่อน
-      setTimeout(function(){ openPack({ items:res.items, xm:0, team:t, _cheer:1, gold:false, direct:1 }); setTimeout(render, 60); }, wait);
+      setTimeout(function(){ openPack({ items:res.items, xm:xmasYear(S.dd), team:t, _cheer:1, gold:false, direct:1 }); setTimeout(render, 60); }, wait);
     }
     function fail(){ mtoClose(); toast(friendly(err), 3000); }
     mto('<div class="mtag">ลุ้นจากเวร '+esc(t)+' · เลือก 1 ใบ</div><div class="msum">'+[0,1,2].map(function(i){ return '<div class="mslot mpick" data-i="'+i+'">'+sized(FACEDOWN, Math.min(innerWidth/3.7,150))+'</div>'; }).join('')+'</div><div class="mmsg" id="mpmsg">ขอบคุณที่ส่งกำลังใจ</div><div class="mbtns"><button class="alt" id="mcl">ข้าม · เก็บเข้าสมุดเลย</button></div>');
@@ -1835,7 +1861,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   /* ---- หน้า "สมุด" ---- */
   function slotHTML(c, d){
     var e=d.cards[c.id];
-    if (e) return '<div class="mbc" data-mcard="'+c.id+'">'+thumbHTML(c)+(e.n>1?'<span class="mn">×'+e.n+'</span>':'')+(e.x?'<span class="mxs">❄</span>':'')+'<div class="mbn">'+esc(c.nm)+'</div></div>';
+    if (e) return '<div class="mbc" data-mcard="'+c.id+'">'+thumbHTML(c, e.x||0)+(e.n>1?'<span class="mn">×'+e.n+'</span>':'')+'<div class="mbn">'+esc(c.nm)+'</div></div>';
     return '<div class="mbc no">'+lockedHTML(c)+'</div>';
   }
   // ซองของเวรที่ขับอยู่คืนนี้ (แทนปุ่ม "จบเวร" เดิม)
@@ -1957,13 +1983,14 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
     if (toy) s+='<g class="wk"><rect x="77" y="2" width="6" height="12" fill="#64748B"/><ellipse cx="70" cy="4" rx="9" ry="5" fill="#FACC15" stroke="#B45309"/><ellipse cx="90" cy="4" rx="9" ry="5" fill="#FACC15" stroke="#B45309"/></g>';
     s+='<path d="M16 46 Q4 46 5 60 L5 70" stroke="#0F172A" stroke-width="3" fill="none"/><rect x="1" y="66" width="9" height="16" rx="3" fill="#0F172A"/><path d="M144 46 Q156 46 155 60 L155 70" stroke="#0F172A" stroke-width="3" fill="none"/><rect x="150" y="66" width="9" height="16" rx="3" fill="#0F172A"/>'+
       '<rect x="12" y="12" width="136" height="150" rx="'+(toy?28:20)+'" fill="'+c+'"/>';
+    if (XMAS_UI) s+=XMAS_ROOF;
     if (toy) s+='<g fill="#fff" opacity=".4"><circle cx="24" cy="112" r="4"/><circle cx="136" cy="112" r="4"/><circle cx="30" cy="150" r="3"/><circle cx="130" cy="150" r="3"/></g>';
     s+='<rect x="26" y="20" width="108" height="18" rx="4" fill="#111827"/><text x="80" y="33.5" text-anchor="middle" font-family="Prompt,sans-serif" font-weight="600" font-size="11" fill="#FB923C">'+esc(o.led||'')+'</text>'+
       '<rect x="22" y="44" width="116" height="58" rx="10" fill="'+(o.driver?'#BFDBFE':'#1E293B')+'"/><line x1="80" y1="44" x2="80" y2="102" stroke="'+dk+'" stroke-width="2"/>';
     if (o.driver){
       s+='<g transform="translate(18 42) scale(.82)"><path d="M55 22 C67 20 74 30 72.5 42 C71 53 63 60 53 59 C43 58 37.5 51 40 44 C41.6 39.5 44.6 37.5 43.8 32.5 C43 26.5 47.5 22.6 55 22 Z" fill="#84B94A"/>'+
         (o.sleep ? '<path d="M49 40 q3 3 6 0 M60 40 q3 3 6 0" stroke="#0F172A" stroke-width="1.8" fill="none" stroke-linecap="round"/>' :
-          '<circle cx="53" cy="40" r="2.3" fill="#0F172A"/><circle cx="63" cy="40" r="2.3" fill="#0F172A"/><path d="M55.5 45 Q58 47.4 60.5 45" fill="none" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>')+'</g>'+
+          '<circle cx="53" cy="40" r="2.3" fill="#0F172A"/><circle cx="63" cy="40" r="2.3" fill="#0F172A"/><path d="M55.5 45 Q58 47.4 60.5 45" fill="none" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>')+(XMAS_UI?HAT_SVG:'')+'</g>'+
         '<circle cx="46" cy="88" r="9" fill="none" stroke="#0F172A" stroke-width="2.4"/>';
     }
     s+='<path d="M28 50 L44 50" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/><rect x="12" y="108" width="136" height="6" fill="#fff" opacity=".9"/>'+
@@ -2102,7 +2129,7 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
   // กระทะคั่วถั่ว: โชว์ทันทีตอนกดจบเวร ระหว่างรอ server สุ่มซอง
   function panSVG(){
     return '<svg viewBox="0 0 190 120"><path d="M91 72 q-3 -8 2 -14" stroke="#CBD5E1" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>'+
-      '<g class="jump" style="transform-origin:95px 70px"><g transform="translate(63 18) scale(.75)"><path d="'+BEAN_D+'" fill="#DDA74A"/><path d="M50 40 q3 -3 6 0 M60 40 q3 -3 6 0" stroke="#0F172A" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="58" cy="47" rx="2.2" ry="1.8" fill="#0F172A"/></g></g>'+
+      '<g class="jump" style="transform-origin:95px 70px"><g transform="translate(63 18) scale(.75)"><path d="'+BEAN_D+'" fill="#DDA74A"/><path d="M50 40 q3 -3 6 0 M60 40 q3 -3 6 0" stroke="#0F172A" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="58" cy="47" rx="2.2" ry="1.8" fill="#0F172A"/>'+HAT_SVG+'</g></g>'+
       '<path d="M30 80 H160 Q156 104 128 106 H62 Q34 104 30 80Z" fill="#1E293B"/><rect x="158" y="82" width="30" height="7" rx="3.5" fill="#334155"/>'+
       '<path d="M50 116 q6 -8 12 0 q6 -8 12 0 M108 116 q6 -8 12 0 q6 -8 12 0" stroke="#F97316" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
   }
@@ -2183,8 +2210,8 @@ return {ALL:ALL,CHAR:CHAR,MO:MO,SC:SC,SEC:SEC,RK:RK,DEF:DEF,HAT:HAT,hat:hat,snow
         var n=real(teamCases(t)).length;
         sheetPan();
         tk('demo_pack', n+' เคส');
-        setTimeout(function(){ var pk=demoPack(n); S.d.closed=S.d.closed||{}; S.d.closed[t]={ count:n, pack:pk.ids, gold:pk.gold, xm:0, demo:1, at:new Date().toISOString() }; kClose(); render();
-          openPack({ items:pk.ids.map(function(id){ return { id:id, isNew:false, n:1, gain:0 }; }), demo:true, gold:pk.gold, team:t, count:n }); }, 1200);
+        setTimeout(function(){ var pk=demoPack(n); S.d.closed=S.d.closed||{}; S.d.closed[t]={ count:n, pack:pk.ids, gold:pk.gold, xm:xmasYear(S.dd), demo:1, at:new Date().toISOString() }; kClose(); render();
+          openPack({ items:pk.ids.map(function(id){ return { id:id, isNew:false, n:1, gain:0 }; }), demo:true, gold:pk.gold, xm:xmasYear(S.dd), team:t, count:n }); }, 1200);
         return;
       }
       sheetPan();
